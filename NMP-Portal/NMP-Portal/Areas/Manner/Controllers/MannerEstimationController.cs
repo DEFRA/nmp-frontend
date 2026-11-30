@@ -101,6 +101,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         {
             return View();
         }
+        [HttpGet("RedirectToDashboard")]
         public IActionResult RedirectToDashboard()
         {
             return RedirectToAction("Index", "Dashboard", new { area = "" });
@@ -186,7 +187,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog} FarmName() action called");
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep1ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep1();
+            MannerEstimationStep1ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep1();
             if (model == null)
             {
                 return RedirectToDashboard();
@@ -253,7 +254,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             {
                 await BindFarmFieldOrCropDataUpdate(q);
             }
-            MannerEstimationStep2ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep2();
+            MannerEstimationStep2ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep2();
             try
             {
                 if (model == null)
@@ -327,7 +328,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindFarmFieldOrCropDataUpdate(q);
             }
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep3ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep3();
+            MannerEstimationStep3ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep3();
 
             if (model == null)
             {
@@ -426,7 +427,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         public async Task<IActionResult> AverageAnnualRainfallManual(string? sid)
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog} AverageAnnualRainfallManual() action called");
-            MannerEstimationStep4ViewModel model = await _mannerEstimationLogic.GetMannerEstimationStep4();
+            MannerEstimationStep4ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep4();
 
             BindSessionIdInViewBeg(sid);
             if (model == null)
@@ -495,7 +496,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             {
                 await BindFarmFieldOrCropDataUpdate(q);
             }
-            MannerEstimationStep5ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep5();
+            MannerEstimationStep5ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep5();
 
             if (model == null)
             {
@@ -541,18 +542,18 @@ namespace NMP.Portal.Areas.Manner.Controllers
             {
                 await BindFarmFieldOrCropDataUpdate(q);
             }
-            MannerEstimationStep6ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep6();
-            MannerEstimationViewModel mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
-            if (mannerEstimationViewModel != null && mannerEstimationViewModel.MannerEstimationStep2 != null && mannerEstimationViewModel.MannerEstimationStep2.CountryID == (int)NMP.Commons.Enums.FarmCountry.Wales)
-            {
-                model.IsWithinNVZ = true;
-                _mannerEstimationLogic.SetMannerEstimationStep6(model);
-                return RedirectToAction(_topSoilKey, new { sid = sid });
-            }
+            MannerEstimationStep6ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep6();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in NVZField() action");
                 return RedirectToDashboard();
+            }
+            MannerEstimationViewModel? mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
+            if (model != null && mannerEstimationViewModel != null && mannerEstimationViewModel.MannerEstimationStep2 != null && mannerEstimationViewModel.MannerEstimationStep2.CountryID == (int)NMP.Commons.Enums.FarmCountry.Wales)
+            {
+                model.IsWithinNVZ = true;
+                _mannerEstimationLogic.SetMannerEstimationStep6(model);
+                return RedirectToAction(_topSoilKey, new { sid = sid });
             }
             BindMannerFarmNameAndIdOnNavigation(sid);
 
@@ -593,7 +594,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindFarmFieldOrCropDataUpdate(q);
             }
 
-            MannerEstimationStep7ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep7();
+            MannerEstimationStep7ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep7();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SoilType() action");
@@ -636,7 +637,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindFarmFieldOrCropDataUpdate(q);
             }
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep8ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep8();
+            MannerEstimationStep8ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep8();
 
             if (model == null)
             {
@@ -684,7 +685,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindFarmFieldOrCropDataUpdate(q);
             }
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep9ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep9();
+            MannerEstimationStep9ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep9();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in CropType() action");
@@ -736,7 +737,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog} IsEarlySown() action called");
 
-            MannerEstimationStep10ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep10();
+            MannerEstimationStep10ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep10();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in IsEarlySown() action");
@@ -775,7 +776,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep11ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep11();
+            MannerEstimationStep11ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep11();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in ManureGroup() action");
@@ -896,7 +897,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep12ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep12();
+            MannerEstimationStep12ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep12();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in ManureType() action");
@@ -995,7 +996,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep13ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep13();
+            MannerEstimationStep13ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep13();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SoilType() action");
@@ -1537,7 +1538,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         public async Task<IActionResult> CopyExistingFarmAndFieldDetails(string? sid)
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog}  CopyExistingFarmAndFieldDetails() action called");
-            MannerEstimationStep14ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep14();
+            MannerEstimationStep14ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep14();
             ViewBag.IsBack = _mannerEstimationProtector.Protect(Resource.lblTrue);
             try
             {
@@ -1645,9 +1646,14 @@ namespace NMP.Portal.Areas.Manner.Controllers
         public async Task<IActionResult> FarmToCopy(string? sid)
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog}  FarmToCopy() action called");
-            MannerEstimationStep15ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep15();
+            MannerEstimationStep15ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep15();
             try
             {
+                if (model == null)
+                {
+                    _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in FarmToCopy() action");
+                    return RedirectToDashboard();
+                }
                 BindSessionIdInViewBeg(sid);
                 (List<SelectListItem> farmsWithFields, bool isAnyFarmExists) = await BindAllFarmList();
                 if (isAnyFarmExists)
@@ -1740,9 +1746,14 @@ namespace NMP.Portal.Areas.Manner.Controllers
         public async Task<IActionResult> FieldToCopy(string? sid)
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog}  FieldToCopy() action called");
-            MannerEstimationStep16ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep16();
+            MannerEstimationStep16ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep16();
             try
             {
+                if (model == null)
+                {
+                    _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in FieldToCopy() action");
+                    return RedirectToDashboard();
+                }
                 BindSessionIdInViewBeg(sid);
                 List<SelectListItem> fieldList = await BindAllFieldList(model.FarmId.Value);
                 if (fieldList.Count > 0)
@@ -1835,18 +1846,18 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindFarmFieldOrCropDataUpdate(q);
             }
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep17ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep17();
-            MannerEstimationViewModel mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
-            if (mannerEstimationViewModel != null && mannerEstimationViewModel.MannerEstimationStep2 != null && mannerEstimationViewModel.MannerEstimationStep2.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
-            {
-                model.IsFarmOrganic = false;
-                _mannerEstimationLogic.SetMannerEstimationStep17(model);
-                return RedirectToAction(_fieldNameKey, new { sid = sid });
-            }
+            MannerEstimationStep17ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep17();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in IsFarmOrganic() action");
                 return RedirectToDashboard();
+            }
+            MannerEstimationViewModel? mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
+            if (model != null && mannerEstimationViewModel != null && mannerEstimationViewModel.MannerEstimationStep2 != null && mannerEstimationViewModel.MannerEstimationStep2.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
+            {
+                model.IsFarmOrganic = false;
+                _mannerEstimationLogic.SetMannerEstimationStep17(model);
+                return RedirectToAction(_fieldNameKey, new { sid = sid });
             }
             BindMannerFarmNameAndIdOnNavigation(sid);
             return View(model);
@@ -1911,9 +1922,14 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindFarmFieldOrCropDataUpdate(q);
             }
             BindSessionIdInViewBeg(sid);
-            MannerEstimationStep18ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep18();
+            MannerEstimationStep18ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep18();
             try
             {
+                if (model == null)
+                {
+                    _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in TopSoil() action");
+                    return RedirectToDashboard();
+                }
                 await BindAllTopsoilList();
                 BindMannerFarmNameAndIdOnNavigation(sid);
                 return View(model);
@@ -2006,9 +2022,14 @@ namespace NMP.Portal.Areas.Manner.Controllers
             {
                 await BindFarmFieldOrCropDataUpdate(q);
             }
-            MannerEstimationStep19ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep19();
+            MannerEstimationStep19ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep19();
             try
             {
+                if (model == null)
+                {
+                    _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SubSoil() action");
+                    return RedirectToDashboard();
+                }
                 await BindAllSubsoilList();
                 BindMannerFarmNameAndIdOnNavigation(sid);
                 return View(model);
@@ -2069,7 +2090,12 @@ namespace NMP.Portal.Areas.Manner.Controllers
             {
                 await BindFarmFieldOrCropDataUpdate(q);
             }
-            MannerEstimationStep20ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep20();
+            MannerEstimationStep20ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep20();
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SowingDate() action");
+                return RedirectToDashboard();
+            }
             try
             {
                 BindMannerFarmNameAndIdOnNavigation(sid);
@@ -2196,7 +2222,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
 
-            MannerEstimationStep23ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep23();
+            MannerEstimationStep23ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep23();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in ApplicationMethod() action");
@@ -2282,7 +2308,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
 
-            MannerEstimationStep24ViewModel model = await _mannerEstimationLogic.GetMannerEstimationStep24();
+            MannerEstimationStep24ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep24();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in DefaultNutrientValues() action");
@@ -2490,7 +2516,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 r = true.ToString();
             }
 
-            MannerEstimationStep25ViewModel model =
+            MannerEstimationStep25ViewModel? model =
     await _mannerEstimationLogic.GetMannerEstimationStep25(!string.IsNullOrWhiteSpace(r));
 
             if (model == null)
@@ -2591,7 +2617,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             }
 
             ViewBag.IsBack = _mannerEstimationProtector.Protect(true.ToString());
-            MannerEstimationStep26ViewModel model = await _mannerEstimationLogic.GetMannerEstimationStep26();
+            MannerEstimationStep26ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep26();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in ApplicationRateMethod() action");
@@ -2719,7 +2745,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
 
                 if (error == null)
                 {
-                    model.ApplicationRate =model.CropTypeId==(int)NMP.Commons.Enums.CropTypes.Grass?manureType.ApplicationRateGrass: manureType?.ApplicationRateArable;
+                    model.ApplicationRate = model.CropTypeId == (int)NMP.Commons.Enums.CropTypes.Grass ? manureType.ApplicationRateGrass : manureType?.ApplicationRateArable;
                 }
                 else
                 {
@@ -2745,7 +2771,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
 
-            MannerEstimationStep27ViewModel model = await _mannerEstimationLogic.GetMannerEstimationStep27();
+            MannerEstimationStep27ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep27();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in ManualApplicationRate() action");
@@ -2891,7 +2917,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
 
-            MannerEstimationStep28ViewModel model = await _mannerEstimationLogic.GetMannerEstimationStep28();
+            MannerEstimationStep28ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep28();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in AreaQuantity() action");
@@ -3127,7 +3153,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             _logger.LogTrace($"{_mannerEstimationControllerForLog}  CopyEstimate() action called");
 
 
-            MannerEstimationStep21ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep21();
+            MannerEstimationStep21ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep21();
             try
             {
                 if (model == null)
@@ -3215,7 +3241,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             _logger.LogTrace($"{_mannerEstimationControllerForLog}  CopyFromEstimates() action called");
 
 
-            MannerEstimationStep22ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep22();
+            MannerEstimationStep22ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep22();
             try
             {
                 if (model == null)
@@ -3447,7 +3473,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
 
-            MannerEstimationStep29ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep29();
+            MannerEstimationStep29ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep29();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in IncorporationMethod() action");
@@ -3559,7 +3585,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
 
-            MannerEstimationStep30ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep30();
+            MannerEstimationStep30ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep30();
             if (model == null)
             {
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in IncorporationDelay() action");
@@ -3645,7 +3671,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             }
             BindSessionIdInViewBeg(sid);
 
-            MannerEstimationStep31ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep31();
+            MannerEstimationStep31ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep31();
             if (!string.IsNullOrWhiteSpace(s))
             {
                 model.IsAnyFarmExist = Convert.ToBoolean(_mannerEstimationProtector.Unprotect(s));
@@ -3707,7 +3733,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 if (newEstimationId > 0)
                 {
                     RemoveMannerEstimationSessionByKey(sessionId);
-                    
+
                     return RedirectToAction(_mannerHubPageAction, new
                     {
                         q = mannerEstimationViewModel.EncryptedMannerFarmId,
@@ -3800,7 +3826,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
             {
                 await BindApplicationDetailForUpdate(q);
             }
-            MannerEstimationStep32ViewModel model = await _mannerEstimationLogic.GetMannerEstimationStep32();
+            MannerEstimationStep32ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep32(); if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in AutumnCropNitrogenUptake() action");
+                return RedirectToDashboard();
+            }
             BindMannerFarmNameAndIdOnNavigation(sid);
             return View(model);
 
@@ -3862,7 +3892,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
             MannerEstimationStep32ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep32();
-
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SoilDrainageEndDate() action");
+                return RedirectToDashboard();
+            }
             BindMannerFarmNameAndIdOnNavigation(sid);
 
             return View(model);
@@ -3877,8 +3911,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
             BindSessionIdInViewBeg(sessionId);
             AddErrorIfNull(model.SoilDrainageEndDate, _soilDrainageEndDateKey, Resource.MsgEnterADateBeforeContinuing);
             ValidateMinMaxSoilDrainageDate(model);
-            MannerEstimationStep32ViewModel mannerEstimationStep32ViewModel = await _mannerEstimationLogic.GetMannerEstimationStep32();
-            mannerEstimationStep32ViewModel.SoilDrainageEndDate = model.SoilDrainageEndDate;
+            MannerEstimationStep32ViewModel? mannerEstimationStep32ViewModel = await _mannerEstimationLogic.GetMannerEstimationStep32();
+            if (mannerEstimationStep32ViewModel != null)
+            {
+                mannerEstimationStep32ViewModel.SoilDrainageEndDate = model.SoilDrainageEndDate;
+            }
             if (!ModelState.IsValid)
             {
                 BindMannerFarmNameAndIdOnNavigation(sessionId);
@@ -3969,12 +4006,17 @@ namespace NMP.Portal.Areas.Manner.Controllers
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog} RainfallWithinSixHour() action called");
             BindSessionIdInViewBeg(sid);
+            
             if (!string.IsNullOrWhiteSpace(q))
             {
                 await BindApplicationDetailForUpdate(q);
             }
             MannerEstimationStep32ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep32();
-
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in RainfallWithinSixHour() action");
+                return RedirectToDashboard();
+            }
             (List<RainTypeResponse> rainType, Error error) = await _organicManureLogic.FetchRainTypeList();
             if (error != null && (!string.IsNullOrWhiteSpace(error.Message)))
             {
@@ -4039,6 +4081,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
             MannerEstimationStep32ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep32();
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in EffectiveRainfall() action");
+                return RedirectToDashboard();
+            }
             if (model.IsSoilDrainageEndDateChange && model.PostCode != null && !model.IsTotalRainfallEnteredManual)
             {
                 // Effective rainfall after application
@@ -4075,6 +4122,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog} EffectiveRainfallManual() action called");
             MannerEstimationStep32ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep32();
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in EffectiveRainfallManual() action");
+                return RedirectToDashboard();
+            }
             BindSessionIdInViewBeg(sid);
             BindMannerFarmNameAndIdOnNavigation(sid);
             return View(model);
@@ -4140,6 +4192,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
             MannerEstimationStep32ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep32();
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in Windspeed() action");
+                return RedirectToDashboard();
+            }
             (List<WindspeedResponse> windspeeds, Error? error) = await _organicManureLogic.FetchWindspeedList();
 
             if (error != null && (!string.IsNullOrWhiteSpace(error.Message)))
@@ -4187,7 +4244,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 await BindApplicationDetailForUpdate(q);
             }
             MannerEstimationStep32ViewModel? model = await _mannerEstimationLogic.GetMannerEstimationStep32();
-
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in TopsoilMoisture() action");
+                return RedirectToDashboard();
+            }
             (List<MoistureTypeResponse> moisterTypes, Error error) = await _organicManureLogic.FetchMoisterTypeList();
             if (error != null && (!string.IsNullOrWhiteSpace(error.Message)))
             {
@@ -4269,6 +4330,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
             Error error = new Error();
             try
             {
+                if (model == null)
+                {
+                    _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in ConditionsAffectingNutrients() action");
+                    return RedirectToDashboard();
+                }
                 model.IsSoilDrainageEndDateChange = false;
                 BindSessionIdInViewBeg(sid);
                 BindMannerFarmNameAndIdOnNavigation(sid);
@@ -4455,7 +4521,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             return (sessionId, mannerEstimationViewModel);
         }
 
-            
+
         private async Task<(bool flowControl, IActionResult? value)> RedirectForConditionPage(string? sessionId, MannerEstimationViewModel? mannerEstimationViewModel)
         {
             if (mannerEstimationViewModel != null && (mannerEstimationViewModel.IsNewEstimate && mannerEstimationViewModel.MannerFarmId != null))
@@ -4520,7 +4586,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                     r = _mannerEstimationProtector.Protect(_mannerEstimationResultKey)
                 });
             }
-            return await    RedirectForFieldDataUpdate(sid, mannerEstimation);
+            return await RedirectForFieldDataUpdate(sid, mannerEstimation);
         }
 
         private async Task<IActionResult> RedirectForFieldDataUpdate(string sid, MannerEstimation? mannerEstimation)
@@ -4607,6 +4673,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         {
             _logger.LogTrace($"{_mannerEstimationControllerForLog} UpdateNitrogenPriceQuestion() action called");
             MannerEstimationStep33ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep33();
+          
             BindMannerFarmNameAndIdOnNavigation(sid);
             int mannerEstimationId = Convert.ToInt32(_mannerEstimationProtector.Unprotect(model.EncryptedMannerEstimateId));
             (MannerEstimation? mannerEstimation, Error? error) = await _mannerEstimationLogic.FetchMannerEstimateById(mannerEstimationId);
@@ -5109,7 +5176,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         private async Task<IActionResult> RedirectToResultWithSuccessValues(int mannerEstimateId, string succesMsg, string tabId)
         {
             (string sessionId, MannerEstimationViewModel? mannerEstimationViewModel) = await BindDataWithNewSessionId(mannerEstimateId);
-            
+
             _mannerEstimationLogic.SetMannerEstimationToSession(mannerEstimationViewModel);
             return await Task.FromResult(RedirectToAction(actionName: _mannerEstimationResultKey,
                        controllerName: _mannerEstimationKey, routeValues: new
@@ -5913,7 +5980,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                             RainfallPostApplication = application.RainfallPostApplication,
                             TotalN = application.TotalN,
                             CropAvailableNCurrentCrop = application.CropAvailableNCurrentCrop,
-                            NextGrassNitrogenCropCurrentYear=application.NextGrassNitrogenCropCurrentYear,
+                            NextGrassNitrogenCropCurrentYear = application.NextGrassNitrogenCropCurrentYear,
                             CropAvailableNitrogenFollowingCropYearTwo = application.CropAvailableNitrogenFollowingCropYearTwo,
                             TotalP2O5 = application.TotalP2O5,
                             CropAvailableP2O5 = application.CropAvailableP2O5,
@@ -6239,7 +6306,12 @@ namespace NMP.Portal.Areas.Manner.Controllers
         [HttpGet("RemoveEstimations/{sid?}")]
         public async Task<IActionResult> RemoveEstimations(string? sid, string? q)
         {
-            MannerEstimationStep40ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep40();
+            MannerEstimationStep40ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep40();
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in RemoveEstimations() action");
+                return RedirectToDashboard();
+            }
             model.EncryptedMannerFarmId = q;
             _mannerEstimationLogic.SetMannerEstimationStep40(model);
             int mannerFarmId = Convert.ToInt32(_mannerEstimationProtector.Unprotect(q));
@@ -6298,7 +6370,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 }
                 else
                 {
-                    RemoveMannerEstimationSessionByKey(sessionId);                    
+                    RemoveMannerEstimationSessionByKey(sessionId);
                     return RedirectToAction(_mannerHubPageAction, new
                     {
                         q = mannerEstimationStep40ViewModel.EncryptedMannerFarmId,
@@ -6365,7 +6437,12 @@ namespace NMP.Portal.Areas.Manner.Controllers
         [HttpGet("RemoveMannerEstimateApplication/{sid?}")]
         public async Task<IActionResult?> RemoveMannerEstimateApplication(string? sid, string? q)
         {
-            MannerEstimationStep41ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep41();
+            MannerEstimationStep41ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep41();
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in RemoveMannerEstimateApplication() action");
+                return RedirectToDashboard();
+            }
             BindSessionIdInViewBeg(sid);
             if (!string.IsNullOrWhiteSpace(q))
             {
@@ -6519,7 +6596,12 @@ namespace NMP.Portal.Areas.Manner.Controllers
         [HttpGet("RemoveMannerFarm/{sid?}")]
         public async Task<IActionResult> RemoveMannerFarm(string? sid, string? q)
         {
-            MannerEstimationStep42ViewModel model = _mannerEstimationLogic.GetMannerEstimationStep42();
+            MannerEstimationStep42ViewModel? model = _mannerEstimationLogic.GetMannerEstimationStep42();
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in RemoveMannerFarm() action");
+                return RedirectToDashboard();
+            }
             await FetchRemoveMannerFarmSelectList();
             BindSessionIdInViewBeg(sid);
             return View(model);
@@ -6577,7 +6659,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 }
                 else
                 {
-                    RemoveMannerEstimationSessionByKey(sessionId);                    
+                    RemoveMannerEstimationSessionByKey(sessionId);
                     return RedirectToAction("MannerFarmList", new
                     {
                         q = _mannerEstimationProtector.Protect(Resource.lblTrue)
@@ -6602,7 +6684,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         {
             if (!string.IsNullOrWhiteSpace(sessionId))
             {
-               _mannerEstimationLogic.RemoveMannerEstimationSession(sessionId);
+                _mannerEstimationLogic.RemoveMannerEstimationSession(sessionId);
             }
         }
         private async Task<List<SelectListItem>> FetchRemoveMannerFarmSelectList()
@@ -6757,7 +6839,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
         {
             DateTime? applicationDate = mannerEstimationViewModel.MannerEstimationStep13.ApplicationDate;
             DateTime? soilDrainageEndDate = mannerEstimationViewModel.MannerEstimationStep32.SoilDrainageEndDate;
-            if(applicationDate == null || soilDrainageEndDate == null)
+            if (applicationDate == null || soilDrainageEndDate == null)
             {
                 return false;
             }
@@ -6771,7 +6853,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             int totalRainfallDefault = await _organicManureLogic
                  .FetchRainfallByPostcodeAndDateRange(
                      JsonConvert.SerializeObject(rainfallPostCodeApplication));
-           return totalRainfallDefault != mannerEstimationViewModel.MannerEstimationStep32.TotalRainfall;
+            return totalRainfallDefault != mannerEstimationViewModel.MannerEstimationStep32.TotalRainfall;
         }
 
         private async Task<MannerEstimationViewModel> BindMannerEstimationApplicationDataForSoilOrCropTypeChange(MannerEstimationViewModel mannerEstimationViewModel)
@@ -6788,6 +6870,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             }
             return mannerEstimationViewModel;
         }
+        [HttpGet("BackRedirectActionForApplicationDate")]
         public async Task<IActionResult> BackRedirectActionForApplicationDate(string? sid)
         {
             MannerEstimationViewModel? mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession(sid);
@@ -6796,7 +6879,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 if (mannerEstimationViewModel.SoilOrCropTypeChangeCounter != 1)
                 {
                     mannerEstimationViewModel.SoilOrCropTypeChangeCounter--;
-                    await BindDataInModelIfSoilOrCropTypeChange(mannerEstimationViewModel,false);
+                    await BindDataInModelIfSoilOrCropTypeChange(mannerEstimationViewModel, false);
                     _mannerEstimationLogic.SetMannerEstimationToSession(mannerEstimationViewModel);
                 }
                 mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter = _mannerEstimationProtector.Protect(mannerEstimationViewModel.SoilOrCropTypeChangeCounter.ToString());
@@ -6972,6 +7055,6 @@ namespace NMP.Portal.Areas.Manner.Controllers
             }
             return RedirectToAction(_mannerHubPageAction, new { q = r });
         }
-        
+
     }
 }
