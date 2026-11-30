@@ -25,17 +25,17 @@ public class Field
     [Display(ResourceType = typeof(Resource), Name = nameof(Resource.lblOtherReference))]
     public string? OtherReference { get; set; }
 
-    [Range(0, 9999,
+    [Range(0d, 9999d,
     ErrorMessageResourceType = typeof(Resource),
     ErrorMessageResourceName = nameof(Resource.MsgEnterAValueBetweenZeroAndDoubleNineDoubleNine))]
     [RegularExpression("^\\d+(\\.\\d{0,2})?$", ErrorMessageResourceType = typeof(Resource), ErrorMessageResourceName = nameof(Resource.MsgTotalAreaShouldNotMoreThanTwoDecimal))]
     public decimal? TotalArea { get; set; }
-    [Range(0, 9999,
+    [Range(0d, 9999d,
     ErrorMessageResourceType = typeof(Resource),
     ErrorMessageResourceName = nameof(Resource.MsgEnterAValueBetweenZeroAndDoubleNineDoubleNine))]
     [RegularExpression("^\\d+(\\.\\d{0,2})?$", ErrorMessageResourceType = typeof(Resource), ErrorMessageResourceName = nameof(Resource.MsgCroppedAreaShouldNotMoreThanTwoDecimal))]
     public decimal? CroppedArea { get; set; }
-    [Range(0, 9999,
+    [Range(0d, 9999d,
     ErrorMessageResourceType = typeof(Resource),
     ErrorMessageResourceName = nameof(Resource.MsgEnterAValueBetweenZeroAndDoubleNineDoubleNine))]
     [RegularExpression("^\\d+(\\.\\d{0,2})?$", ErrorMessageResourceType = typeof(Resource), ErrorMessageResourceName = nameof(Resource.MsgManureNonSpreadingAreaNotMoreThanTwoDecimal))]

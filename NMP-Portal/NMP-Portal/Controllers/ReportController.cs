@@ -5057,7 +5057,10 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         _logger.LogTrace("Report Controller : LivestockNumbersMonthly() post action called");
         try
         {
-            if (model.NumbersInJanuary == null &&
+            // Overflowing/non-numeric input is already reported with the range message by this call
+            bool hasMonthBindingError = ReplaceLivestockMonthBindingErrors();
+            if (!hasMonthBindingError &&
+               model.NumbersInJanuary == null &&
                model.NumbersInFebruary == null &&
                model.NumbersInMarch == null &&
                model.NumbersInApril == null &&
@@ -5153,6 +5156,30 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
                     entry.Errors[0].ErrorMessage.Replace(mapping.Key, mapping.Value));
             }
         }
+    }
+
+    // Model binding fails (value becomes null with a generic message) when the input does not fit in an int.
+    // Replace that generic error with the range validation message.
+    private bool ReplaceLivestockMonthBindingErrors()
+    {
+        string[] monthKeys =
+        [
+            _numberInJanuary, "NumbersInFebruary", "NumbersInMarch", "NumbersInApril",
+            "NumbersInMay", "NumbersInJune", "NumbersInJuly", "NumbersInAugust",
+            "NumbersInSeptember", "NumbersInOctober", "NumbersInNovember", "NumbersInDecember"
+        ];
+
+        bool replaced = false;
+        foreach (string key in monthKeys)
+        {
+            if (ModelState.TryGetValue(key, out var entry) && entry.Errors.Count > 0)
+            {
+                entry.Errors.Clear();
+                ValidateLiveStockMonth(key);
+                replaced = true;
+            }
+        }
+        return replaced;
     }
 
     private void ValidateLiveStockMonth(string key)

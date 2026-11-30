@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
@@ -8424,11 +8424,51 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             return RedirectToAction(backPage, new { sessionId = model.SessionId });
         }
 
+        index = await FindPreviousGrassManagementIndexBackwardsAsync(model, index);
+        if (index < 0)
+        {
+            model.PreviousGrassCurrentCounter = 0;
+            model.PreviousGrassEncryptedCounter = string.Empty;
+            _cropLogic.SetCropToSession(model);
+            return RedirectToAction(PreviousGrassCurrentCounterZeroBack(model), new { sessionId = model.SessionId });
+        }
+
         model.FieldID = model.Crops[index].FieldID.Value;
         model.FieldName = (await _fieldLogic.FetchFieldByFieldId(model.Crops[index].FieldID.Value)).Name;
         model.PreviousGrassCurrentCounter = index;
         model.PreviousGrassEncryptedCounter = _fieldDataProtector.Protect(model.PreviousGrassCurrentCounter.ToString());
         return null;
+    }
+
+    // Walks back from startIndex to the nearest field that actually shows the question; -1 if none.
+    private async Task<int> FindPreviousGrassManagementIndexBackwardsAsync(PlanViewModel model, int startIndex)
+    {
+        List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
+        (List<GrassInPrevOrArableInNextYearResponse>? infoList, Error? error) =
+            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.Year ?? 0);
+
+        if (!string.IsNullOrWhiteSpace(error?.Message) || infoList == null)
+        {
+            return startIndex;
+        }
+
+        for (int i = startIndex; i >= 0; i--)
+        {
+            var info = infoList.FirstOrDefault(x => x.FieldId == model.Crops[i].FieldID);
+            if (info == null)
+            {
+                continue;
+            }
+
+            bool isCropGrass = model.Crops[i].CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass;
+            bool required = isCropGrass ? info.IsArableInNextYear == true : info.IsGrassInPrevYear == true;
+            if (required)
+            {
+                return i;
+            }
+        }
+
+        return -1;
     }
 
     private void BindPreviousGrassForCurrentCounter(PlanViewModel model)
