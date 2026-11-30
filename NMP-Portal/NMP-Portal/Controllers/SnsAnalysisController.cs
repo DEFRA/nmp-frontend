@@ -261,21 +261,7 @@ namespace NMP.Portal.Controllers
                     {
                         model.SampleDepth = null;
                         model.SoilMineralNitrogen = null;
-                        model.IsCalculateNitrogen = null;
-                        model.IsEstimateOfNitrogenMineralisation = null;
-                        model.IsBasedOnSoilOrganicMatter = null;
-                        model.NumberOfShoots = null;
-                        model.SeasonId = 0;
-                        model.GreenAreaIndexOrCropHeight = 0;
-                        model.CropHeight = null;
-                        model.GreenAreaIndex = null;
-                        model.IsCropHeight = false;
-                        model.IsGreenAreaIndex = false;
-                        model.IsNumberOfShoots = false;
-                        model.SoilOrganicMatter = null;
-                        model.AdjustmentValue = null;
-                        model.SnsIndex = 0;
-                        model.SnsValue = 0;
+                        ResetSnsValues(model);
 
                     }
                 }
@@ -298,6 +284,25 @@ namespace NMP.Portal.Controllers
             }
 
             return RedirectToAction(_soilMineralNitrogenAnalysisResultsAction, new { sessionId = model.SessionId });
+        }
+
+        private static void ResetSnsValues(SnsAnalysisViewModel model)
+        {
+            model.IsCalculateNitrogen = null;
+            model.IsEstimateOfNitrogenMineralisation = null;
+            model.IsBasedOnSoilOrganicMatter = null;
+            model.NumberOfShoots = null;
+            model.SeasonId = 0;
+            model.GreenAreaIndexOrCropHeight = 0;
+            model.CropHeight = null;
+            model.GreenAreaIndex = null;
+            model.IsCropHeight = false;
+            model.IsGreenAreaIndex = false;
+            model.IsNumberOfShoots = false;
+            model.SoilOrganicMatter = null;
+            model.AdjustmentValue = null;
+            model.SnsIndex = 0;
+            model.SnsValue = 0;
         }
 
         private void ValidateSoilMineralNitrogenAnalysisProperties(SnsAnalysisViewModel model)
@@ -917,11 +922,11 @@ namespace NMP.Portal.Controllers
 
             try
             {
-                if (!HasSnsDataInSession(sessionId))
+                SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
+                if (model==null)
                 {
                     return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
                 }
-                SnsAnalysisViewModel? model =_snsAnalysisLogic.GetSnsFromSession(sessionId);
                 BindNMPTFarmIdAndNameForNavigation(model);
                 return View(model);
             }
@@ -1610,21 +1615,7 @@ namespace NMP.Portal.Controllers
                     }
                     else
                     {
-                        model.IsCalculateNitrogen = null;
-                        model.IsEstimateOfNitrogenMineralisation = null;
-                        model.IsBasedOnSoilOrganicMatter = null;
-                        model.NumberOfShoots = null;
-                        model.SeasonId = 0;
-                        model.GreenAreaIndexOrCropHeight = 0;
-                        model.CropHeight = null;
-                        model.GreenAreaIndex = null;
-                        model.IsCropHeight = false;
-                        model.IsGreenAreaIndex = false;
-                        model.IsNumberOfShoots = false;
-                        model.SoilOrganicMatter = null;
-                        model.AdjustmentValue = null;
-                        model.SnsIndex = 0;
-                        model.SnsValue = 0;
+                        ResetSnsValues(model);
                     }
                 }
                 else
