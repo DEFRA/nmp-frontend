@@ -50,6 +50,10 @@
             }
 
         }
+        else if (Model.PreviousGrassCurrentCounter > 0)
+        {
+            backAction = "PreviousGrassManagement";
+        }
         else
         {
             bool isCereal = Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Cereals;
@@ -63,7 +67,7 @@
                 (Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.UseTheStandardFigureForAllTheseFields || Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.NoDoNotEnterAYield);
 
 
-                if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Other || ViewBag.CropInfoOneList.Count == 1)
+                if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Other || (ViewBag.CropInfoOneList != null && ViewBag.CropInfoOneList.Count == 1))
                 {
                     backAction = isUseStandardOrNoYield ? "YieldQuestion" : "Yield";
                 }
