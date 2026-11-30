@@ -2113,30 +2113,41 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         (gassInPrevOrArableInNextYearList, error) = await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.Year ?? 0);
         if (string.IsNullOrWhiteSpace(error?.Message) && gassInPrevOrArableInNextYearList != null)
         {
-            if (model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+            (bool flowControl, (bool flowControl, IActionResult value) value) = CheckRedirection(model, gassInPrevOrArableInNextYearList);
+            if (!flowControl)
             {
-                if (gassInPrevOrArableInNextYearList.Any(x => x.IsGrassInPrevYear == true))
-                {
-                    return (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId }));
-                }
-            }
-            else
-            {
-                if (gassInPrevOrArableInNextYearList.Any(x => x.IsArableInNextYear == true))
-                {
-                    if(!string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate) && model.IsCropGroupChange)
-                    {
-                        return (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId }));
-                    }
-                    if (string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate))
-                    {
-                        return (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId }));
-                    }
-                }
+                return value;
             }
         }
 
         return (flowControl: true, value: null);
+    }
+
+    private (bool flowControl, (bool flowControl, IActionResult value) value) CheckRedirection(PlanViewModel model, List<GrassInPrevOrArableInNextYearResponse> gassInPrevOrArableInNextYearList)
+    {
+        if (model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+        {
+            if (gassInPrevOrArableInNextYearList.Any(x => x.IsGrassInPrevYear == true))
+            {
+                return (flowControl: false, value: (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId })));
+            }
+        }
+        else
+        {
+            if (gassInPrevOrArableInNextYearList.Any(x => x.IsArableInNextYear == true))
+            {
+                if (!string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate) && model.IsCropGroupChange)
+                {
+                    return (flowControl: false, value: (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId })));
+                }
+                if (string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate))
+                {
+                    return (flowControl: false, value: (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId })));
+                }
+            }
+        }
+
+        return (flowControl: true, value: default);
     }
 
     private void ResetCropInfoTwo(PlanViewModel model)
