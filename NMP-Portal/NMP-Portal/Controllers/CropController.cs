@@ -5981,7 +5981,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         {
             if (model == null)
             {
-                return await Task.FromResult(RedirectToAction("FarmList", "Farm"));
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
         }

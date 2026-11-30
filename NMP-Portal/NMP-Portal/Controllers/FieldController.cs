@@ -1010,7 +1010,7 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
         if (model == null)
         {
             _logger.LogTrace("Field Controller : SoilNutrientValueType() action : Field data is not available in session");
-            return Task.FromResult(RedirectToDashboard() as IActionResult);
+            return Task.FromResult(RedirectToDashboard());
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -4171,7 +4171,7 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
         if (model == null)
         {
             _logger.LogTrace("Field Controller : HasGreaterThan30PercentClover(): field data not found in session");
-            return Task.FromResult(RedirectToDashboard() as IActionResult);
+            return Task.FromResult(RedirectToDashboard());
         }
 
         BindNMPTFarmIdAndNameForNavigation(model);

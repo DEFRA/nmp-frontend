@@ -145,7 +145,7 @@ namespace NMP.Portal.Controllers
                     if (model == null)
                     {
                         _logger.LogTrace("SoilAnalysisController: Session expired in ChangeSoilAnalysis() action.");
-                        return RedirectToAction("FarmList", "Farm", new { sessionId = sessionId });
+                        return RedirectToDashboard();
                     }
                 }
                 else if (!string.IsNullOrWhiteSpace(i))
