@@ -418,19 +418,40 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
         ValidateManureNonSpreadingArea(field);
     }
 
+    // Model binding fails (value becomes null with a generic message) when the input is not a valid decimal.
+    // Numeric input that is simply too large gets the range message; anything else gets the numbers-only message.
+    private void ReplaceAreaBindingError(string key, decimal? value)
+    {
+        if (value.HasValue || !ModelState.TryGetValue(key, out var entry) || entry.Errors.Count == 0)
+        {
+            return;
+        }
+
+        string? rawValue = entry.AttemptedValue;
+        if (string.IsNullOrWhiteSpace(rawValue))
+        {
+            return;
+        }
+
+        entry.Errors.Clear();
+        if (double.TryParse(rawValue, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out _))
+        {
+            entry.Errors.Add(Resource.MsgEnterAValueBetweenZeroAndDoubleNineDoubleNine);
+        }
+        else
+        {
+            entry.Errors.Add(string.Format(Resource.MsgEnterDataOnlyInNumber, Resource.lblArea));
+        }
+    }
+
+    private bool HasModelStateError(string key)
+    {
+        return ModelState.TryGetValue(key, out var entry) && entry.Errors.Count > 0;
+    }
+
     private void ValidateManureNonSpreadingArea(FieldViewModel field)
     {
-        if ((!ModelState.IsValid) && ModelState.ContainsKey(_manureNonSpreadingAreaModelStateKey))
-        {
-            var InvalidFormatError = ModelState[_manureNonSpreadingAreaModelStateKey]?.Errors.Count > 0 ?
-                            ModelState[_manureNonSpreadingAreaModelStateKey]?.Errors[0].ErrorMessage.ToString() : null;
-
-            if (InvalidFormatError != null && InvalidFormatError.Equals(string.Format(Resource.lblEnterNumericValue, ModelState[_manureNonSpreadingAreaModelStateKey].AttemptedValue, Resource.lblManureNonSpreadingArea)))
-            {
-                ModelState[_manureNonSpreadingAreaModelStateKey]?.Errors.Clear();
-                ModelState[_manureNonSpreadingAreaModelStateKey]?.Errors.Add(string.Format(Resource.MsgEnterDataOnlyInNumber, Resource.lblArea));
-            }
-        }
+        ReplaceAreaBindingError(_manureNonSpreadingAreaModelStateKey, field.ManureNonSpreadingArea);
 
         if (field.ManureNonSpreadingArea > field.TotalArea)
         {
@@ -440,19 +461,9 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
 
     private void ValidateCroppedArea(FieldViewModel field)
     {
-        if ((!ModelState.IsValid) && ModelState.ContainsKey(_croppedAreaModelStateKey))
-        {
-            var InvalidFormatError = ModelState[_croppedAreaModelStateKey]?.Errors.Count > 0 ?
-                            ModelState[_croppedAreaModelStateKey]?.Errors[0].ErrorMessage.ToString() : null;
+        ReplaceAreaBindingError(_croppedAreaModelStateKey, field.CroppedArea);
 
-            if (InvalidFormatError != null && InvalidFormatError.Equals(string.Format(Resource.lblEnterNumericValue, ModelState[_croppedAreaModelStateKey].AttemptedValue, Resource.lblCroppedArea)))
-            {
-                ModelState[_croppedAreaModelStateKey]?.Errors.Clear();
-                ModelState[_croppedAreaModelStateKey]?.Errors.Add(string.Format(Resource.MsgEnterDataOnlyInNumber, Resource.lblArea));
-            }
-        }
-
-        if (field.CroppedArea == null || field.CroppedArea == 0)
+        if ((field.CroppedArea == null || field.CroppedArea == 0) && !HasModelStateError(_croppedAreaModelStateKey))
         {
             ModelState.AddModelError(_croppedAreaModelStateKey, Resource.MsgEnterTheCroppedArea);
         }
@@ -466,19 +477,9 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
 
     private void ValidateTotalArea(FieldViewModel field)
     {
-        if ((!ModelState.IsValid) && ModelState.ContainsKey(_totalAreaModelStateKey))
-        {
-            var InvalidFormatError = ModelState[_totalAreaModelStateKey]?.Errors.Count > 0 ?
-                            ModelState[_totalAreaModelStateKey]?.Errors[0].ErrorMessage.ToString() : null;
+        ReplaceAreaBindingError(_totalAreaModelStateKey, field.TotalArea);
 
-            if (InvalidFormatError != null && InvalidFormatError.Equals(string.Format(Resource.lblEnterNumericValue, ModelState[_totalAreaModelStateKey].AttemptedValue, Resource.lblTotalFieldArea)))
-            {
-                ModelState[_totalAreaModelStateKey]?.Errors.Clear();
-                ModelState[_totalAreaModelStateKey]?.Errors.Add(string.Format(Resource.MsgEnterDataOnlyInNumber, Resource.lblArea));
-            }
-        }
-
-        if (field.TotalArea == null || field.TotalArea == 0)
+        if ((field.TotalArea == null || field.TotalArea == 0) && !HasModelStateError(_totalAreaModelStateKey))
         {
             ModelState.AddModelError(_totalAreaModelStateKey, Resource.MsgEnterTotalFieldArea);
         }
