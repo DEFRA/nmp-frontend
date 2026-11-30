@@ -211,6 +211,13 @@ namespace NMP.Portal.Controllers
             }
         }
 
+
+        private SnsAnalysisViewModel? BindSessionData(Guid? sessionId)
+        {
+            SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
+            BindNMPTFarmIdAndNameForNavigation(model);
+            return model;
+        }
         [HttpGet]
         public IActionResult SoilMineralNitrogenAnalysisResults(Guid? sessionId)
         {
@@ -220,11 +227,10 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new {sessionId=sessionId});
+                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
                 }
 
-                SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
-                BindNMPTFarmIdAndNameForNavigation(model);
+                SnsAnalysisViewModel? model = BindSessionData(sessionId);
 
                 return View(model);
             }
@@ -402,8 +408,7 @@ namespace NMP.Portal.Controllers
                     return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
 
                 }
-                SnsAnalysisViewModel model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
-                BindNMPTFarmIdAndNameForNavigation(model);
+                SnsAnalysisViewModel? model = BindSessionData(sessionId);
                 return View(model);
 
             }
@@ -1576,11 +1581,11 @@ namespace NMP.Portal.Controllers
             _logger.LogTrace($"SnsAnalysis Controller : SampleDepth() action called");
             try
             {
-                if (!HasSnsDataInSession(sessionId))
+                SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
+                if (model==null)
                 {
                     return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
-                }
-                SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
+                }                
                 BindNMPTFarmIdAndNameForNavigation(model);
                 return View(model);
             }
