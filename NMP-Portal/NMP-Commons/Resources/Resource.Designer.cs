@@ -1026,6 +1026,33 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to About your nitrogen recommendation.
+        /// </summary>
+        public static string lblAboutYourNitrogenRecommendation {
+            get {
+                return ResourceManager.GetString("lblAboutYourNitrogenRecommendation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The recommendations for {0} are based on a breakeven ratio of 5. This is the cost of 1kg of nitrogen from fertiliser divided by the value of 1kg of grain. If the price of nitrogen fertiliser or grain changes you can use the AHDB nitrogen fertiliser adjustment calculator to work out how much to increase or reduce your application. &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/knowledge-library/nitrogen-fertiliser-adjustment-calculator-for-cereals-and-oilseeds&quot;&gt;View the AHDB Nitrogen fertiliser adjustment calc [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string lblAboutYourNutrientRecommendationForCerealCrop {
+            get {
+                return ResourceManager.GetString("lblAboutYourNutrientRecommendationForCerealCrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The recommendations for winter oilseed rape are based on a breakeven ratio of 2.5. This is the cost of 1kg of nitrogen from fertiliser divided by the value of 1kg of rapeseed. If the price of nitrogen fertiliser or grain changes you can use the AHDB nitrogen fertiliser adjustment calculator to work out how much to increase or reduce your application. &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/knowledge-library/nitrogen-fertiliser-adjustment-calculator-for-cereals-and-oilseeds&quot;&gt;View the AHDB Nitrogen ferti [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string lblAboutYourNutrientRecommendationForWinterOilseedRape {
+            get {
+                return ResourceManager.GetString("lblAboutYourNutrientRecommendationForWinterOilseedRape", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Above 300 sea level.
         /// </summary>
         public static string lblAbove300SeaLevel {

@@ -167,7 +167,28 @@
                                             @Resource.lblSourceRb209
                                         }
                                     </p>
+                                    @if (ViewBag.CountryId == (int)NMP.Commons.Enums.FarmCountry.England)
+                                    {
 
+                                        <h2 class="govuk-heading-s">
+                                            @Resource.lblAboutYourNitrogenRecommendation
+                                        </h2>
+
+                                        <p class="govuk-body-m margin-bottom-forty">
+                                            @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterWheat ||
+                                            crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterBarley ||
+                                            crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringBarley ||
+                                            crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOats ||
+                                            crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringOats)
+                                            {
+                                                @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForCerealCrop, crop.CropTypeName.ToLower()))
+                                            }
+                                            else if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape)
+                                            {
+                                                @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForWinterOilseedRape, crop.CropTypeName.ToLower()))
+                                            }
+                                        </p>
+                                    }
                                     @if (Model.RecommendationComments != null && Model.RecommendationComments.Count > 0)
                                     {
 

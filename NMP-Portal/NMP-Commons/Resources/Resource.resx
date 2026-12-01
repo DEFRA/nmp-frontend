@@ -8762,4 +8762,13 @@ following crop year 2</value>
   <data name="lblAreaOfHoldingInsideAnNVZ" xml:space="preserve">
     <value>Area of holding inside an NVZ</value>
   </data>
+  <data name="lblAboutYourNutrientRecommendationForCerealCrop" xml:space="preserve">
+    <value>The recommendations for {0} are based on a breakeven ratio of 5. This is the cost of 1kg of nitrogen from fertiliser divided by the value of 1kg of grain. If the price of nitrogen fertiliser or grain changes you can use the AHDB nitrogen fertiliser adjustment calculator to work out how much to increase or reduce your application. &lt;a target="_blank" href="https://ahdb.org.uk/knowledge-library/nitrogen-fertiliser-adjustment-calculator-for-cereals-and-oilseeds"&gt;View the AHDB Nitrogen fertiliser adjustment calculator (opens in new tab).&lt;/a&gt;</value>
+  </data>
+  <data name="lblAboutYourNutrientRecommendationForWinterOilseedRape" xml:space="preserve">
+    <value>The recommendations for winter oilseed rape are based on a breakeven ratio of 2.5. This is the cost of 1kg of nitrogen from fertiliser divided by the value of 1kg of rapeseed. If the price of nitrogen fertiliser or grain changes you can use the AHDB nitrogen fertiliser adjustment calculator to work out how much to increase or reduce your application. &lt;a target="_blank" href="https://ahdb.org.uk/knowledge-library/nitrogen-fertiliser-adjustment-calculator-for-cereals-and-oilseeds"&gt;View the AHDB Nitrogen fertiliser adjustment calculator (opens in new tab).&lt;/a&gt;</value>
+  </data>
+  <data name="lblAboutYourNitrogenRecommendation" xml:space="preserve">
+    <value>About your nitrogen recommendation</value>
+  </data>
 </root>
