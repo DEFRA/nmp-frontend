@@ -2113,23 +2113,41 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         (gassInPrevOrArableInNextYearList, error) = await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.Year ?? 0);
         if (string.IsNullOrWhiteSpace(error?.Message) && gassInPrevOrArableInNextYearList != null)
         {
-            if (model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+            (bool flowControl, (bool flowControl, IActionResult value) value) = CheckRedirection(model, gassInPrevOrArableInNextYearList);
+            if (!flowControl)
             {
-                if (gassInPrevOrArableInNextYearList.Any(x => x.IsGrassInPrevYear == true))
-                {
-                    return (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId }));
-                }
-            }
-            else
-            {
-                if (gassInPrevOrArableInNextYearList.Any(x => x.IsArableInNextYear == true))
-                {
-                    return (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId }));
-                }
+                return value;
             }
         }
 
         return (flowControl: true, value: null);
+    }
+
+    private (bool flowControl, (bool flowControl, IActionResult value) value) CheckRedirection(PlanViewModel model, List<GrassInPrevOrArableInNextYearResponse> gassInPrevOrArableInNextYearList)
+    {
+        if (model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+        {
+            if (gassInPrevOrArableInNextYearList.Any(x => x.IsGrassInPrevYear == true))
+            {
+                return (flowControl: false, value: (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId })));
+            }
+        }
+        else
+        {
+            if (gassInPrevOrArableInNextYearList.Any(x => x.IsArableInNextYear == true))
+            {
+                if (!string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate) && model.IsCropGroupChange)
+                {
+                    return (flowControl: false, value: (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId })));
+                }
+                if (string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate))
+                {
+                    return (flowControl: false, value: (flowControl: false, value: RedirectToAction(_previousGrassManagement, new { sessionId = model.SessionId })));
+                }
+            }
+        }
+
+        return (flowControl: true, value: default);
     }
 
     private void ResetCropInfoTwo(PlanViewModel model)
@@ -6418,6 +6436,14 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 model.Crops.ForEach(x => x.PreviousGrass = null);
                 model.FreshWeightYieldsPerField = null;
             }
+            else if (model.IsCheckAnswer && planViewModel.PotentialCut != model.PotentialCut
+                && model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                && model.SwardTypeId != (int)NMP.Commons.Enums.SwardType.GrassWithLowClover)
+            {
+                // Number of cuts/grazings changed and this journey reaches FreshWeightYieldsDefault (Scotland, not low
+                // clover), so the yield rows no longer match. Without this flag an unchanged "No" answer skips the Manual page.
+                model.IsFreshWeightYieldsDefaultChange = true;
+            }
 
             _cropLogic.SetCropToSession(model);
             return RedirectToAction(_defoliationSequenceActionName, new { sessionId = model.SessionId });
@@ -6455,6 +6481,8 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 }
                 else
                 {
+                    // Low clover leaves GrassClassCounter at Crops.Count; reset it or the site-class lookup in the yields pages overflows.
+                    model.GrassClassCounter = 0;
                     model.FreshWeightDefaultCounter = 0;
                     model.FreshWeightManualCounter = 0;
                     model.FreshWeightDefaultEncryptedCounter = _fieldDataProtector.Protect(model.FreshWeightDefaultCounter.ToString());
