@@ -23,17 +23,16 @@
         <govuk-footer-meta>
             <govuk-footer-meta-items>
                 <govuk-footer-meta-item asp-action="Index" asp-controller="AccessibilityStatement" asp-area="">@Resource.lblAccessibilityStatement</govuk-footer-meta-item>
-                <govuk-footer-meta-item>
-                    <a class="govuk-footer__link" href="https://www.gov.uk/government/collections/defras-privacy-notices"
-                       target="_blank"
-                       rel="noopener noreferrer">
+                <govuk-footer-meta-item link-target="_blank" link-rel="noreferrer noopener" link-href="https://www.gov.uk/government/collections/defras-privacy-notices">                    
                         @Resource.lblPrivacyNotice <span class="govuk-visually-hidden">(opens in new tab)</span>
-                    </a>
                 </govuk-footer-meta-item>
-                <govuk-footer-meta-item asp-action="Index" asp-controller="Cookie" asp-area="" >@Resource.lblCookies</govuk-footer-meta-item>
+                <govuk-footer-meta-item asp-action="Index" asp-controller="Cookie" asp-area="" >                    
+                    @Resource.lblCookies</govuk-footer-meta-item>
                 <govuk-footer-meta-item asp-action="Index" asp-controller="AcceptTerms" asp-area="">@Resource.lblTermsOfUse</govuk-footer-meta-item>
             </govuk-footer-meta-items>
         </govuk-footer-meta>
+        <govuk-footer-content-licence />
+        <govuk-footer-copyright />
     </govuk-footer>
 }
 @section BodyEnd {
