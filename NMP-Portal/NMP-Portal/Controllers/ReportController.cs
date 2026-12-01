@@ -8146,7 +8146,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         var endDate = new DateTime(year - 1, 12, 31, 0, 0, 0, DateTimeKind.Unspecified);
         var result = new WinterOilseedAutumnSpring();
         var (response, error) = await _reportLogic.FetchOrganicManureFertiliserByCropId(cropId);
-        if (error != null || response == null)
+        if (!string.IsNullOrWhiteSpace(error?.Message) || response == null)
             return result;
 
         var fertilisers = response.FertiliserManures ?? Enumerable.Empty<FertiliserManure>();
