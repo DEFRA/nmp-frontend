@@ -3546,18 +3546,25 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         }
         else
         {
-            bool isUseStandardOrNoYield =
-            (model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.UseTheStandardFigureForAllTheseFields || model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.NoDoNotEnterAYield);
-
-            if (model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Other || cropInfoOneList.Count == 1)
+            if (model.CropTypeID == (int)NMP.Commons.Enums.CropTypes.UncroppedOrFallow)
             {
-                action = isUseStandardOrNoYield
-                         ? _yieldQuestion
-                         : _yield;
+                action = _cropGroupName;
             }
             else
             {
-                action = _cropInfoOne;
+                bool isUseStandardOrNoYield =
+                (model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.UseTheStandardFigureForAllTheseFields || model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.NoDoNotEnterAYield);
+
+                if (model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Other || cropInfoOneList.Count == 1)
+                {
+                    action = isUseStandardOrNoYield
+                             ? _yieldQuestion
+                             : _yield;
+                }
+                else
+                {
+                    action = _cropInfoOne;
+                }
             }
 
         }
@@ -4885,6 +4892,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 return RedirectToAction(_isPermanentSward, new { sessionId = model.SessionId });
             }
             return RedirectToAction(_currentSwardActionName, new { sessionId = model.SessionId });
+        }
+        if(model.CropTypeID==(int)NMP.Commons.Enums.CropTypes.UncroppedOrFallow)
+        {
+            return RedirectToAction(_cropInfoOne, new { sessionId = model.SessionId });
         }
         return RedirectToAction("VarietyName", new { sessionId = model.SessionId });
     }
