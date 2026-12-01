@@ -7707,7 +7707,7 @@ released later in the year – see &lt;strong&gt;Next Releases&lt;/strong&gt; be
     <value>If you are using evidence from another farm, it must come from the same nitrate vulnerable zone (NVZ), with a similar soil type. It must show the soil nutrient values where yields were achieved from the same crop, using the same crop management system.</value>
   </data>
   <data name="lblFarmAverageYieldAdjustmentContentEight" xml:space="preserve">
-    <value>You must have at least 3 years of record to demonstrate the actual yields achieved.</value>
+    <value>You must have at least 3 years of records to demonstrate the actual yields achieved.</value>
   </data>
   <data name="lblFarmAverageYieldAdjustmentContentNine" xml:space="preserve">
     <value>Do you want to enter a farm average yield for any of these crops?</value>

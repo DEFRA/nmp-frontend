@@ -6239,7 +6239,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You must have at least 3 years of record to demonstrate the actual yields achieved..
+        ///   Looks up a localized string similar to You must have at least 3 years of records to demonstrate the actual yields achieved..
         /// </summary>
         public static string lblFarmAverageYieldAdjustmentContentEight {
             get {
