@@ -7707,7 +7707,7 @@ released later in the year – see &lt;strong&gt;Next Releases&lt;/strong&gt; be
     <value>If you are using evidence from another farm, it must come from the same nitrate vulnerable zone (NVZ), with a similar soil type. It must show the soil nutrient values where yields were achieved from the same crop, using the same crop management system.</value>
   </data>
   <data name="lblFarmAverageYieldAdjustmentContentEight" xml:space="preserve">
-    <value>You must have at least 3 years of record to demonstrate the actual yields achieved.</value>
+    <value>You must have at least 3 years of records to demonstrate the actual yields achieved.</value>
   </data>
   <data name="lblFarmAverageYieldAdjustmentContentNine" xml:space="preserve">
     <value>Do you want to enter a farm average yield for any of these crops?</value>
@@ -8610,7 +8610,7 @@ following crop year 2</value>
     <value>Enter the values for your fresh weight yields for each cut or grazing</value>
   </data>
   <data name="lblWeUseTheFreshWeightYieldToGivePhosphate" xml:space="preserve">
-    <value>We use the fresh weight yield to give phosphate and potash recommendation. AHDB publish guidance on measuring grass yields.</value>
+    <value>We use the fresh weight yield to give phosphate and potash recommendations. AHDB publish guidance on measuring grass yields.</value>
   </data>
   <data name="lblEnterTheValuesForYourFreshWeightYieldInField" xml:space="preserve">
     <value>Enter the values for your fresh weight yields for each cut or grazing in {0}</value>
@@ -8761,5 +8761,14 @@ following crop year 2</value>
   </data>
   <data name="lblAreaOfHoldingInsideAnNVZ" xml:space="preserve">
     <value>Area of holding inside an NVZ</value>
+  </data>
+  <data name="lblAboutYourNutrientRecommendationForCerealCrop" xml:space="preserve">
+    <value>The recommendations for {0} are based on a breakeven ratio of 5. This is the cost of 1kg of nitrogen from fertiliser divided by the value of 1kg of grain. If the price of nitrogen fertiliser or grain changes you can use the AHDB nitrogen fertiliser adjustment calculator to work out how much to increase or reduce your application. &lt;a target="_blank" href="https://ahdb.org.uk/knowledge-library/nitrogen-fertiliser-adjustment-calculator-for-cereals-and-oilseeds"&gt;View the AHDB Nitrogen fertiliser adjustment calculator (opens in new tab).&lt;/a&gt;</value>
+  </data>
+  <data name="lblAboutYourNutrientRecommendationForWinterOilseedRape" xml:space="preserve">
+    <value>The recommendations for winter oilseed rape are based on a breakeven ratio of 2.5. This is the cost of 1kg of nitrogen from fertiliser divided by the value of 1kg of rapeseed. If the price of nitrogen fertiliser or grain changes you can use the AHDB nitrogen fertiliser adjustment calculator to work out how much to increase or reduce your application. &lt;a target="_blank" href="https://ahdb.org.uk/knowledge-library/nitrogen-fertiliser-adjustment-calculator-for-cereals-and-oilseeds"&gt;View the AHDB Nitrogen fertiliser adjustment calculator (opens in new tab).&lt;/a&gt;</value>
+  </data>
+  <data name="lblAboutYourNitrogenRecommendation" xml:space="preserve">
+    <value>About your nitrogen recommendation</value>
   </data>
 </root>
