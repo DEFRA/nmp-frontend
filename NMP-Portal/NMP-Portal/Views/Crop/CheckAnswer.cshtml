@@ -448,27 +448,28 @@
                             @(Model.CropGroupName == null ? Resource.lblNotEntered : Model.CropGroupName)
                         </govuk-summary-list-row-value>
                         <govuk-summary-list-row-actions>
-                            <govuk-summary-list-row-action asp-action="CropGroupName"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @Resource.lblWhatWouldYouLikeToCallThisCropGroup</span></govuk-summary-list-row-action>
+                             <govuk-summary-list-row-action asp-action="CropGroupName"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @Resource.lblWhatWouldYouLikeToCallThisCropGroup</span></govuk-summary-list-row-action>
                         </govuk-summary-list-row-actions>
                     </govuk-summary-list-row>
                 }
-
-                @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+                @if (Model.CropTypeID != (int)NMP.Commons.Enums.CropTypes.UncroppedOrFallow)
                 {
-                    @* @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Potatoes)
+                    @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+                    {
+                        @* @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Potatoes)
                         { *@
-                    <govuk-summary-list-row>
-                        <govuk-summary-list-row-key>
-                            @Resource.lblVarietyNameForCheckAnswer
-                        </govuk-summary-list-row-key>
-                        <govuk-summary-list-row-value>
-                            @(string.IsNullOrWhiteSpace(Model.Variety) ? Resource.lblNotEntered : Model.Variety)
-                        </govuk-summary-list-row-value>
-                        <govuk-summary-list-row-actions>
-                            <govuk-summary-list-row-action asp-action="VarietyName"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @Resource.lblVarietyNameForCheckAnswer</span></govuk-summary-list-row-action>
-                        </govuk-summary-list-row-actions>
-                    </govuk-summary-list-row>
-                    @* }
+                        <govuk-summary-list-row>
+                            <govuk-summary-list-row-key>
+                                @Resource.lblVarietyNameForCheckAnswer
+                            </govuk-summary-list-row-key>
+                            <govuk-summary-list-row-value>
+                                @(string.IsNullOrWhiteSpace(Model.Variety) ? Resource.lblNotEntered : Model.Variety)
+                            </govuk-summary-list-row-value>
+                            <govuk-summary-list-row-actions>
+                                <govuk-summary-list-row-action asp-action="VarietyName"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @Resource.lblVarietyNameForCheckAnswer</span></govuk-summary-list-row-action>
+                            </govuk-summary-list-row-actions>
+                        </govuk-summary-list-row>
+                        @* }
                         else
                         {
                             <govuk-summary-list-row class=@((string.IsNullOrWhiteSpace(Model.Variety))?"govuk-error-message":"")>
@@ -483,680 +484,680 @@
                                 </govuk-summary-list-row-actions>
                             </govuk-summary-list-row>
                         } *@
-                }
-                @if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Grass)
-                {
-                    @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland)
-                    {
-                        <govuk-summary-list-row class=@((!Model.IsPermanentSward.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @Resource.lblIsThisAPermanentSward
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @(Model.IsPermanentSward == null ? Resource.lblNotSet : isPermanentGrass)
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-                                <govuk-summary-list-row-action asp-action="isPermanentSward"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @Resource.lblIsThisAPermanentSward</span></govuk-summary-list-row-action>
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
                     }
-                    @if (Model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland || Model.IsPermanentSward == false)
-                    {
-                        <govuk-summary-list-row class=@((!Model.CurrentSward.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @(Model.FieldList.Count == 1 ? Resource.lblIsThisANewSwardOrExistingSward : string.Format(Resource.lblAreTheseNewSwardOrExistingSwardInTheseFields, Resource.lblTheseFields))
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @(Model.CurrentSward == null ? Resource.lblNotSet : currentSward)
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-                                <govuk-summary-list-row-action asp-action="CurrentSward"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @(Model.FieldList.Count == 1 ? Resource.lblIsThisANewSwardOrExistingSward : string.Format(Resource.lblAreTheseNewSwardOrExistingSwardInTheseFields, Resource.lblTheseFields))</span></govuk-summary-list-row-action>
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
-                    }
-
-                }
-                @if (
-    (
-        Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
-        && Model.CurrentSward != (int)NMP.Commons.Enums.CurrentSward.ExistingSward
-        && Model.IsPermanentSward == false
-    )
-    || Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass
-    || (
-        Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.England
-        && Model.CurrentSward != (int)NMP.Commons.Enums.CurrentSward.ExistingSward
-    )
-)
-                {
                     @if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Grass)
                     {
-                        <govuk-summary-list-row class=@((!Model.GrassSeason.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @string.Format(Resource.lblWhenIsTheSwardInTheseFields, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields), Model.Year)
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @(Model.GrassSeason == null ? Resource.lblNotSet : Model.GrassSeasonName)
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-                                <govuk-summary-list-row-action asp-action="GrassSeason"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @string.Format(Resource.lblWhenIsTheSwardInTheseFields, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields), Model.Year) </span></govuk-summary-list-row-action>
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
+                        @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland)
+                        {
+                            <govuk-summary-list-row class=@((!Model.IsPermanentSward.HasValue) ? "govuk-error-message" : "")>
+                                <govuk-summary-list-row-key>
+                                    @Resource.lblIsThisAPermanentSward
+                                </govuk-summary-list-row-key>
+                                <govuk-summary-list-row-value>
+                                    @(Model.IsPermanentSward == null ? Resource.lblNotSet : isPermanentGrass)
+                                </govuk-summary-list-row-value>
+                                <govuk-summary-list-row-actions>
+                                    <govuk-summary-list-row-action asp-action="isPermanentSward"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @Resource.lblIsThisAPermanentSward</span></govuk-summary-list-row-action>
+                                </govuk-summary-list-row-actions>
+                            </govuk-summary-list-row>
+                        }
+                        @if (Model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland || Model.IsPermanentSward == false)
+                        {
+                            <govuk-summary-list-row class=@((!Model.CurrentSward.HasValue) ? "govuk-error-message" : "")>
+                                <govuk-summary-list-row-key>
+                                    @(Model.FieldList.Count == 1 ? Resource.lblIsThisANewSwardOrExistingSward : string.Format(Resource.lblAreTheseNewSwardOrExistingSwardInTheseFields, Resource.lblTheseFields))
+                                </govuk-summary-list-row-key>
+                                <govuk-summary-list-row-value>
+                                    @(Model.CurrentSward == null ? Resource.lblNotSet : currentSward)
+                                </govuk-summary-list-row-value>
+                                <govuk-summary-list-row-actions>
+                                    <govuk-summary-list-row-action asp-action="CurrentSward"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @(Model.FieldList.Count == 1 ? Resource.lblIsThisANewSwardOrExistingSward : string.Format(Resource.lblAreTheseNewSwardOrExistingSwardInTheseFields, Resource.lblTheseFields))</span></govuk-summary-list-row-action>
+                                </govuk-summary-list-row-actions>
+                            </govuk-summary-list-row>
+                        }
 
                     }
+                    @if (
+        (
+            Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+            && Model.CurrentSward != (int)NMP.Commons.Enums.CurrentSward.ExistingSward
+            && Model.IsPermanentSward == false
+        )
+        || Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass
+        || (
+            Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.England
+            && Model.CurrentSward != (int)NMP.Commons.Enums.CurrentSward.ExistingSward
+        )
+    )
+                    {
+                        @if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Grass)
+                        {
+                            <govuk-summary-list-row class=@((!Model.GrassSeason.HasValue) ? "govuk-error-message" : "")>
+                                <govuk-summary-list-row-key>
+                                    @string.Format(Resource.lblWhenIsTheSwardInTheseFields, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields), Model.Year)
+                                </govuk-summary-list-row-key>
+                                <govuk-summary-list-row-value>
+                                    @(Model.GrassSeason == null ? Resource.lblNotSet : Model.GrassSeasonName)
+                                </govuk-summary-list-row-value>
+                                <govuk-summary-list-row-actions>
+                                    <govuk-summary-list-row-action asp-action="GrassSeason"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @string.Format(Resource.lblWhenIsTheSwardInTheseFields, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields), Model.Year) </span></govuk-summary-list-row-action>
+                                </govuk-summary-list-row-actions>
+                            </govuk-summary-list-row>
 
-                    <govuk-summary-list-row class=@((!Model.SowingDateQuestion.HasValue) ? "govuk-error-message" : "")>
-                        <govuk-summary-list-row-key>
-                            @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
-                            {
-                                @string.Format(Resource.lblDoYouHaveADateForWhenYouPlantedYour, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
-                            }
-                            else
-                            {
-                                @string.Format(Resource.lblDoYouHaveADateForWhenYouSowedYour, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
-                            }
-                        </govuk-summary-list-row-key>
-                        <govuk-summary-list-row-value>
-                            @{
-                                string sowingDateText;
+                        }
 
-                                if (!Model.SowingDateQuestion.HasValue)
+                        <govuk-summary-list-row class=@((!Model.SowingDateQuestion.HasValue) ? "govuk-error-message" : "")>
+                            <govuk-summary-list-row-key>
+                                @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
                                 {
-                                    sowingDateText = Resource.lblNotSet;
-                                }
-                                else if (Model.Crops.Count == 1 && Model.SowingDateQuestion == (int)NMP.Commons.Enums.SowingDateQuestion.YesIHaveASingleDateForAllTheseFields)
-                                {
-                                    sowingDateText = Resource.lblYes;
+                                    @string.Format(Resource.lblDoYouHaveADateForWhenYouPlantedYour, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
                                 }
                                 else
                                 {
-                                    sowingDateText = sowingDateQuestion;
+                                    @string.Format(Resource.lblDoYouHaveADateForWhenYouSowedYour, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
                                 }
-                            }
+                            </govuk-summary-list-row-key>
+                            <govuk-summary-list-row-value>
+                                @{
+                                    string sowingDateText;
 
-                            @sowingDateText
-
-                        </govuk-summary-list-row-value>
-                        <govuk-summary-list-row-actions>
-                            <govuk-summary-list-row-action asp-action="SowingDateQuestion"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
-                                @Resource.lblChange
-                                <span class="govuk-visually-hidden">
-                                    string cropName = GetCropName(Model);
-                                    @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+                                    if (!Model.SowingDateQuestion.HasValue)
                                     {
-
-                                        @string.Format(Resource.lblDoYouHaveADateForWhenYouPlantedYour, cropName)
+                                        sowingDateText = Resource.lblNotSet;
+                                    }
+                                    else if (Model.Crops.Count == 1 && Model.SowingDateQuestion == (int)NMP.Commons.Enums.SowingDateQuestion.YesIHaveASingleDateForAllTheseFields)
+                                    {
+                                        sowingDateText = Resource.lblYes;
                                     }
                                     else
                                     {
-                                        @string.Format(Resource.lblDoYouHaveADateForWhenYouSowedYour, cropName)
+                                        sowingDateText = sowingDateQuestion;
                                     }
-                                </span>
-                            </govuk-summary-list-row-action>
-                        </govuk-summary-list-row-actions>
-                    </govuk-summary-list-row>
-                    @if (Model.SowingDateQuestion == (int)NMP.Commons.Enums.SowingDateQuestion.YesIHaveASingleDateForAllTheseFields)
-                    {
+                                }
 
-                        string questionText;
-                        if (!isGrass)
-                        {
-                            if (hasMultipleCrops && isSingleDateForAll)
-                            {
-                                questionText = string.Format(Resource.lblWhatIsThePlantingDateForYearInTheseField, cropName);
-                            }
-                            else
-                            {
-                                questionText = string.Format(Resource.lblWhatIsThePlantingDate, cropName, Model.Crops[0].FieldName);
-                            }
-                        }
-                        else
-                        {
-                            if (hasMultipleCrops && isSingleDateForAll)
-                            {
-                                questionText = string.Format(Resource.lblWhatIsTheSowingDateForCrop, cropName);
-                            }
-                            else
-                            {
-                                questionText = string.Format(Resource.lblWhatIsTheSowingDateForCropInField, cropName, Model.Crops[0].FieldName);
-                            }
-                        }
-                        <govuk-summary-list-row class=@((!Model.Crops[0].SowingDate.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @questionText
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @(Model.Crops[0].SowingDate.HasValue ? Model.Crops[0].SowingDate.Value.Date.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotSet)
+                                @sowingDateText
+
                             </govuk-summary-list-row-value>
                             <govuk-summary-list-row-actions>
-                                <govuk-summary-list-row-action asp-action="SowingDate"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@Model.SowingDateEncryptedCounter">
+                                <govuk-summary-list-row-action asp-action="SowingDateQuestion"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
                                     @Resource.lblChange
                                     <span class="govuk-visually-hidden">
-                                        @questionText
+                                        string cropName = GetCropName(Model);
+                                        @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+                                        {
+
+                                            @string.Format(Resource.lblDoYouHaveADateForWhenYouPlantedYour, cropName)
+                                        }
+                                        else
+                                        {
+                                            @string.Format(Resource.lblDoYouHaveADateForWhenYouSowedYour, cropName)
+                                        }
                                     </span>
                                 </govuk-summary-list-row-action>
                             </govuk-summary-list-row-actions>
                         </govuk-summary-list-row>
-
-
-                    }
-                    else if (Model.SowingDateQuestion == (int)NMP.Commons.Enums.SowingDateQuestion.YesIHaveDifferentDatesForEachOfTheseFields)
-                    {
-                        @foreach (var crop in Model.Crops)
+                        @if (Model.SowingDateQuestion == (int)NMP.Commons.Enums.SowingDateQuestion.YesIHaveASingleDateForAllTheseFields)
                         {
-                            <govuk-summary-list-row class=@((!crop.SowingDate.HasValue) ? "govuk-error-message" : "")>
+
+                            string questionText;
+                            if (!isGrass)
+                            {
+                                if (hasMultipleCrops && isSingleDateForAll)
+                                {
+                                    questionText = string.Format(Resource.lblWhatIsThePlantingDateForYearInTheseField, cropName);
+                                }
+                                else
+                                {
+                                    questionText = string.Format(Resource.lblWhatIsThePlantingDate, cropName, Model.Crops[0].FieldName);
+                                }
+                            }
+                            else
+                            {
+                                if (hasMultipleCrops && isSingleDateForAll)
+                                {
+                                    questionText = string.Format(Resource.lblWhatIsTheSowingDateForCrop, cropName);
+                                }
+                                else
+                                {
+                                    questionText = string.Format(Resource.lblWhatIsTheSowingDateForCropInField, cropName, Model.Crops[0].FieldName);
+                                }
+                            }
+                            <govuk-summary-list-row class=@((!Model.Crops[0].SowingDate.HasValue) ? "govuk-error-message" : "")>
                                 <govuk-summary-list-row-key>
-                                    @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
-                                    {
-                                        @string.Format(Resource.lblSowingDiffrentDateForCheckAnswer, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType, crop.FieldName)
-                                    }
-                                    else
-                                    {
-                                        @string.Format(Resource.lblWhatIsTheSowingDateForCropInField, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType, crop.FieldName)
-                                    }
+                                    @questionText
                                 </govuk-summary-list-row-key>
                                 <govuk-summary-list-row-value>
-                                    @(crop.SowingDate.HasValue? crop.SowingDate.Value.Date.ToString("dd MMMM yyyy") : Resource.lblNotSet)
+                                    @(Model.Crops[0].SowingDate.HasValue ? Model.Crops[0].SowingDate.Value.Date.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotSet)
                                 </govuk-summary-list-row-value>
                                 <govuk-summary-list-row-actions>
-                                    <govuk-summary-list-row-action asp-action="SowingDate"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter">
+                                     <govuk-summary-list-row-action asp-action="SowingDate"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@Model.SowingDateEncryptedCounter">
                                         @Resource.lblChange
                                         <span class="govuk-visually-hidden">
-                                            @if (!isGrass)
-                                            {
-                                                @string.Format(Resource.lblSowingDiffrentDateForCheckAnswer, cropName, crop.FieldName)
-                                            }
-                                            else
-                                            {
-                                                @string.Format(Resource.lblWhatIsTheSowingDateForCropInField, cropName, crop.FieldName)
-                                            }
+                                            @questionText
+                                        </span>
+                                    </govuk-summary-list-row-action>
+                                </govuk-summary-list-row-actions>
+                            </govuk-summary-list-row>
+
+
+                        }
+                        else if (Model.SowingDateQuestion == (int)NMP.Commons.Enums.SowingDateQuestion.YesIHaveDifferentDatesForEachOfTheseFields)
+                        {
+                            @foreach (var crop in Model.Crops)
+                            {
+                                <govuk-summary-list-row class=@((!crop.SowingDate.HasValue) ? "govuk-error-message" : "")>
+                                    <govuk-summary-list-row-key>
+                                        @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+                                        {
+                                            @string.Format(Resource.lblSowingDiffrentDateForCheckAnswer, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType, crop.FieldName)
+                                        }
+                                        else
+                                        {
+                                            @string.Format(Resource.lblWhatIsTheSowingDateForCropInField, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType, crop.FieldName)
+                                        }
+                                    </govuk-summary-list-row-key>
+                                    <govuk-summary-list-row-value>
+                                        @(crop.SowingDate.HasValue? crop.SowingDate.Value.Date.ToString("dd MMMM yyyy") : Resource.lblNotSet)
+                                    </govuk-summary-list-row-value>
+                                    <govuk-summary-list-row-actions>
+                                        <govuk-summary-list-row-action asp-action="SowingDate"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter">
+                                            @Resource.lblChange
+                                            <span class="govuk-visually-hidden">
+                                                @if (!isGrass)
+                                                {
+                                                    @string.Format(Resource.lblSowingDiffrentDateForCheckAnswer, cropName, crop.FieldName)
+                                                }
+                                                else
+                                                {
+                                                    @string.Format(Resource.lblWhatIsTheSowingDateForCropInField, cropName, crop.FieldName)
+                                                }
+                                            </span>
+                                        </govuk-summary-list-row-action>
+                                    </govuk-summary-list-row-actions>
+                                </govuk-summary-list-row>
+                            }
+                        }
+                    }
+                    @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
+                    {
+                        @if (Model.FieldList.Count > 1 || (Model.Crops.Count == 1))
+                        {
+                            <govuk-summary-list-row class=@((string.IsNullOrWhiteSpace(yieldQuestion)) ? "govuk-error-message" : "")>
+                                <govuk-summary-list-row-key>
+                                    @yieldQuestionText
+                                </govuk-summary-list-row-key>
+                                <govuk-summary-list-row-value>
+                                    @(string.IsNullOrWhiteSpace(yieldQuestion) ? Resource.lblNotSet : yieldQuestion)
+                                </govuk-summary-list-row-value>
+                                <govuk-summary-list-row-actions>
+                                    <govuk-summary-list-row-action asp-action="YieldQuestion"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
+                                        @Resource.lblChange
+                                        <span class="govuk-visually-hidden">
+                                            @yieldQuestionText
                                         </span>
                                     </govuk-summary-list-row-action>
                                 </govuk-summary-list-row-actions>
                             </govuk-summary-list-row>
                         }
-                    }
-                }
-                @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Grass)
-                {
-                    @if (Model.FieldList.Count > 1 || (Model.Crops.Count == 1))
-                    {
-                        <govuk-summary-list-row class=@((string.IsNullOrWhiteSpace(yieldQuestion)) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @yieldQuestionText
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @(string.IsNullOrWhiteSpace(yieldQuestion) ? Resource.lblNotSet : yieldQuestion)
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-                                <govuk-summary-list-row-action asp-action="YieldQuestion"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
-                                    @Resource.lblChange
-                                    <span class="govuk-visually-hidden">
-                                        @yieldQuestionText
-                                    </span>
-                                </govuk-summary-list-row-action>
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
-                    }
 
-                    @if (Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields)
-                    {
-                        var isOptional = ViewBag.IsYieldOptional != null;
-                        var isMultiple = Model.Crops.Count > 1 && Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields;
-                        string cropName = GetCropName(Model);
-                        string yieldLabel;
-
-                        if (isOptional)
+                        @if (Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields)
                         {
-                            yieldLabel = isMultiple
-                            ? string.Format(Resource.lblWhatIsTheExpectedYieldForSingleForDefaultYield, cropName)
-                            : string.Format(Resource.lblWhatIsTheDifferentExpectedYieldForDefaultYield, cropName, Model.Crops[0].FieldName);
-                        }
-                        else
-                        {
-                            yieldLabel = isMultiple
-                            ? string.Format(Resource.lblWhatIsTheExpectedYieldForSingle, cropName)
-                            : string.Format(Resource.lblWhatIsTheDifferentExpectedYield, cropName, Model.Crops[0].FieldName);
-                        }
+                            var isOptional = ViewBag.IsYieldOptional != null;
+                            var isMultiple = Model.Crops.Count > 1 && Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields;
+                            string cropName = GetCropName(Model);
+                            string yieldLabel;
 
-                        string manualyieldText;
-                        if (isOptional && isMultiple) manualyieldText = string.Format(Resource.lblWhatIsTheExpectedYieldForSingleForDefaultYield, cropName);
-                        else if (isOptional) manualyieldText = string.Format(Resource.lblWhatIsTheDifferentExpectedYieldForDefaultYield, cropName, Model.Crops[0].FieldName);
-                        else if (isMultiple) manualyieldText = string.Format(Resource.lblWhatIsTheExpectedYieldForSingle, cropName);
-                        else manualyieldText = string.Format(Resource.lblWhatIsTheDifferentExpectedYield, cropName, Model.Crops[0].FieldName);
+                            if (isOptional)
+                            {
+                                yieldLabel = isMultiple
+                                ? string.Format(Resource.lblWhatIsTheExpectedYieldForSingleForDefaultYield, cropName)
+                                : string.Format(Resource.lblWhatIsTheDifferentExpectedYieldForDefaultYield, cropName, Model.Crops[0].FieldName);
+                            }
+                            else
+                            {
+                                yieldLabel = isMultiple
+                                ? string.Format(Resource.lblWhatIsTheExpectedYieldForSingle, cropName)
+                                : string.Format(Resource.lblWhatIsTheDifferentExpectedYield, cropName, Model.Crops[0].FieldName);
+                            }
 
-                        <govuk-summary-list-row class=@((ViewBag.DefaultYield == null && !Model.Crops[0].Yield.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
+                            string manualyieldText;
+                            if (isOptional && isMultiple) manualyieldText = string.Format(Resource.lblWhatIsTheExpectedYieldForSingleForDefaultYield, cropName);
+                            else if (isOptional) manualyieldText = string.Format(Resource.lblWhatIsTheDifferentExpectedYieldForDefaultYield, cropName, Model.Crops[0].FieldName);
+                            else if (isMultiple) manualyieldText = string.Format(Resource.lblWhatIsTheExpectedYieldForSingle, cropName);
+                            else manualyieldText = string.Format(Resource.lblWhatIsTheDifferentExpectedYield, cropName, Model.Crops[0].FieldName);
 
-                                @yieldLabel
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @if (ViewBag.DefaultYield == null && (!Model.Crops[0].Yield.HasValue))
-                                {
-                                    @Resource.lblNotSet
-                                }
-                                else
-                                {
-                                    @FormatYield(Model.Crops[0].Yield)
-                                }
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-                                @if (Model.Crops[0].Yield == null && (Model.YieldQuestion == null) && (!string.IsNullOrWhiteSpace(Model.EncryptedIsCropUpdate)))
-                                {
-                                    <govuk-summary-list-row-action asp-action="YieldQuestion"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q=@Model.YieldEncryptedCounter>
-                                        @Resource.lblChange
-                                        <span class="govuk-visually-hidden">
-                                            @yieldLabel
-                                        </span>
-                                    </govuk-summary-list-row-action>
-                                }
-                                else
-                                {
-                                    <govuk-summary-list-row-action asp-action="Yield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q=@Model.YieldEncryptedCounter>
-                                        @Resource.lblChange
-                                        <span class="govuk-visually-hidden">
-                                            @manualyieldText
-                                        </span>
-                                    </govuk-summary-list-row-action>
-                                }
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
-
-
-
-                    }
-                    else if (Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterDifferentFiguresForEachField)
-                    {
-                        @foreach (var crop in Model.Crops)
-                        {
-                            string cropName;
-                            if (Model.CropGroupId == OtherGroupId) cropName = Model.OtherCropName;
-                            else if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Potatoes) cropName = Model.Variety;
-                            else cropName = Model.CropType;
-                            <govuk-summary-list-row class=@((ViewBag.DefaultYield == null && !crop.Yield.HasValue) ? "govuk-error-message" : "")>
+                            <govuk-summary-list-row class=@((ViewBag.DefaultYield == null && !Model.Crops[0].Yield.HasValue) ? "govuk-error-message" : "")>
                                 <govuk-summary-list-row-key>
-                                    @if (ViewBag.IsYieldOptional != null)
-                                    {
-                                        @string.Format(Resource.lblWhatIsTheDifferentExpectedYieldForDefaultYield, cropName, crop.FieldName)
-                                    }
-                                    else
-                                    {
-                                        @string.Format(Resource.lblWhatIsTheDifferentExpectedYield, cropName, crop.FieldName)
-                                    }
+
+                                    @yieldLabel
                                 </govuk-summary-list-row-key>
                                 <govuk-summary-list-row-value>
-                                    @if (ViewBag.DefaultYield == null && (!crop.Yield.HasValue))
+                                    @if (ViewBag.DefaultYield == null && (!Model.Crops[0].Yield.HasValue))
                                     {
                                         @Resource.lblNotSet
                                     }
                                     else
                                     {
-                                        @FormatYield(crop.Yield)
+                                        @FormatYield(Model.Crops[0].Yield)
                                     }
                                 </govuk-summary-list-row-value>
                                 <govuk-summary-list-row-actions>
-                                    <govuk-summary-list-row-action asp-action="Yield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q=@crop.EncryptedCounter>
-                                        @Resource.lblChange
-                                        <span class="govuk-visually-hidden">
-                                            @if (ViewBag.IsYieldOptional != null)
-                                            {
-                                                @string.Format(Resource.lblWhatIsTheDifferentExpectedYieldForDefaultYield, cropName, crop.FieldName)
-                                            }
-                                            else
-                                            {
-                                                @string.Format(Resource.lblWhatIsTheDifferentExpectedYield, cropName, crop.FieldName)
-                                            }
-                                        </span>
-                                    </govuk-summary-list-row-action>
-                                </govuk-summary-list-row-actions>
-                            </govuk-summary-list-row>
-                        }
-                    }
-                    else if (Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.UseTheStandardFigureForAllTheseFields)
-                    {
-
-                        <govuk-summary-list-row class=@((ViewBag.DefaultYield == null && !Model.Crops[0].Yield.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @string.Format(Resource.lblWhatIsTheExpectedYieldForSingle, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @if (ViewBag.DefaultYield != null && (!Model.Crops[0].Yield.HasValue))
-                                {
-                                    @Resource.lblNotSet
-                                }
-                                else
-                                {
-                                    @FormatYield(Model.Crops[0].Yield)
-                                }
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-                                @* <govuk-summary-list-row-action asp-action="Yield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q=@Model.YieldEncryptedCounter>@Resource.lblChange</govuk-summary-list-row-action> *@
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
-
-                    }
-                    @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Other && ((Model.CropInfo1 == null && (!string.IsNullOrWhiteSpace(Model.EncryptedIsCropUpdate))) || Model.CropInfo1 != null && Model.CropInfo1 != 0))
-                    {
-                        @if (ViewBag.CropInfoOneQuestion != null)
-                        {
-                            <govuk-summary-list-row class=@((!Model.CropInfo1.HasValue) ? "govuk-error-message" : "")>
-                                <govuk-summary-list-row-key>
-                                    @if (ViewBag.CropInfoOneQuestion != null)
+                                    @if (Model.Crops[0].Yield == null && (Model.YieldQuestion == null) && (!string.IsNullOrWhiteSpace(Model.EncryptedIsCropUpdate)))
                                     {
-                                        @ViewBag.CropInfoOneQuestion
-                                    }
-                                </govuk-summary-list-row-key>
-                                <govuk-summary-list-row-value>
-                                    @(Model.CropInfo1.HasValue? Model.CropInfo1Name: Resource.lblNotSet)
-                                </govuk-summary-list-row-value>
-                                <govuk-summary-list-row-actions>
-
-                                    <govuk-summary-list-row-action asp-action="CropInfoOne"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
-                                        @Resource.lblChange
-                                        <span class="govuk-visually-hidden">
-                                            @if (ViewBag.CropInfoOneQuestion != null)
-                                            {
-                                                @ViewBag.CropInfoOneQuestion
-                                            }
-                                        </span>
-                                    </govuk-summary-list-row-action>
-                                </govuk-summary-list-row-actions>
-                            </govuk-summary-list-row>
-                        }
-
-                    }
-                    @if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Cereals)
-                    {
-                        <govuk-summary-list-row class=@((!Model.CropInfo2.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @string.Format(Resource.lblCropInfo2ForCheckAnswer, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @(Model.CropInfo2.HasValue? Model.CropInfo2Name: Resource.lblNotSet)
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-                                <govuk-summary-list-row-action asp-action="CropInfoTwo"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
-                                    @Resource.lblChange
-                                    <span class="govuk-visually-hidden">
-                                        @string.Format(Resource.lblCropInfo2ForCheckAnswer, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
-                                    </span>
-                                </govuk-summary-list-row-action>
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
-                    }
-                }
-
-                @if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Grass)
-                {
-                    <govuk-summary-list-row class=@((!Model.SwardTypeId.HasValue) ? "govuk-error-message" : "")>
-                        <govuk-summary-list-row-key>
-                            @string.Format(Resource.lblWhatIsTheSwardTypeForTheseFields, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields), Model.Crops[0].Year)
-                        </govuk-summary-list-row-key>
-                        <govuk-summary-list-row-value>
-                            @(Model.SwardTypeId == null ? Resource.lblNotSet : ViewBag.SwardType)
-                        </govuk-summary-list-row-value>
-                        <govuk-summary-list-row-actions>
-                            <govuk-summary-list-row-action asp-action="SwardType"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
-                                @Resource.lblChange
-                                <span class="govuk-visually-hidden">
-                                    @string.Format(Resource.lblWhatIsTheSwardTypeForTheseFields, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields), Model.Crops[0].Year)
-                                </span>
-                            </govuk-summary-list-row-action>
-                        </govuk-summary-list-row-actions>
-                    </govuk-summary-list-row>
-
-                    <govuk-summary-list-row class=@((!Model.SwardManagementId.HasValue) ? "govuk-error-message" : "")>
-                        <govuk-summary-list-row-key>
-                            @string.Format(Resource.lblHowWillTheseFieldsBeManaged, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields))
-                        </govuk-summary-list-row-key>
-                        <govuk-summary-list-row-value>
-                            @(Model.SwardManagementId == null ? Resource.lblNotSet : ViewBag.SwardManagementName)
-                        </govuk-summary-list-row-value>
-                        <govuk-summary-list-row-actions>
-                            <govuk-summary-list-row-action asp-action="GrassManagement"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
-                                @Resource.lblChange
-                                <span class="govuk-visually-hidden"> @string.Format(Resource.lblHowWillTheseFieldsBeManaged, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields))</span>
-                            </govuk-summary-list-row-action>
-                        </govuk-summary-list-row-actions>
-                    </govuk-summary-list-row>
-
-                    <govuk-summary-list-row class=@((!Model.PotentialCut.HasValue) ? "govuk-error-message" : "")>
-                        <govuk-summary-list-row-key>
-                            @potentialCutText
-                        </govuk-summary-list-row-key>
-                        <govuk-summary-list-row-value>
-                            @(Model.PotentialCut == null ? Resource.lblNotSet : potentialCutName)
-                        </govuk-summary-list-row-value>
-                        <govuk-summary-list-row-actions>
-                            <govuk-summary-list-row-action asp-action="Defoliation"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
-                                @Resource.lblChange
-                                <span class="govuk-visually-hidden">
-                                    @potentialCutText
-                                </span>
-                            </govuk-summary-list-row-action>
-                        </govuk-summary-list-row-actions>
-                    </govuk-summary-list-row>
-                    @if (Model.SwardManagementId == (int)NMP.Commons.Enums.SwardManagement.GrazingAndSilage || Model.SwardManagementId == (int)NMP.Commons.Enums.SwardManagement.GrazingAndHay)
-                    {
-                        <govuk-summary-list-row class=@((!Model.DefoliationSequenceId.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @defoliationSequenceText
-                            </govuk-summary-list-row-key>
-                            @if (Model.DefoliationSequenceId == null)
-                            {
-                                <govuk-summary-list-row-value>
-                                    @Resource.lblNotSet
-                                </govuk-summary-list-row-value>
-                            }
-                            else
-                            {
-                                <govuk-summary-list-row-value>
-                                    @for (int i = 0; i < ViewBag.DefoliationSequenceName.Length; i++)
-                                    {
-                                        @(i + 1 + ". " + ViewBag.DefoliationSequenceName[i])
-                                        <br />
-                                    }
-                                </govuk-summary-list-row-value>
-                            }
-                            <govuk-summary-list-row-actions>
-                                <govuk-summary-list-row-action asp-action="DefoliationSequence"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @defoliationSequenceText </span></govuk-summary-list-row-action>
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
-                    }
-
-
-                    @if ((Model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && Model.SwardTypeId == (int)NMP.Commons.Enums.SwardType.Grass) || (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland && Model.SwardTypeId == (int)NMP.Commons.Enums.SwardType.GrassWithLowClover))
-                    {
-                        @if (Model.GrassClassQuestion == null)
-                        {
-                            @foreach (var crop in Model.Crops)
-                            {
-                                <govuk-summary-list-row class=@((!crop.Yield.HasValue) ? "govuk-error-message" : "")>
-                                    <govuk-summary-list-row-key>
-                                        @string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForField, crop.FieldName, Model.Crops[0].Year)
-                                    </govuk-summary-list-row-key>
-                                    <govuk-summary-list-row-value>
-                                        @(crop.Yield == null ? Resource.lblNotSet : (string.Format("{0:N0} {1}", Convert.ToInt32(crop.Yield), Resource.lblTonnesPerHectare)))
-                                    </govuk-summary-list-row-value>
-                                    <govuk-summary-list-row-actions>
-                                        <govuk-summary-list-row-action asp-action="GrassClass"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter">@Resource.lblChange <span class="govuk-visually-hidden"> @string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForField, crop.FieldName, Model.Crops[0].Year)</span></govuk-summary-list-row-action>
-                                    </govuk-summary-list-row-actions>
-                                </govuk-summary-list-row>
-                            }
-                        }
-                        else
-                        {
-                            string ggcQuestion = "";
-                            <govuk-summary-list-row class=@((!Model.GrassClassQuestion.HasValue) ? "govuk-error-message" : "")>
-                                <govuk-summary-list-row-key>
-                                    @Resource.lblDoYouWantToEnterTheSameTargetYieldForTheseFields
-                                </govuk-summary-list-row-key>
-                                <govuk-summary-list-row-value>
-
-                                    @if (Model.GrassClassQuestion == null)
-                                    {
-                                        ggcQuestion = Resource.lblNotSet;
+                                        <govuk-summary-list-row-action asp-action="YieldQuestion"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q=@Model.YieldEncryptedCounter>
+                                            @Resource.lblChange
+                                            <span class="govuk-visually-hidden">
+                                                @yieldLabel
+                                            </span>
+                                        </govuk-summary-list-row-action>
                                     }
                                     else
                                     {
-                                        if (Model.GrassClassQuestion == 1)
-                                        {
-                                            ggcQuestion = Resource.lblYesEnterTheSameTargetYieldForTheseFields;
-                                        }
-                                        else
-                                        {
-                                            ggcQuestion = Resource.lblNoEnterADifferentTargetYieldForEachFields;
-                                        }
+                                        <govuk-summary-list-row-action asp-action="Yield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q=@Model.YieldEncryptedCounter>
+                                            @Resource.lblChange
+                                            <span class="govuk-visually-hidden">
+                                                @manualyieldText
+                                            </span>
+                                        </govuk-summary-list-row-action>
                                     }
-                                    @ggcQuestion
-                                </govuk-summary-list-row-value>
-                                <govuk-summary-list-row-actions>
-                                    <govuk-summary-list-row-action asp-action="GrassClass"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForField, Model.FieldName, Model.Crops[0].Year)</span></govuk-summary-list-row-action>
                                 </govuk-summary-list-row-actions>
                             </govuk-summary-list-row>
 
+
+
+                        }
+                        else if (Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterDifferentFiguresForEachField)
+                        {
                             @foreach (var crop in Model.Crops)
                             {
-                                <govuk-summary-list-row class=@((!crop.Yield.HasValue) ? "govuk-error-message" : "")>
+                                string cropName;
+                                if (Model.CropGroupId == OtherGroupId) cropName = Model.OtherCropName;
+                                else if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Potatoes) cropName = Model.Variety;
+                                else cropName = Model.CropType;
+                                <govuk-summary-list-row class=@((ViewBag.DefaultYield == null && !crop.Yield.HasValue) ? "govuk-error-message" : "")>
                                     <govuk-summary-list-row-key>
-                                        @(Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields ? string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForFields, Model.Crops[0].Year) : string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldFor, crop.FieldName, crop.Year))
+                                        @if (ViewBag.IsYieldOptional != null)
+                                        {
+                                            @string.Format(Resource.lblWhatIsTheDifferentExpectedYieldForDefaultYield, cropName, crop.FieldName)
+                                        }
+                                        else
+                                        {
+                                            @string.Format(Resource.lblWhatIsTheDifferentExpectedYield, cropName, crop.FieldName)
+                                        }
                                     </govuk-summary-list-row-key>
                                     <govuk-summary-list-row-value>
-                                        @(crop.Yield == null ? Resource.lblNotSet : (string.Concat(Convert.ToInt32(crop.Yield).ToString(), " ", Resource.lblTonnesPerHectare)))
+                                        @if (ViewBag.DefaultYield == null && (!crop.Yield.HasValue))
+                                        {
+                                            @Resource.lblNotSet
+                                        }
+                                        else
+                                        {
+                                            @FormatYield(crop.Yield)
+                                        }
+                                    </govuk-summary-list-row-value>
+                                    <govuk-summary-list-row-actions>
+                                        <govuk-summary-list-row-action asp-action="Yield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q=@crop.EncryptedCounter>
+                                            @Resource.lblChange
+                                            <span class="govuk-visually-hidden">
+                                                @if (ViewBag.IsYieldOptional != null)
+                                                {
+                                                    @string.Format(Resource.lblWhatIsTheDifferentExpectedYieldForDefaultYield, cropName, crop.FieldName)
+                                                }
+                                                else
+                                                {
+                                                    @string.Format(Resource.lblWhatIsTheDifferentExpectedYield, cropName, crop.FieldName)
+                                                }
+                                            </span>
+                                        </govuk-summary-list-row-action>
+                                    </govuk-summary-list-row-actions>
+                                </govuk-summary-list-row>
+                            }
+                        }
+                        else if (Model.YieldQuestion == (int)NMP.Commons.Enums.YieldQuestion.UseTheStandardFigureForAllTheseFields)
+                        {
+
+                            <govuk-summary-list-row class=@((ViewBag.DefaultYield == null && !Model.Crops[0].Yield.HasValue) ? "govuk-error-message" : "")>
+                                <govuk-summary-list-row-key>
+                                    @string.Format(Resource.lblWhatIsTheExpectedYieldForSingle, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
+                                </govuk-summary-list-row-key>
+                                <govuk-summary-list-row-value>
+                                    @if (ViewBag.DefaultYield != null && (!Model.Crops[0].Yield.HasValue))
+                                    {
+                                        @Resource.lblNotSet
+                                    }
+                                    else
+                                    {
+                                        @FormatYield(Model.Crops[0].Yield)
+                                    }
+                                </govuk-summary-list-row-value>
+                                <govuk-summary-list-row-actions>
+                                    @* <govuk-summary-list-row-action asp-action="Yield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q=@Model.YieldEncryptedCounter>@Resource.lblChange</govuk-summary-list-row-action> *@
+                                </govuk-summary-list-row-actions>
+                            </govuk-summary-list-row>
+
+                        }
+                        @if (Model.CropGroupId != (int)NMP.Commons.Enums.CropGroup.Other && ((Model.CropInfo1 == null && (!string.IsNullOrWhiteSpace(Model.EncryptedIsCropUpdate))) || Model.CropInfo1 != null && Model.CropInfo1 != 0))
+                        {
+                            @if (ViewBag.CropInfoOneQuestion != null)
+                            {
+                                <govuk-summary-list-row class=@((!Model.CropInfo1.HasValue) ? "govuk-error-message" : "")>
+                                    <govuk-summary-list-row-key>
+                                        @if (ViewBag.CropInfoOneQuestion != null)
+                                        {
+                                            @ViewBag.CropInfoOneQuestion
+                                        }
+                                    </govuk-summary-list-row-key>
+                                    <govuk-summary-list-row-value>
+                                        @(Model.CropInfo1.HasValue? Model.CropInfo1Name: Resource.lblNotSet)
                                     </govuk-summary-list-row-value>
                                     <govuk-summary-list-row-actions>
 
-                                        <govuk-summary-list-row-action asp-action="DryMatterYield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter">
+                                        <govuk-summary-list-row-action asp-action="CropInfoOne"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
                                             @Resource.lblChange
                                             <span class="govuk-visually-hidden">
-                                                @(Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields ? string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForFields, Model.Crops[0].Year) : string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldFor, crop.FieldName, crop.Year))
+                                                @if (ViewBag.CropInfoOneQuestion != null)
+                                                {
+                                                    @ViewBag.CropInfoOneQuestion
+                                                }
+                                            </span>
+                                        </govuk-summary-list-row-action>
+                                    </govuk-summary-list-row-actions>
+                                </govuk-summary-list-row>
+                            }
+
+                        }
+                        @if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Cereals)
+                        {
+                            <govuk-summary-list-row class=@((!Model.CropInfo2.HasValue) ? "govuk-error-message" : "")>
+                                <govuk-summary-list-row-key>
+                                    @string.Format(Resource.lblCropInfo2ForCheckAnswer, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
+                                </govuk-summary-list-row-key>
+                                <govuk-summary-list-row-value>
+                                    @(Model.CropInfo2.HasValue? Model.CropInfo2Name: Resource.lblNotSet)
+                                </govuk-summary-list-row-value>
+                                <govuk-summary-list-row-actions>
+                                    <govuk-summary-list-row-action asp-action="CropInfoTwo"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
+                                        @Resource.lblChange
+                                        <span class="govuk-visually-hidden">
+                                            @string.Format(Resource.lblCropInfo2ForCheckAnswer, Model.CropGroupId == OtherGroupId ? Model.OtherCropName : Model.CropType)
+                                        </span>
+                                    </govuk-summary-list-row-action>
+                                </govuk-summary-list-row-actions>
+                            </govuk-summary-list-row>
+                        }
+                    }
+
+                    @if (Model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Grass)
+                    {
+                        <govuk-summary-list-row class=@((!Model.SwardTypeId.HasValue) ? "govuk-error-message" : "")>
+                            <govuk-summary-list-row-key>
+                                @string.Format(Resource.lblWhatIsTheSwardTypeForTheseFields, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields), Model.Crops[0].Year)
+                            </govuk-summary-list-row-key>
+                            <govuk-summary-list-row-value>
+                                @(Model.SwardTypeId == null ? Resource.lblNotSet : ViewBag.SwardType)
+                            </govuk-summary-list-row-value>
+                            <govuk-summary-list-row-actions>
+                                <govuk-summary-list-row-action asp-action="SwardType"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
+                                    @Resource.lblChange
+                                    <span class="govuk-visually-hidden">
+                                        @string.Format(Resource.lblWhatIsTheSwardTypeForTheseFields, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields), Model.Crops[0].Year)
+                                    </span>
+                                </govuk-summary-list-row-action>
+                            </govuk-summary-list-row-actions>
+                        </govuk-summary-list-row>
+
+                        <govuk-summary-list-row class=@((!Model.SwardManagementId.HasValue) ? "govuk-error-message" : "")>
+                            <govuk-summary-list-row-key>
+                                @string.Format(Resource.lblHowWillTheseFieldsBeManaged, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields))
+                            </govuk-summary-list-row-key>
+                            <govuk-summary-list-row-value>
+                                @(Model.SwardManagementId == null ? Resource.lblNotSet : ViewBag.SwardManagementName)
+                            </govuk-summary-list-row-value>
+                            <govuk-summary-list-row-actions>
+                                <govuk-summary-list-row-action asp-action="GrassManagement"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
+                                    @Resource.lblChange
+                                    <span class="govuk-visually-hidden"> @string.Format(Resource.lblHowWillTheseFieldsBeManaged, (Model.FieldList.Count == 1 ? Model.Crops[0].FieldName : Resource.lblTheseFields))</span>
+                                </govuk-summary-list-row-action>
+                            </govuk-summary-list-row-actions>
+                        </govuk-summary-list-row>
+
+                        <govuk-summary-list-row class=@((!Model.PotentialCut.HasValue) ? "govuk-error-message" : "")>
+                            <govuk-summary-list-row-key>
+                                @potentialCutText
+                            </govuk-summary-list-row-key>
+                            <govuk-summary-list-row-value>
+                                @(Model.PotentialCut == null ? Resource.lblNotSet : potentialCutName)
+                            </govuk-summary-list-row-value>
+                            <govuk-summary-list-row-actions>
+                                <govuk-summary-list-row-action asp-action="Defoliation"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">
+                                    @Resource.lblChange
+                                    <span class="govuk-visually-hidden">
+                                        @potentialCutText
+                                    </span>
+                                </govuk-summary-list-row-action>
+                            </govuk-summary-list-row-actions>
+                        </govuk-summary-list-row>
+                        @if (Model.SwardManagementId == (int)NMP.Commons.Enums.SwardManagement.GrazingAndSilage || Model.SwardManagementId == (int)NMP.Commons.Enums.SwardManagement.GrazingAndHay)
+                        {
+                            <govuk-summary-list-row class=@((!Model.DefoliationSequenceId.HasValue) ? "govuk-error-message" : "")>
+                                <govuk-summary-list-row-key>
+                                    @defoliationSequenceText
+                                </govuk-summary-list-row-key>
+                                @if (Model.DefoliationSequenceId == null)
+                                {
+                                    <govuk-summary-list-row-value>
+                                        @Resource.lblNotSet
+                                    </govuk-summary-list-row-value>
+                                }
+                                else
+                                {
+                                    <govuk-summary-list-row-value>
+                                        @for (int i = 0; i < ViewBag.DefoliationSequenceName.Length; i++)
+                                        {
+                                            @(i + 1 + ". " + ViewBag.DefoliationSequenceName[i])
+                                            <br />
+                                        }
+                                    </govuk-summary-list-row-value>
+                                }
+                                <govuk-summary-list-row-actions>
+                                    <govuk-summary-list-row-action asp-action="DefoliationSequence"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @defoliationSequenceText </span></govuk-summary-list-row-action>
+                                </govuk-summary-list-row-actions>
+                            </govuk-summary-list-row>
+                        }
+
+
+                        @if ((Model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && Model.SwardTypeId == (int)NMP.Commons.Enums.SwardType.Grass) || (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland && Model.SwardTypeId == (int)NMP.Commons.Enums.SwardType.GrassWithLowClover))
+                        {
+                            @if (Model.GrassClassQuestion == null)
+                            {
+                                @foreach (var crop in Model.Crops)
+                                {
+                                    <govuk-summary-list-row class=@((!crop.Yield.HasValue) ? "govuk-error-message" : "")>
+                                        <govuk-summary-list-row-key>
+                                            @string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForField, crop.FieldName, Model.Crops[0].Year)
+                                        </govuk-summary-list-row-key>
+                                        <govuk-summary-list-row-value>
+                                            @(crop.Yield == null ? Resource.lblNotSet : (string.Format("{0:N0} {1}", Convert.ToInt32(crop.Yield), Resource.lblTonnesPerHectare)))
+                                        </govuk-summary-list-row-value>
+                                        <govuk-summary-list-row-actions>
+                                            <govuk-summary-list-row-action asp-action="GrassClass"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter">@Resource.lblChange <span class="govuk-visually-hidden"> @string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForField, crop.FieldName, Model.Crops[0].Year)</span></govuk-summary-list-row-action>
+                                        </govuk-summary-list-row-actions>
+                                    </govuk-summary-list-row>
+                                }
+                            }
+                            else
+                            {
+                                string ggcQuestion = "";
+                                <govuk-summary-list-row class=@((!Model.GrassClassQuestion.HasValue) ? "govuk-error-message" : "")>
+                                    <govuk-summary-list-row-key>
+                                        @Resource.lblDoYouWantToEnterTheSameTargetYieldForTheseFields
+                                    </govuk-summary-list-row-key>
+                                    <govuk-summary-list-row-value>
+
+                                        @if (Model.GrassClassQuestion == null)
+                                        {
+                                            ggcQuestion = Resource.lblNotSet;
+                                        }
+                                        else
+                                        {
+                                            if (Model.GrassClassQuestion == 1)
+                                            {
+                                                ggcQuestion = Resource.lblYesEnterTheSameTargetYieldForTheseFields;
+                                            }
+                                            else
+                                            {
+                                                ggcQuestion = Resource.lblNoEnterADifferentTargetYieldForEachFields;
+                                            }
+                                        }
+                                        @ggcQuestion
+                                    </govuk-summary-list-row-value>
+                                    <govuk-summary-list-row-actions>
+                                        <govuk-summary-list-row-action asp-action="GrassClass"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForField, Model.FieldName, Model.Crops[0].Year)</span></govuk-summary-list-row-action>
+                                    </govuk-summary-list-row-actions>
+                                </govuk-summary-list-row>
+
+                                @foreach (var crop in Model.Crops)
+                                {
+                                    <govuk-summary-list-row class=@((!crop.Yield.HasValue) ? "govuk-error-message" : "")>
+                                        <govuk-summary-list-row-key>
+                                            @(Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields ? string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForFields, Model.Crops[0].Year) : string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldFor, crop.FieldName, crop.Year))
+                                        </govuk-summary-list-row-key>
+                                        <govuk-summary-list-row-value>
+                                            @(crop.Yield == null ? Resource.lblNotSet : (string.Concat(Convert.ToInt32(crop.Yield).ToString(), " ", Resource.lblTonnesPerHectare)))
+                                        </govuk-summary-list-row-value>
+                                        <govuk-summary-list-row-actions>
+
+                                            <govuk-summary-list-row-action asp-action="DryMatterYield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter">
+                                                @Resource.lblChange
+                                                <span class="govuk-visually-hidden">
+                                                    @(Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields ? string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForFields, Model.Crops[0].Year) : string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldFor, crop.FieldName, crop.Year))
+                                                </span>
+                                            </govuk-summary-list-row-action>
+
+                                        </govuk-summary-list-row-actions>
+                                    </govuk-summary-list-row>
+                                    @if (Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields)
+                                    {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland && (Model.SwardTypeId == (int)NMP.Commons.Enums.SwardType.RedClover || Model.SwardTypeId == (int)NMP.Commons.Enums.SwardType.GrassWithHighClover))
+                        {
+                            @for (int i=0; i< Model.Crops.Count; i++)
+                            {
+                                string defaultValueText = Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault switch
+                                {
+                                    null => Resource.lblNotSet,
+                                    false => Resource.lblNo,
+                                    true => Resource.lblYes
+                                };
+                                <govuk-summary-list-row class=@((!Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault.HasValue) ? "govuk-error-message" : "")>
+                                    <govuk-summary-list-row-key>
+                                        @string.Format(Resource.lblDoYouWantToUseTheseTypicalYieldValuesForField, Model.FreshWeightYieldsPerField[i].FieldName)
+                                    </govuk-summary-list-row-key>
+                                    <govuk-summary-list-row-value>
+                                        @defaultValueText
+                                    </govuk-summary-list-row-value>
+                                    <govuk-summary-list-row-actions>
+
+                                        <govuk-summary-list-row-action asp-action="FreshWeightYieldsDefault"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@Model.Crops[i].EncryptedCounter">
+                                            @Resource.lblChange
+                                            <span class="govuk-visually-hidden">
+                                                @string.Format(Resource.lblTargetDryMatterYieldForField, Model.FreshWeightYieldsPerField[i].FieldName)
                                             </span>
                                         </govuk-summary-list-row-action>
 
                                     </govuk-summary-list-row-actions>
                                 </govuk-summary-list-row>
-                                @if (Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields)
-                                {
-                                    break;
-                                }
+
+                                <govuk-summary-list-row class=@((!Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault.HasValue) ? "govuk-error-message" : "")>
+                                    <govuk-summary-list-row-key>
+                                        @string.Format(Resource.lblFreshWeightYieldsForField, Model.FreshWeightYieldsPerField[i].FieldName)
+                                    </govuk-summary-list-row-key>
+                                    <govuk-summary-list-row-value>
+                                        @foreach (var yieldPerDefoliation in Model.FreshWeightYieldsPerField[i].FreshWeightYields)
+                                        {
+                                            string yieldText;
+
+                                            if (yieldPerDefoliation.Yield == null && !yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment"))
+                                            {
+                                                yieldText = Resource.lblNotSet;
+                                            }
+                                            else if (yieldPerDefoliation.Yield == null)
+                                            {
+                                                yieldText = Resource.lblHyphen;
+                                            }
+                                            else
+                                            {
+                                                yieldText = yieldPerDefoliation.Yield + " " + Resource.lblTonnesPerHectare;
+                                            }
+                                            <span class="yield-row">
+                                                <span class=@(yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment") ? "yield-label-establish" : "yield-label")>@(yieldPerDefoliation.Position + ". " + yieldPerDefoliation.DefoliationSequenceName)</span>
+                                                <span class=@(yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment") ? "yield-value-establish" : "yield-value")>@yieldText</span>
+                                                <br />
+                                            </span>
+                                        }
+                                    </govuk-summary-list-row-value>
+                                    <govuk-summary-list-row-actions>
+                                        @if (Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault != null && !Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault.Value)
+                                        {
+                                            <govuk-summary-list-row-action asp-action="FreshWeightYieldsManual"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@Model.Crops[i].EncryptedCounter">
+                                                @Resource.lblChange
+                                                <span class="govuk-visually-hidden">
+                                                    @string.Format(Resource.lblEnterTheValuesForYourFreshWeightYieldInField, Model.FreshWeightYieldsPerField[i].FieldName)
+                                                </span>
+                                            </govuk-summary-list-row-action>
+                                        }
+                                    </govuk-summary-list-row-actions>
+                                </govuk-summary-list-row>
+
                             }
+
                         }
+
                     }
-                    @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland && (Model.SwardTypeId == (int)NMP.Commons.Enums.SwardType.RedClover || Model.SwardTypeId == (int)NMP.Commons.Enums.SwardType.GrassWithHighClover))
+                    @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland && Model.IsPreviousGrassManaged)
                     {
-                        @for (int i=0; i< Model.Crops.Count; i++)
+                        @foreach (var crop in Model.Crops)
                         {
-                            string defaultValueText = Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault switch
+                            if (!((List<int>)ViewBag.PreviousGrassManagementFields).Contains(crop.FieldID ?? 0))
                             {
-                                null => Resource.lblNotSet,
-                                false => Resource.lblNo,
-                                true => Resource.lblYes
-                            };
-                            <govuk-summary-list-row class=@((!Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault.HasValue) ? "govuk-error-message" : "")>
+                                continue;
+                            }
+                            var questionText = string.Format(Resource.lblHowWasTheGrassManaged, crop.FieldName);
+
+                            var previousGrassName = crop.PreviousGrass.HasValue
+                            ? previousGrassManagementList
+                            .Where(x => x.PreviousGrassId == crop.PreviousGrass.Value)
+                            .Select(x => x.PreviousGrassName)
+                            .FirstOrDefault()
+                            : Resource.lblNotSet;
+
+                            <govuk-summary-list-row class=@((!crop.PreviousGrass.HasValue) ? "govuk-error-message" : "")>
                                 <govuk-summary-list-row-key>
-                                    @string.Format(Resource.lblDoYouWantToUseTheseTypicalYieldValuesForField, Model.FreshWeightYieldsPerField[i].FieldName)
+                                    @questionText
                                 </govuk-summary-list-row-key>
                                 <govuk-summary-list-row-value>
-                                    @defaultValueText
+                                    @previousGrassName
                                 </govuk-summary-list-row-value>
                                 <govuk-summary-list-row-actions>
 
-                                    <govuk-summary-list-row-action asp-action="FreshWeightYieldsDefault"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@Model.Crops[i].EncryptedCounter">
+                                    <govuk-summary-list-row-action asp-action="PreviousGrassManagement"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter" asp-route-sessionId="@Model?.SessionId">
                                         @Resource.lblChange
                                         <span class="govuk-visually-hidden">
-                                            @string.Format(Resource.lblTargetDryMatterYieldForField, Model.FreshWeightYieldsPerField[i].FieldName)
+                                            @questionText
                                         </span>
                                     </govuk-summary-list-row-action>
 
                                 </govuk-summary-list-row-actions>
                             </govuk-summary-list-row>
 
-                            <govuk-summary-list-row class=@((!Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault.HasValue) ? "govuk-error-message" : "")>
-                                <govuk-summary-list-row-key>
-                                    @string.Format(Resource.lblFreshWeightYieldsForField, Model.FreshWeightYieldsPerField[i].FieldName)
-                                </govuk-summary-list-row-key>
-                                <govuk-summary-list-row-value>
-                                    @foreach (var yieldPerDefoliation in Model.FreshWeightYieldsPerField[i].FreshWeightYields)
-                                    {
-                                        string yieldText;
-
-                                        if (yieldPerDefoliation.Yield == null && !yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment"))
-                                        {
-                                            yieldText = Resource.lblNotSet;
-                                        }
-                                        else if (yieldPerDefoliation.Yield == null)
-                                        {
-                                            yieldText = Resource.lblHyphen;
-                                        }
-                                        else
-                                        {
-                                            yieldText = yieldPerDefoliation.Yield + " " + Resource.lblTonnesPerHectare;
-                                        }
-                                        <span class="yield-row">
-                                            <span class=@(yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment") ? "yield-label-establish" : "yield-label")>@(yieldPerDefoliation.Position + ". " + yieldPerDefoliation.DefoliationSequenceName)</span>
-                                            <span class=@(yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment") ? "yield-value-establish" : "yield-value")>@yieldText</span>
-                                            <br />
-                                        </span>
-                                    }
-                                </govuk-summary-list-row-value>
-                                <govuk-summary-list-row-actions>
-                                    @if (Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault != null && !Model.FreshWeightYieldsPerField[i].IsFreshWeightYieldsDefault.Value)
-                                    {
-                                        <govuk-summary-list-row-action asp-action="FreshWeightYieldsManual"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@Model.Crops[i].EncryptedCounter">
-                                            @Resource.lblChange
-                                            <span class="govuk-visually-hidden">
-                                                @string.Format(Resource.lblEnterTheValuesForYourFreshWeightYieldInField, Model.FreshWeightYieldsPerField[i].FieldName)
-                                            </span>
-                                        </govuk-summary-list-row-action>
-                                    }
-                                </govuk-summary-list-row-actions>
-                            </govuk-summary-list-row>
-
                         }
-
                     }
 
                 }
-                @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland && Model.IsPreviousGrassManaged)
-                {
-                    @foreach (var crop in Model.Crops)
-                    {
-                        if (!((List<int>)ViewBag.PreviousGrassManagementFields).Contains(crop.FieldID ?? 0))
-                        {
-                            continue;
-                        }
-                        var questionText = string.Format(Resource.lblHowWasTheGrassManaged, crop.FieldName);
-
-                        var previousGrassName = crop.PreviousGrass.HasValue
-                        ? previousGrassManagementList
-                        .Where(x => x.PreviousGrassId == crop.PreviousGrass.Value)
-                        .Select(x => x.PreviousGrassName)
-                        .FirstOrDefault()
-                        : Resource.lblNotSet;
-
-                        <govuk-summary-list-row class=@((!crop.PreviousGrass.HasValue) ? "govuk-error-message" : "")>
-                            <govuk-summary-list-row-key>
-                                @questionText
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @previousGrassName
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-
-                                <govuk-summary-list-row-action asp-action="PreviousGrassManagement"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter" asp-route-sessionId="@Model?.SessionId">
-                                    @Resource.lblChange
-                                    <span class="govuk-visually-hidden">
-                                        @questionText
-                                    </span>
-                                </govuk-summary-list-row-action>
-
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
-                       
-                    }
-                }
-                
-
             </govuk-summary-list>
             @if (!string.IsNullOrWhiteSpace(Model.EncryptedIsCropUpdate))
             {
@@ -1164,7 +1165,7 @@
                     @Resource.lblYouCanAlso
                     @if (!Model.IsComingFromRecommendation.HasValue)
                     {
-                        <a asp-action="RemoveCrop"  asp-controller="Crop" asp-route-q="@ViewBag.EncryptedCropTypeId" asp-route-r="@(ViewBag.EncryptedCropGroupName == null ? null : ViewBag.EncryptedCropGroupName)" asp-route-sessionId="@Model?.SessionId">@Resource.lblRemoveThisCropGroup</a>
+                         <a asp-action="RemoveCrop"  asp-controller="Crop" asp-route-q="@ViewBag.EncryptedCropTypeId" asp-route-r="@(ViewBag.EncryptedCropGroupName == null ? null : ViewBag.EncryptedCropGroupName)" asp-route-sessionId="@Model?.SessionId">@Resource.lblRemoveThisCropGroup</a>
                     }
                     else
                     {
