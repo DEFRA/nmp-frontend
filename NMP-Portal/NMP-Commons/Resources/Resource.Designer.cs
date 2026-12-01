@@ -19206,7 +19206,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to We use the fresh weight yield to give phosphate and potash recommendation. AHDB publish guidance on measuring grass yields..
+        ///   Looks up a localized string similar to We use the fresh weight yield to give phosphate and potash recommendations. AHDB publish guidance on measuring grass yields..
         /// </summary>
         public static string lblWeUseTheFreshWeightYieldToGivePhosphate {
             get {
