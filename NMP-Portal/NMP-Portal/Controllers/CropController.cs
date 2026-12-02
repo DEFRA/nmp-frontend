@@ -2397,7 +2397,9 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         await BindFarmData(model, farmID);
         (List<HarvestYearPlanResponse>? harvestYearPlanResponse, _) =
             await _cropLogic.FetchHarvestYearPlansByFarmId(model.Year.Value, farmID);
-        await PrepareCropUpdateData(model, harvestYearPlanResponse, isBasePlan, allSowingAreSame, firstSowingDate);
+
+        //retrieve the exact list of harvestYearPlanResponse for update
+        (model, harvestYearPlanResponse) = await PrepareCropUpdateData(model, harvestYearPlanResponse, isBasePlan, allSowingAreSame, firstSowingDate);
 
         _cropLogic.RemoveHarvestYearFromSession(farmID, model.Year.Value);
         //working for scotland grass update
@@ -2585,7 +2587,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
     }
 
-    private async Task<PlanViewModel> PrepareCropUpdateData(PlanViewModel model, List<HarvestYearPlanResponse>? harvestYearPlanResponse, bool isBasePlan, bool allSowingAreSame, DateTime? firstSowingDate)
+    private async Task<(PlanViewModel, List<HarvestYearPlanResponse>?)> PrepareCropUpdateData(PlanViewModel model, List<HarvestYearPlanResponse>? harvestYearPlanResponse, bool isBasePlan, bool allSowingAreSame, DateTime? firstSowingDate)
     {
         if (harvestYearPlanResponse.Count > 0)
         {
@@ -2612,7 +2614,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             model.EncryptedIsCropUpdate = _cropDataProtector.Protect(Resource.lblTrue);
         }
 
-        return model;
+        return (model, harvestYearPlanResponse);
     }
 
     private async Task<(List<HarvestYearPlanResponse>? harvestYearPlanResponse, List<HarvestYearPlanResponse> cropPlanForFirstCropFilter)> FilterPlanListForCheckAnswer(string? q, string? r, PlanViewModel model, List<HarvestYearPlanResponse>? harvestYearPlanResponse, List<Field> allFieldList)
