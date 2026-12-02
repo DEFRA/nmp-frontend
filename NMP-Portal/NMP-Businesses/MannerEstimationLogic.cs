@@ -39,26 +39,38 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
     private readonly IRb209Service _rb209Service = rb209Service;
 
 
-    public MannerEstimationStep1ViewModel SetMannerEstimationStep1(MannerEstimationStep1ViewModel mannerEstimationStep1)
+    public MannerEstimationStep1ViewModel? SetMannerEstimationStep1(MannerEstimationStep1ViewModel mannerEstimationStep1)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep1 = mannerEstimationStep1;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep1();
     }
 
 
-    public MannerEstimationStep1ViewModel GetMannerEstimationStep1()
+    public MannerEstimationStep1ViewModel? GetMannerEstimationStep1()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep1.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep1.IsFarmCopied = mannerEstimationViewModel.MannerEstimationStep15.FarmId != null;
         return mannerEstimationViewModel.MannerEstimationStep1;
     }
 
-    public MannerEstimationStep2ViewModel GetMannerEstimationStep2()
+    public MannerEstimationStep2ViewModel? GetMannerEstimationStep2()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep2.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         mannerEstimationViewModel.MannerEstimationStep2.FarmName = mannerEstimationViewModel.MannerEstimationStep1.FarmName;
         return mannerEstimationViewModel.MannerEstimationStep2;
@@ -72,9 +84,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
             return null;
         return country.RB209CountryID;
     }
-    public async Task<MannerEstimationStep2ViewModel> SetMannerEstimationStep2(MannerEstimationStep2ViewModel mannerEstimationStep2)
+    public async Task<MannerEstimationStep2ViewModel?> SetMannerEstimationStep2(MannerEstimationStep2ViewModel mannerEstimationStep2)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (mannerEstimationViewModel.MannerEstimationStep2.CountryID != mannerEstimationStep2.CountryID)
         {
             mannerEstimationStep2.IsCountryIdChange = true;
@@ -87,20 +103,28 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return GetMannerEstimationStep2();
     }
 
-    public MannerEstimationStep3ViewModel GetMannerEstimationStep3()
+    public MannerEstimationStep3ViewModel? GetMannerEstimationStep3()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep3.IsCountryIdChange = mannerEstimationViewModel.MannerEstimationStep2.IsCountryIdChange;
         mannerEstimationViewModel.MannerEstimationStep3.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep3.FarmName = mannerEstimationViewModel.MannerEstimationStep1.FarmName;
         return mannerEstimationViewModel.MannerEstimationStep3;
     }
-    public async Task<MannerEstimationStep3ViewModel> SetMannerEstimationStep3(MannerEstimationStep3ViewModel mannerEstimationStep3)
+    public async Task<MannerEstimationStep3ViewModel?> SetMannerEstimationStep3(MannerEstimationStep3ViewModel mannerEstimationStep3)
     {
-        MannerEstimationStep3ViewModel previousMannerEstimationStep3ViewModel = GetMannerEstimationStep3();
+        MannerEstimationStep3ViewModel? previousMannerEstimationStep3ViewModel = GetMannerEstimationStep3();
         string? oldPostcode = previousMannerEstimationStep3ViewModel?.Postcode?.Trim();
         string? newPostcode = mannerEstimationStep3.Postcode?.Trim();
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (!string.IsNullOrWhiteSpace(oldPostcode) && !string.IsNullOrWhiteSpace(newPostcode))
         {
             mannerEstimationStep3.IsPostCodeChange =
@@ -118,9 +142,9 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return GetMannerEstimationStep3();
     }
 
-    private MannerEstimationViewModel GetMannerEstimation()
+    private MannerEstimationViewModel? GetMannerEstimation()
     {
-        return GetMannerEstimationFromSession() ?? new MannerEstimationViewModel();
+        return GetMannerEstimationFromSession();
     }
 
     public string? GetCurrentSessionId()
@@ -166,9 +190,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return mannerEstimationViewModel.SessionId;
     }
 
-    public async Task<MannerEstimationStep4ViewModel> GetMannerEstimationStep4()
+    public async Task<MannerEstimationStep4ViewModel?> GetMannerEstimationStep4()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep4.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         mannerEstimationViewModel.MannerEstimationStep4.Postcode = mannerEstimationViewModel.MannerEstimationStep3.Postcode;
         if (mannerEstimationViewModel.MannerEstimationStep4.AverageAnnualRainfall == 0 || mannerEstimationViewModel.MannerEstimationStep3.IsPostCodeChange)
@@ -179,9 +207,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         }
         return mannerEstimationViewModel.MannerEstimationStep4;
     }
-    public async Task<MannerEstimationStep4ViewModel> SetMannerEstimationStep4(MannerEstimationStep4ViewModel mannerEstimationStep4)
+    public async Task<MannerEstimationStep4ViewModel?> SetMannerEstimationStep4(MannerEstimationStep4ViewModel mannerEstimationStep4)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep4 = mannerEstimationStep4;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return await GetMannerEstimationStep4();
@@ -194,26 +226,38 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return (int)Math.Round(rainfall);
     }
 
-    public MannerEstimationStep5ViewModel GetMannerEstimationStep5()
+    public MannerEstimationStep5ViewModel? GetMannerEstimationStep5()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep5.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         mannerEstimationViewModel.MannerEstimationStep5.MannerFarmId = mannerEstimationViewModel.MannerFarmId;
         mannerEstimationViewModel.MannerEstimationStep5.CountryId = mannerEstimationViewModel.MannerEstimationStep2.CountryID;
         return mannerEstimationViewModel.MannerEstimationStep5;
     }
-    public MannerEstimationStep5ViewModel SetMannerEstimationStep5(MannerEstimationStep5ViewModel mannerEstimationStep5)
+    public MannerEstimationStep5ViewModel? SetMannerEstimationStep5(MannerEstimationStep5ViewModel mannerEstimationStep5)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep5 = mannerEstimationStep5;
         mannerEstimationViewModel.MannerEstimationStep5.MannerFarmId = mannerEstimationViewModel.MannerFarmId;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep5();
     }
 
-    public MannerEstimationStep6ViewModel GetMannerEstimationStep6()
+    public MannerEstimationStep6ViewModel? GetMannerEstimationStep6()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep6.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         mannerEstimationViewModel.MannerEstimationStep6.FieldName = mannerEstimationViewModel.MannerEstimationStep5.FieldName;
         return mannerEstimationViewModel.MannerEstimationStep6;
@@ -221,15 +265,23 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
 
     public MannerEstimationStep6ViewModel SetMannerEstimationStep6(MannerEstimationStep6ViewModel mannerEstimationStep6)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep6 = mannerEstimationStep6;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep6();
     }
 
-    public MannerEstimationStep7ViewModel GetMannerEstimationStep7()
+    public MannerEstimationStep7ViewModel? GetMannerEstimationStep7()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep7.IsCheckAnswer = mannerEstimationViewModel.IsCheckAnswer;
         mannerEstimationViewModel.MannerEstimationStep7.FieldName = mannerEstimationViewModel.MannerEstimationStep5.FieldName;
         mannerEstimationViewModel.MannerEstimationStep7.FarmRB209CountryId = mannerEstimationViewModel.MannerEstimationStep2.FarmRB209CountryId ?? 0;
@@ -237,26 +289,38 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return mannerEstimationViewModel.MannerEstimationStep7;
     }
 
-    public MannerEstimationStep7ViewModel SetMannerEstimationStep7(MannerEstimationStep7ViewModel mannerEstimationStep7)
+    public MannerEstimationStep7ViewModel? SetMannerEstimationStep7(MannerEstimationStep7ViewModel mannerEstimationStep7)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep7 = mannerEstimationStep7;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep7();
     }
 
-    public MannerEstimationStep8ViewModel GetMannerEstimationStep8()
+    public MannerEstimationStep8ViewModel? GetMannerEstimationStep8()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep8.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         mannerEstimationViewModel.MannerEstimationStep8.IsFarmCopied = mannerEstimationViewModel.MannerEstimationStep15.FarmId != null;
         mannerEstimationViewModel.MannerEstimationStep8.FarmRB209CountryId = mannerEstimationViewModel.MannerEstimationStep2.FarmRB209CountryId ?? 0;
         return mannerEstimationViewModel.MannerEstimationStep8;
     }
 
-    public MannerEstimationStep8ViewModel SetMannerEstimationStep8(MannerEstimationStep8ViewModel mannerEstimationStep8)
+    public MannerEstimationStep8ViewModel? SetMannerEstimationStep8(MannerEstimationStep8ViewModel mannerEstimationStep8)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationStep8.IsFarmCopied = mannerEstimationViewModel.MannerEstimationStep15.FarmId != null;
         if (mannerEstimationViewModel.MannerEstimationStep8.CropGroupId != mannerEstimationStep8.CropGroupId)
         {
@@ -272,9 +336,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return GetMannerEstimationStep8();
     }
 
-    public MannerEstimationStep9ViewModel GetMannerEstimationStep9()
+    public MannerEstimationStep9ViewModel? GetMannerEstimationStep9()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep9.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         mannerEstimationViewModel.MannerEstimationStep9.FarmRB209CountryId = mannerEstimationViewModel.MannerEstimationStep2.FarmRB209CountryId ?? 0;
         mannerEstimationViewModel.MannerEstimationStep9.IsCropGroupChange = mannerEstimationViewModel.MannerEstimationStep8.IsCropGroupChange;
@@ -284,9 +352,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return mannerEstimationViewModel.MannerEstimationStep9;
     }
 
-    public async Task<MannerEstimationStep9ViewModel> SetMannerEstimationStep9(MannerEstimationStep9ViewModel mannerEstimationStep9)
+    public async Task<MannerEstimationStep9ViewModel?> SetMannerEstimationStep9(MannerEstimationStep9ViewModel mannerEstimationStep9)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (mannerEstimationStep9.CropTypeId != mannerEstimationViewModel.MannerEstimationStep9.CropTypeId)
         {
             mannerEstimationStep9.IsCropTypeChange = true;
@@ -316,32 +388,48 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return GetMannerEstimationStep9();
     }
 
-    public MannerEstimationStep10ViewModel GetMannerEstimationStep10()
+    public MannerEstimationStep10ViewModel? GetMannerEstimationStep10()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep10.IsCheckAnswer = mannerEstimationViewModel.IsCheckAnswer;
         return mannerEstimationViewModel.MannerEstimationStep10;
     }
 
-    public MannerEstimationStep10ViewModel SetMannerEstimationStep10(MannerEstimationStep10ViewModel mannerEstimationStep10)
+    public MannerEstimationStep10ViewModel? SetMannerEstimationStep10(MannerEstimationStep10ViewModel mannerEstimationStep10)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }   
         mannerEstimationViewModel.MannerEstimationStep10 = mannerEstimationStep10;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep10();
     }
 
-    public MannerEstimationStep11ViewModel GetMannerEstimationStep11()
+    public MannerEstimationStep11ViewModel? GetMannerEstimationStep11()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep11.EncryptedMannerEstimationId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         mannerEstimationViewModel.MannerEstimationStep11.CropTypeId = mannerEstimationViewModel.MannerEstimationStep9.CropTypeId ?? 0;
         return mannerEstimationViewModel.MannerEstimationStep11;
     }
 
-    public async Task<MannerEstimationStep11ViewModel> SetMannerEstimationStep11(MannerEstimationStep11ViewModel mannerEstimationStep11)
+    public async Task<MannerEstimationStep11ViewModel?> SetMannerEstimationStep11(MannerEstimationStep11ViewModel mannerEstimationStep11)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (mannerEstimationViewModel.IsComingForAddNewApplication)
         {
             mannerEstimationStep11.IsComingForAddNewApplication = true;
@@ -368,9 +456,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return GetMannerEstimationStep11();
     }
 
-    public MannerEstimationStep12ViewModel GetMannerEstimationStep12()
+    public MannerEstimationStep12ViewModel? GetMannerEstimationStep12()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep12.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep12.IsComingForAddNewApplication = mannerEstimationViewModel.IsComingForAddNewApplication;
         mannerEstimationViewModel.MannerEstimationStep12.FarmRB209CountryId = mannerEstimationViewModel.MannerEstimationStep2.FarmRB209CountryId ?? 0;
@@ -380,9 +472,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return mannerEstimationViewModel.MannerEstimationStep12;
     }
 
-    public MannerEstimationStep12ViewModel SetMannerEstimationStep12(MannerEstimationStep12ViewModel mannerEstimationStep12)
+    public MannerEstimationStep12ViewModel? SetMannerEstimationStep12(MannerEstimationStep12ViewModel mannerEstimationStep12)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationStep12.IsManureGroupIdChange = mannerEstimationViewModel.MannerEstimationStep11.IsManureGroupIdChange;
         if (mannerEstimationViewModel.MannerEstimationStep12.ManureTypeId != mannerEstimationStep12.ManureTypeId)
         {
@@ -395,9 +491,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return GetMannerEstimationStep12();
     }
 
-    public MannerEstimationStep13ViewModel GetMannerEstimationStep13()
+    public MannerEstimationStep13ViewModel? GetMannerEstimationStep13()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
 
         mannerEstimationViewModel.MannerEstimationStep13.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep13.EncryptedMannerApplicationsId = mannerEstimationViewModel.EncryptedMannerEstimationApplicationId ?? string.Empty;
@@ -438,9 +538,13 @@ public class MannerEstimationLogic(ILogger<MannerEstimationLogic> logger, IManne
         return mannerEstimationViewModel.MannerEstimationStep13;
     }
 
-    public MannerEstimationStep13ViewModel SetMannerEstimationStep13(MannerEstimationStep13ViewModel mannerEstimationStep13)
+    public MannerEstimationStep13ViewModel? SetMannerEstimationStep13(MannerEstimationStep13ViewModel mannerEstimationStep13)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (mannerEstimationStep13.ApplicationDate != mannerEstimationViewModel.MannerEstimationStep13.ApplicationDate)
         {
             mannerEstimationViewModel.MannerEstimationStep32.AutumnCropNitrogenUptake = null;
@@ -464,71 +568,107 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep13();
     }
-    public MannerEstimationStep14ViewModel SetMannerEstimationStep14(MannerEstimationStep14ViewModel mannerEstimationStep14)
+    public MannerEstimationStep14ViewModel? SetMannerEstimationStep14(MannerEstimationStep14ViewModel mannerEstimationStep14)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep14 = mannerEstimationStep14;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep14();
     }
 
 
-    public MannerEstimationStep14ViewModel GetMannerEstimationStep14()
+    public MannerEstimationStep14ViewModel? GetMannerEstimationStep14()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep14.IsCheckAnswer = mannerEstimationViewModel.IsCheckAnswer;
         mannerEstimationViewModel.MannerEstimationStep14.IsCopyEstimate = mannerEstimationViewModel.IsCopyEstimate;
         return mannerEstimationViewModel.MannerEstimationStep14;
     }
-    public MannerEstimationStep15ViewModel SetMannerEstimationStep15(MannerEstimationStep15ViewModel mannerEstimationStep15)
+    public MannerEstimationStep15ViewModel? SetMannerEstimationStep15(MannerEstimationStep15ViewModel mannerEstimationStep15)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep15 = mannerEstimationStep15;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep15();
     }
 
 
-    public MannerEstimationStep15ViewModel GetMannerEstimationStep15()
+    public MannerEstimationStep15ViewModel? GetMannerEstimationStep15()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep15.IsCheckAnswer = mannerEstimationViewModel.IsCheckAnswer;
         return mannerEstimationViewModel.MannerEstimationStep15;
     }
-    public MannerEstimationStep16ViewModel SetMannerEstimationStep16(MannerEstimationStep16ViewModel mannerEstimationStep16)
+    public MannerEstimationStep16ViewModel? SetMannerEstimationStep16(MannerEstimationStep16ViewModel mannerEstimationStep16)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep16 = mannerEstimationStep16;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep16();
     }
 
 
-    public MannerEstimationStep16ViewModel GetMannerEstimationStep16()
+    public MannerEstimationStep16ViewModel? GetMannerEstimationStep16()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep16.IsCheckAnswer = mannerEstimationViewModel.IsCheckAnswer;
         mannerEstimationViewModel.MannerEstimationStep16.FarmId = mannerEstimationViewModel.MannerEstimationStep15.FarmId;
         return mannerEstimationViewModel.MannerEstimationStep16;
     }
 
-    public MannerEstimationStep17ViewModel GetMannerEstimationStep17()
+    public MannerEstimationStep17ViewModel? GetMannerEstimationStep17()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep17.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         return mannerEstimationViewModel.MannerEstimationStep17;
     }
-    public MannerEstimationStep17ViewModel SetMannerEstimationStep17(MannerEstimationStep17ViewModel mannerEstimationStep17)
+    public MannerEstimationStep17ViewModel? SetMannerEstimationStep17(MannerEstimationStep17ViewModel mannerEstimationStep17)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep17 = mannerEstimationStep17;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep17();
     }
 
-    public MannerEstimationStep18ViewModel GetMannerEstimationStep18()
+    public MannerEstimationStep18ViewModel? GetMannerEstimationStep18()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep18.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         mannerEstimationViewModel.MannerEstimationStep18.FieldName = mannerEstimationViewModel.MannerEstimationStep5.FieldName;
         mannerEstimationViewModel.MannerEstimationStep18.CountryId = mannerEstimationViewModel.MannerEstimationStep2.CountryID;
@@ -545,16 +685,24 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep18;
     }
-    public MannerEstimationStep18ViewModel SetMannerEstimationStep18(MannerEstimationStep18ViewModel mannerEstimationStep18)
+    public MannerEstimationStep18ViewModel? SetMannerEstimationStep18(MannerEstimationStep18ViewModel mannerEstimationStep18)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep18 = mannerEstimationStep18;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep18();
     }
-    public MannerEstimationStep19ViewModel GetMannerEstimationStep19()
+    public MannerEstimationStep19ViewModel? GetMannerEstimationStep19()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep19.FieldName = mannerEstimationViewModel.MannerEstimationStep5.FieldName;
         mannerEstimationViewModel.MannerEstimationStep19.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
@@ -571,16 +719,24 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep19;
     }
-    public MannerEstimationStep19ViewModel SetMannerEstimationStep19(MannerEstimationStep19ViewModel mannerEstimationStep19)
+    public MannerEstimationStep19ViewModel? SetMannerEstimationStep19(MannerEstimationStep19ViewModel mannerEstimationStep19)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep19 = mannerEstimationStep19;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep19();
     }
-    public MannerEstimationStep20ViewModel GetMannerEstimationStep20()
+    public MannerEstimationStep20ViewModel? GetMannerEstimationStep20()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep20.CropTypeName = mannerEstimationViewModel.MannerEstimationStep9.CropTypeName;
         mannerEstimationViewModel.MannerEstimationStep20.FieldName = mannerEstimationViewModel.MannerEstimationStep5.FieldName;
         mannerEstimationViewModel.MannerEstimationStep20.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId;
@@ -599,37 +755,57 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep20;
     }
-    public async Task<MannerEstimationStep20ViewModel> SetMannerEstimationStep20(MannerEstimationStep20ViewModel mannerEstimationStep20)
+    public async Task<MannerEstimationStep20ViewModel?> SetMannerEstimationStep20(MannerEstimationStep20ViewModel mannerEstimationStep20)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep20 = mannerEstimationStep20;
         mannerEstimationViewModel.MannerEstimationStep9.MannerCropTypeId = await BindMannerCropTypeId(mannerEstimationStep20, mannerEstimationViewModel.MannerEstimationStep9.CropTypeId.Value);
 
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep20();
     }
-    public MannerEstimationStep21ViewModel GetMannerEstimationStep21()
+    public MannerEstimationStep21ViewModel? GetMannerEstimationStep21()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         return mannerEstimationViewModel.MannerEstimationStep21;
     }
-    public MannerEstimationStep21ViewModel SetMannerEstimationStep21(MannerEstimationStep21ViewModel mannerEstimationStep21)
+    public MannerEstimationStep21ViewModel? SetMannerEstimationStep21(MannerEstimationStep21ViewModel mannerEstimationStep21)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep21 = mannerEstimationStep21;
         mannerEstimationViewModel.IsCopyEstimate = mannerEstimationStep21.IsCopyEstimate;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep21();
     }
-    public MannerEstimationStep22ViewModel GetMannerEstimationStep22()
+    public MannerEstimationStep22ViewModel? GetMannerEstimationStep22()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep22.IsCheckAnswer = mannerEstimationViewModel.IsCheckAnswer;
         return mannerEstimationViewModel.MannerEstimationStep22;
     }
-    public MannerEstimationStep22ViewModel SetMannerEstimationStep22(MannerEstimationStep22ViewModel mannerEstimationStep22)
+    public MannerEstimationStep22ViewModel? SetMannerEstimationStep22(MannerEstimationStep22ViewModel mannerEstimationStep22)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep22 = mannerEstimationStep22;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep22();
@@ -654,9 +830,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
             cropTypeId == (int)NMP.Commons.Enums.CropTypes.ForageWinterTriticale ||
             cropTypeId == (int)NMP.Commons.Enums.CropTypes.WholecropWinterOats;
     }
-    public MannerEstimationStep23ViewModel GetMannerEstimationStep23()
+    public MannerEstimationStep23ViewModel? GetMannerEstimationStep23()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }   
         mannerEstimationViewModel.MannerEstimationStep23.ManureTypeName = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeName;
         mannerEstimationViewModel.MannerEstimationStep23.ManureGroupId = mannerEstimationViewModel.MannerEstimationStep11.ManureGroupId;
         mannerEstimationViewModel.MannerEstimationStep23.CountryId = mannerEstimationViewModel.MannerEstimationStep2.CountryID;
@@ -674,9 +854,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep23;
     }
-    public async Task<MannerEstimationStep23ViewModel> SetMannerEstimationStep23(MannerEstimationStep23ViewModel mannerEstimationStep23)
+    public async Task<MannerEstimationStep23ViewModel?> SetMannerEstimationStep23(MannerEstimationStep23ViewModel mannerEstimationStep23)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (mannerEstimationStep23.ApplicationMethodId != mannerEstimationViewModel.MannerEstimationStep23.ApplicationMethodId)
         {
             mannerEstimationStep23.IsApplicationMethodChange = true;
@@ -700,9 +884,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep23();
     }
-    public async Task<MannerEstimationStep24ViewModel> GetMannerEstimationStep24()
+    public async Task<MannerEstimationStep24ViewModel?> GetMannerEstimationStep24()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep24.ManureTypeName = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeName;
 
         (mannerEstimationViewModel.MannerEstimationStep24.ManureType, _) = await _mannerService.FetchManureTypeByManureTypeId(mannerEstimationViewModel.MannerEstimationStep12.ManureTypeId.Value);
@@ -715,9 +903,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
 
         return mannerEstimationViewModel.MannerEstimationStep24;
     }
-    public async Task<MannerEstimationStep24ViewModel> SetMannerEstimationStep24(MannerEstimationStep24ViewModel mannerEstimationStep24)
+    public async Task<MannerEstimationStep24ViewModel?> SetMannerEstimationStep24(MannerEstimationStep24ViewModel mannerEstimationStep24)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep24 = mannerEstimationStep24;
         (mannerEstimationViewModel.MannerEstimationStep24.ManureType, _) = await _mannerService.FetchManureTypeByManureTypeId(mannerEstimationViewModel.MannerEstimationStep12.ManureTypeId.Value);
         mannerEstimationViewModel.MannerEstimationStep24.IsManureTypeChange = mannerEstimationViewModel.MannerEstimationStep12.IsManureTypeChange;
@@ -733,9 +925,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         return manureType;
     }
 
-    public async Task<MannerEstimationStep25ViewModel> GetMannerEstimationStep25(bool isDefault)
+    public async Task<MannerEstimationStep25ViewModel?> GetMannerEstimationStep25(bool isDefault)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep25.ManureTypeName = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeName;
         mannerEstimationViewModel.MannerEstimationStep25.ApplicationMethodCount = mannerEstimationViewModel.MannerEstimationStep23.ApplicationMethodCount;
         mannerEstimationViewModel.MannerEstimationStep25.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId ?? string.Empty;
@@ -763,9 +959,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep25;
     }
-    public async Task<MannerEstimationStep25ViewModel> SetMannerEstimationStep25(MannerEstimationStep25ViewModel mannerEstimationStep25, bool isDefault)
+    public async Task<MannerEstimationStep25ViewModel?> SetMannerEstimationStep25(MannerEstimationStep25ViewModel mannerEstimationStep25, bool isDefault)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (!isDefault)
         {
             mannerEstimationStep25.IsCalculateBasedOnDryMatter = mannerEstimationViewModel.MannerEstimationStep25.IsCalculateBasedOnDryMatter;
@@ -775,9 +975,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return await GetMannerEstimationStep25(isDefault);
     }
-    public async Task<MannerEstimationStep26ViewModel> GetMannerEstimationStep26()
+    public async Task<MannerEstimationStep26ViewModel?> GetMannerEstimationStep26()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
         {
             mannerEstimationViewModel.MannerEstimationStep26.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
@@ -817,9 +1021,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         mannerEstimationViewModel.MannerEstimationStep26.ClosedPeriod = mannerEstimationViewModel.MannerEstimationStep13.ClosedPeriod;
         return mannerEstimationViewModel.MannerEstimationStep26;
     }
-    public async Task<MannerEstimationStep26ViewModel> SetMannerEstimationStep26(MannerEstimationStep26ViewModel mannerEstimationStep26)
+    public async Task<MannerEstimationStep26ViewModel?> SetMannerEstimationStep26(MannerEstimationStep26ViewModel mannerEstimationStep26)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep26 = mannerEstimationStep26;
         mannerEstimationViewModel.MannerEstimationStep26.IsManureTypeChange = mannerEstimationViewModel.MannerEstimationStep12.IsManureTypeChange;
         (ManureType? manureType, _) = await _mannerService.FetchManureTypeByManureTypeId(mannerEstimationViewModel.MannerEstimationStep12.ManureTypeId.Value);
@@ -860,9 +1068,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
     }
 
-    public async Task<MannerEstimationStep27ViewModel> GetMannerEstimationStep27()
+    public async Task<MannerEstimationStep27ViewModel?> GetMannerEstimationStep27()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
         {
             mannerEstimationViewModel.MannerEstimationStep27.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
@@ -904,9 +1116,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         mannerEstimationViewModel.MannerEstimationStep27.ClosedPeriod = mannerEstimationViewModel.MannerEstimationStep13.ClosedPeriod;
         return mannerEstimationViewModel.MannerEstimationStep27;
     }
-    public async Task<MannerEstimationStep27ViewModel> SetMannerEstimationStep27(MannerEstimationStep27ViewModel mannerEstimationStep27)
+    public async Task<MannerEstimationStep27ViewModel?> SetMannerEstimationStep27(MannerEstimationStep27ViewModel mannerEstimationStep27)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep27 = mannerEstimationStep27;
         mannerEstimationViewModel.MannerEstimationStep27.IsManureTypeChange = mannerEstimationViewModel.MannerEstimationStep12.IsManureTypeChange;
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) &&
@@ -925,9 +1141,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         return await GetMannerEstimationStep27();
     }
 
-    public async Task<MannerEstimationStep28ViewModel> GetMannerEstimationStep28()
+    public async Task<MannerEstimationStep28ViewModel?> GetMannerEstimationStep28()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
         {
             mannerEstimationViewModel.MannerEstimationStep28.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
@@ -964,9 +1184,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         mannerEstimationViewModel.MannerEstimationStep28.ClosedPeriod = mannerEstimationViewModel.MannerEstimationStep13.ClosedPeriod;
         return mannerEstimationViewModel.MannerEstimationStep28;
     }
-    public async Task<MannerEstimationStep28ViewModel> SetMannerEstimationStep28(MannerEstimationStep28ViewModel mannerEstimationStep28)
+    public async Task<MannerEstimationStep28ViewModel?> SetMannerEstimationStep28(MannerEstimationStep28ViewModel mannerEstimationStep28)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep28 = mannerEstimationStep28;
         mannerEstimationViewModel.MannerEstimationStep28.IsManureTypeChange = mannerEstimationViewModel.MannerEstimationStep12.IsManureTypeChange;
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) &&
@@ -988,7 +1212,11 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
     }
     public async Task<Error?> CopiedFarmAndFieldData(int farmId, int fieldId, string? sid = null)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            mannerEstimationViewModel = new MannerEstimationViewModel();
+        }
         (FarmResponse? farm, Error? error) = await _farmService.FetchFarmByIdAsync(farmId);
         if (farm != null)
         {
@@ -1011,9 +1239,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return error;
     }
-    public MannerEstimationStep29ViewModel GetMannerEstimationStep29()
+    public MannerEstimationStep29ViewModel? GetMannerEstimationStep29()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep29.IsManureTypeChange = mannerEstimationViewModel.MannerEstimationStep12.IsManureTypeChange;
         mannerEstimationViewModel.MannerEstimationStep29.ManureTypeName = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeName;
         mannerEstimationViewModel.MannerEstimationStep29.ManureTypeId = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeId;
@@ -1036,9 +1268,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep29;
     }
-    public MannerEstimationStep29ViewModel SetMannerEstimationStep29(MannerEstimationStep29ViewModel mannerEstimationStep29)
+    public MannerEstimationStep29ViewModel? SetMannerEstimationStep29(MannerEstimationStep29ViewModel mannerEstimationStep29)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (mannerEstimationViewModel.MannerEstimationStep29.IncorporationMethodId != mannerEstimationStep29.IncorporationMethodId)
         {
             mannerEstimationStep29.IsIncorporationMethodChange = true;
@@ -1060,9 +1296,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep29();
     }
-    public MannerEstimationStep30ViewModel GetMannerEstimationStep30()
+    public MannerEstimationStep30ViewModel? GetMannerEstimationStep30()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep30.ManureTypeName = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeName;
         mannerEstimationViewModel.MannerEstimationStep30.ManureTypeId = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeId;
         mannerEstimationViewModel.MannerEstimationStep30.IncorporationMethodId = mannerEstimationViewModel.MannerEstimationStep29.IncorporationMethodId;
@@ -1085,9 +1325,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep30;
     }
-    public MannerEstimationStep30ViewModel SetMannerEstimationStep30(MannerEstimationStep30ViewModel mannerEstimationStep30)
+    public MannerEstimationStep30ViewModel? SetMannerEstimationStep30(MannerEstimationStep30ViewModel mannerEstimationStep30)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep30 = mannerEstimationStep30;
         mannerEstimationViewModel.MannerEstimationStep30.IsManureTypeChange = mannerEstimationViewModel.MannerEstimationStep12.IsManureTypeChange;
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) &&
@@ -1110,9 +1354,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         _logger.LogTrace("ManureLogic : FetchIsExistMannerEstimationsByMannerFarmIdAndName() called");
         return await _mannerEstimationService.FetchIsExistMannerEstimationsByMannerFarmIdAndNameAPI(mannerFarmId, name);
     }
-    public MannerEstimationStep31ViewModel GetMannerEstimationStep31()
+    public MannerEstimationStep31ViewModel? GetMannerEstimationStep31()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimationFromSession();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimationFromSession();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep31.EncryptedMannerFarmId = mannerEstimationViewModel.EncryptedMannerFarmId;
         if (mannerEstimationViewModel.IsCopyEstimate == null)
         {
@@ -1131,9 +1379,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
 
         return mannerEstimationViewModel.MannerEstimationStep31;
     }
-    public MannerEstimationStep31ViewModel SetMannerEstimationStep31(MannerEstimationStep31ViewModel mannerEstimationStep31)
+    public MannerEstimationStep31ViewModel? SetMannerEstimationStep31(MannerEstimationStep31ViewModel mannerEstimationStep31)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (mannerEstimationStep31.IsCopyEstimate == true)
         {
             mannerEstimationViewModel.EncryptedMannerEstimationId = mannerEstimationStep31.EncryptedMannerEstimationId;
@@ -1145,9 +1397,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         return GetMannerEstimationStep31();
     }
 
-    public async Task<MannerEstimationStep32ViewModel> GetMannerEstimationStep32()
+    public async Task<MannerEstimationStep32ViewModel?> GetMannerEstimationStep32()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
         {
             mannerEstimationViewModel.MannerEstimationStep32.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
@@ -1179,9 +1435,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
 
         return mannerEstimationViewModel.MannerEstimationStep32;
     }
-    public async Task<MannerEstimationStep32ViewModel> SetMannerEstimationStep32(MannerEstimationStep32ViewModel mannerEstimationStep32)
+    public async Task<MannerEstimationStep32ViewModel?> SetMannerEstimationStep32(MannerEstimationStep32ViewModel mannerEstimationStep32)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (mannerEstimationViewModel.MannerEstimationStep32.SoilDrainageEndDate != mannerEstimationStep32.SoilDrainageEndDate)
         {
             mannerEstimationStep32.IsSoilDrainageEndDateChange = true;
@@ -1495,25 +1755,37 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         return manureType.IsLiquid ?? false;
     }
 
-    public MannerEstimationStep33ViewModel GetMannerEstimationStep33()
+    public MannerEstimationStep33ViewModel? GetMannerEstimationStep33()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep33.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
 
         return mannerEstimationViewModel.MannerEstimationStep33;
     }
-    public MannerEstimationStep33ViewModel SetMannerEstimationStep33(MannerEstimationStep33ViewModel mannerEstimationStep33)
+    public MannerEstimationStep33ViewModel? SetMannerEstimationStep33(MannerEstimationStep33ViewModel mannerEstimationStep33)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep33 = mannerEstimationStep33;
         mannerEstimationViewModel.MannerEstimationStep33.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep34.MannerEstimateId = mannerEstimationStep33.MannerEstimateId ?? 00;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep33();
     }
-    public async Task<MannerEstimationStep34ViewModel> GetMannerEstimationStep34()
+    public async Task<MannerEstimationStep34ViewModel?> GetMannerEstimationStep34()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep34.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep34.UpdateNitrogenPriceQuestion = mannerEstimationViewModel.MannerEstimationStep33.UpdateNitrogenPriceQuestion;
         mannerEstimationViewModel.MannerEstimationStep34.NutrientProductId = mannerEstimationViewModel.MannerEstimationStep35.NutrientProductId;
@@ -1549,9 +1821,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
 
         }
     }
-    public async Task<MannerEstimationStep34ViewModel> SetMannerEstimationStep34(MannerEstimationStep34ViewModel mannerEstimationStep34)
+    public async Task<MannerEstimationStep34ViewModel?> SetMannerEstimationStep34(MannerEstimationStep34ViewModel mannerEstimationStep34)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep34.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep34.UpdateNitrogenPriceQuestion = mannerEstimationStep34.UpdateNitrogenPriceQuestion ?? mannerEstimationViewModel.MannerEstimationStep33.UpdateNitrogenPriceQuestion;
         mannerEstimationViewModel.MannerEstimationStep34.NutrientProductId = mannerEstimationViewModel.MannerEstimationStep35.NutrientProductId;
@@ -1606,15 +1882,23 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return productName;
     }
-    public MannerEstimationStep35ViewModel GetMannerEstimationStep35()
+    public MannerEstimationStep35ViewModel? GetMannerEstimationStep35()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return mannerEstimationViewModel.MannerEstimationStep35;
     }
-    public MannerEstimationStep35ViewModel SetMannerEstimationStep35(MannerEstimationStep35ViewModel mannerEstimationStep35)
+    public MannerEstimationStep35ViewModel? SetMannerEstimationStep35(MannerEstimationStep35ViewModel mannerEstimationStep35)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId))
         {
             mannerEstimationStep35.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId;
@@ -1678,24 +1962,36 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         (MannerEstimation? mannerEstimationResult, error) = await _mannerEstimationService.UpdateMannerEstimationAsync(jsonData);
         return (mannerEstimationResult, error);
     }
-    public MannerEstimationStep36ViewModel GetMannerEstimationStep36()
+    public MannerEstimationStep36ViewModel? GetMannerEstimationStep36()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep36.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         return mannerEstimationViewModel.MannerEstimationStep36;
     }
-    public MannerEstimationStep36ViewModel SetMannerEstimationStep36(MannerEstimationStep36ViewModel mannerEstimationStep36)
+    public MannerEstimationStep36ViewModel? SetMannerEstimationStep36(MannerEstimationStep36ViewModel mannerEstimationStep36)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep36 = mannerEstimationStep36;
         mannerEstimationViewModel.MannerEstimationStep36.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep37.MannerEstimateId = mannerEstimationStep36.MannerEstimateId ?? 00;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep36();
     }
-    public async Task<MannerEstimationStep37ViewModel> GetMannerEstimationStep37()
+    public async Task<MannerEstimationStep37ViewModel?> GetMannerEstimationStep37()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep37.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep37.UpdatePhosphorusPriceQuestion = mannerEstimationViewModel.MannerEstimationStep36.UpdatePhosphorusPriceQuestion;
         mannerEstimationViewModel.MannerEstimationStep37.NutrientProductId = mannerEstimationViewModel.MannerEstimationStep35.NutrientProductId;
@@ -1708,9 +2004,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep37;
     }
-    public async Task<MannerEstimationStep37ViewModel> SetMannerEstimationStep37(MannerEstimationStep37ViewModel mannerEstimationStep37)
+    public async Task<MannerEstimationStep37ViewModel?> SetMannerEstimationStep37(MannerEstimationStep37ViewModel mannerEstimationStep37)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep37.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep37.UpdatePhosphorusPriceQuestion = mannerEstimationStep37.UpdatePhosphorusPriceQuestion ?? mannerEstimationViewModel.MannerEstimationStep36.UpdatePhosphorusPriceQuestion;
         mannerEstimationViewModel.MannerEstimationStep37.NutrientProductId = mannerEstimationViewModel.MannerEstimationStep35.NutrientProductId;
@@ -1740,24 +2040,36 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return await GetMannerEstimationStep37();
     }
-    public MannerEstimationStep38ViewModel GetMannerEstimationStep38()
+    public MannerEstimationStep38ViewModel? GetMannerEstimationStep38()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep38.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         return mannerEstimationViewModel.MannerEstimationStep38;
     }
-    public MannerEstimationStep38ViewModel SetMannerEstimationStep38(MannerEstimationStep38ViewModel mannerEstimationStep38)
+    public MannerEstimationStep38ViewModel? SetMannerEstimationStep38(MannerEstimationStep38ViewModel mannerEstimationStep38)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep38 = mannerEstimationStep38;
         mannerEstimationViewModel.MannerEstimationStep38.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep38.MannerEstimateId = mannerEstimationStep38.MannerEstimateId ?? 00;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep38();
     }
-    public async Task<MannerEstimationStep39ViewModel> GetMannerEstimationStep39()
+    public async Task<MannerEstimationStep39ViewModel?> GetMannerEstimationStep39()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep39.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep39.UpdatePotashPriceQuestion = mannerEstimationViewModel.MannerEstimationStep38.UpdatePotashPriceQuestion;
         mannerEstimationViewModel.MannerEstimationStep39.NutrientProductId = mannerEstimationViewModel.MannerEstimationStep35.NutrientProductId;
@@ -1770,9 +2082,13 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         return mannerEstimationViewModel.MannerEstimationStep39;
     }
-    public async Task<MannerEstimationStep39ViewModel> SetMannerEstimationStep39(MannerEstimationStep39ViewModel mannerEstimationStep39)
+    public async Task<MannerEstimationStep39ViewModel?> SetMannerEstimationStep39(MannerEstimationStep39ViewModel mannerEstimationStep39)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep39.EncryptedMannerEstimateId = mannerEstimationViewModel.MannerEstimationStep35.EncryptedMannerEstimateId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep39.UpdatePotashPriceQuestion = mannerEstimationStep39.UpdatePotashPriceQuestion ?? mannerEstimationViewModel.MannerEstimationStep38.UpdatePotashPriceQuestion;
         mannerEstimationViewModel.MannerEstimationStep39.NutrientProductId = mannerEstimationViewModel.MannerEstimationStep35.NutrientProductId;
@@ -2092,14 +2408,22 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         return (mannerEstimationApplicationResult, error);
     }
 
-    public MannerEstimationStep40ViewModel GetMannerEstimationStep40()
+    public MannerEstimationStep40ViewModel? GetMannerEstimationStep40()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         return mannerEstimationViewModel.MannerEstimationStep40;
     }
-    public MannerEstimationStep40ViewModel SetMannerEstimationStep40(MannerEstimationStep40ViewModel mannerEstimationStep40)
+    public MannerEstimationStep40ViewModel? SetMannerEstimationStep40(MannerEstimationStep40ViewModel mannerEstimationStep40)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep40 = mannerEstimationStep40;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep40();
@@ -2111,16 +2435,24 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         return error;
     }
 
-    public MannerEstimationStep41ViewModel SetMannerEstimationStep41(MannerEstimationStep41ViewModel mannerEstimationStep41)
+    public MannerEstimationStep41ViewModel? SetMannerEstimationStep41(MannerEstimationStep41ViewModel mannerEstimationStep41)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep41.EncryptedMannerEstimateId = mannerEstimationStep41.EncryptedMannerEstimateId;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return mannerEstimationViewModel.MannerEstimationStep41;
     }
-    public MannerEstimationStep41ViewModel GetMannerEstimationStep41()
+    public MannerEstimationStep41ViewModel? GetMannerEstimationStep41()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         return mannerEstimationViewModel.MannerEstimationStep41;
     }
     public async Task<(string, Error?)> DeleteMannerEstimateApplicationById(int mannerEstimationId)
@@ -2229,14 +2561,22 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
             SetMannerEstimationToSession(mannerEstimationViewModel);
         }
     }
-    public MannerEstimationStep42ViewModel GetMannerEstimationStep42()
+    public MannerEstimationStep42ViewModel? GetMannerEstimationStep42()
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         return mannerEstimationViewModel.MannerEstimationStep42;
     }
-    public MannerEstimationStep42ViewModel SetMannerEstimationStep42(MannerEstimationStep42ViewModel mannerEstimationStep42)
+    public MannerEstimationStep42ViewModel? SetMannerEstimationStep42(MannerEstimationStep42ViewModel mannerEstimationStep42)
     {
-        MannerEstimationViewModel mannerEstimationViewModel = GetMannerEstimation();
+        MannerEstimationViewModel? mannerEstimationViewModel = GetMannerEstimation();
+        if (mannerEstimationViewModel == null)
+        {
+            return null;
+        }
         mannerEstimationViewModel.MannerEstimationStep42 = mannerEstimationStep42;
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep42();
