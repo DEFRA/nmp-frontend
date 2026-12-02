@@ -334,7 +334,8 @@ public class CropLogic(ILogger<CropLogic> logger, IDataProtectionProvider dataPr
                 Establishment = recommendation.Crops.Establishment,
                 SwardTypeID = recommendation.Crops.SwardTypeID,
                 DefoliationSequenceID = recommendation.Crops.DefoliationSequenceID,
-                PotentialCut = recommendation.Crops.PotentialCut
+                PotentialCut = recommendation.Crops.PotentialCut,
+                IsPermanentSward=recommendation.Crops.IsPermanentSward
             };
             cropCounter++;
 
