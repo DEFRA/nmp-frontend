@@ -1565,8 +1565,33 @@ managementPeriod.CropID.HasValue
             {
                 ModelState.AddModelError(_applicationDateKey, string.Format(Resource.MsgManureApplicationMinDate, model.HarvestYear.Value, minDate.Date.ToString("dd MMMM yyyy")));
             }
+            if (!ModelState.IsValid)
+            {
+                DateError(_applicationDateKey);
+            }
         }
+        private void DateError(string key)
+        {
+            var dateError = ModelState[key]?.Errors.Count > 0 ?
+                                ModelState[key]?.Errors[0].ErrorMessage.ToString() : null;
 
+            if (dateError != null && dateError.Equals(string.Format(Resource.MsgDateMustBeARealDate, key)))
+            {
+                ModelState[key]?.Errors.Clear();
+                ModelState[key]?.Errors.Add(Resource.MsgEnterValidDate);
+            }
+            if (dateError != null && (
+                    dateError.Equals(string.Format(Resource.MsgDateMustIncludeAMonth, key)) ||
+                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeAMonthAndYear, key)) ||
+                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeADayAndYear, key)) ||
+                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeAYear, key)) ||
+                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeADay, key)) ||
+                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeADayAndMonth, key))))
+            {
+                ModelState[key]?.Errors.Clear();
+                ModelState[key]?.Errors.Add(Resource.MsgTheDateMustInclude);
+            }
+        }
         private async Task SetClosedPeriodUIAsync(OrganicManureViewModel model)
         {
             List<Crop> cropsResponse = await _cropLogic.FetchCropsByFieldId(Convert.ToInt32(model.FieldList[0]));
@@ -5606,9 +5631,10 @@ managementPeriod.CropID.HasValue
         public async Task<IActionResult> SoilDrainageEndDate(OrganicManureViewModel model)
         {
             _logger.LogTrace($"Organic Manure Controller : SoilDrainageEndDate() post action called");
-            ValidateSoilDrainageEndDate();
+            
 
             AddErrorIfNull(model.SoilDrainageEndDate, _soilDrainageEndDateKey, Resource.MsgEnterADateBeforeContinuing);
+            ValidateSoilDrainageEndDate();
             ValidateMinMaxSoilDrainageDate(model);
             BindNMPTFarmIdAndNameForNavigation(model);
             if (!ModelState.IsValid)
@@ -5643,27 +5669,10 @@ managementPeriod.CropID.HasValue
 
         private void ValidateSoilDrainageEndDate()
         {
-            if ((!ModelState.IsValid) && ModelState.ContainsKey(_soilDrainageEndDateKey))
+            if (!ModelState.IsValid)
             {
-                var dateError = ModelState[_soilDrainageEndDateKey].Errors.Count > 0 ?
-                                ModelState[_soilDrainageEndDateKey].Errors[0].ErrorMessage.ToString() : null;
-
-                if (dateError != null && dateError.Equals(string.Format(Resource.MsgDateMustBeARealDate, _soilDrainageEndDateKey)))
-                {
-                    ModelState[_soilDrainageEndDateKey].Errors.Clear();
-                    ModelState[_soilDrainageEndDateKey].Errors.Add(Resource.MsgEnterValidDate);
-                }
-                if (dateError != null && (
-                    dateError.Equals(string.Format(Resource.MsgDateMustIncludeAMonth, _soilDrainageEndDateKey)) ||
-                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeAMonthAndYear, _soilDrainageEndDateKey)) ||
-                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeADayAndYear, _soilDrainageEndDateKey)) ||
-                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeAYear, _soilDrainageEndDateKey)) ||
-                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeADay, _soilDrainageEndDateKey)) ||
-                     dateError.Equals(string.Format(Resource.MsgDateMustIncludeADayAndMonth, _soilDrainageEndDateKey))))
-                {
-                    ModelState[_soilDrainageEndDateKey].Errors.Clear();
-                    ModelState[_soilDrainageEndDateKey].Errors.Add(Resource.MsgTheDateMustInclude);
-                }
+                
+                DateError(_soilDrainageEndDateKey);
 
 
             }
