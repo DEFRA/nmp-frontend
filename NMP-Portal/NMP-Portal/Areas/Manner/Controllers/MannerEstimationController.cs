@@ -1137,15 +1137,14 @@ namespace NMP.Portal.Areas.Manner.Controllers
         public async Task<IActionResult> ApplicationDate([FromRoute] string? sessionId, MannerEstimationStep13ViewModel formData)
         {
             _logger.LogTrace($"Manner Estimation Controller : ApplicationDate() post action called");
-            MannerEstimationStep13ViewModel? model = new MannerEstimationStep13ViewModel();
+            MannerEstimationStep13ViewModel? model = null;
             try
             {
                 AddErrorIfNull(formData.ApplicationDate, _applicationDateKey, Resource.MsgEnterADateBeforeContinuing);
                 ValidationForDate(_applicationDateKey);
-                if (formData.ApplicationDate != null)
-                {
-                    await ValidateApplicationDate(formData);
-                }
+
+                await ValidateApplicationDate(formData);
+
                 BindMannerFarmNameAndIdOnNavigation(sessionId);
                 BindSessionIdInViewBeg(sessionId);
                 model = _mannerEstimationLogic.GetMannerEstimationStep13();
@@ -1236,7 +1235,12 @@ namespace NMP.Portal.Areas.Manner.Controllers
         private async Task ValidateApplicationDate(MannerEstimationStep13ViewModel formData)
         {
             MannerEstimationStep13ViewModel? mannerEstimationStep13View = _mannerEstimationLogic.GetMannerEstimationStep13();
-            if (mannerEstimationStep13View != null)
+            if (mannerEstimationStep13View == null)
+            {
+                return;
+            }
+
+            if (formData.ApplicationDate != null)
             {
                 if (mannerEstimationStep13View.SowingDate != null)
                 {
@@ -2844,13 +2848,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 MannerEstimationViewModel? mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
                 if (formData.ApplicationRateMethod == (int)NMP.Commons.Enums.ApplicationRate.UseDefaultApplicationRate)
                 {
-                    MannerEstimationStep28ViewModel? mannerEstimationStep28ViewModel = await _mannerEstimationLogic.GetMannerEstimationStep28();
-                    if (mannerEstimationStep28ViewModel != null)
-                    {
-                        mannerEstimationStep28ViewModel.AreaSpread = null;
-                        mannerEstimationStep28ViewModel.ManureQuantity = null;
-                        await _mannerEstimationLogic.SetMannerEstimationStep28(mannerEstimationStep28ViewModel);
-                    }
+                    await BindStep28ForApplicationRateMethod();
                     model = await _mannerEstimationLogic.GetMannerEstimationStep26();
 
                     model.ApplicationRateMethod = formData.ApplicationRateMethod;
@@ -2892,6 +2890,17 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 _logger.LogError(ex, "MannerEstimation  Controller : Exception in ApplicationRateMethod() post action : {Message}, {StackTrace}", ex.Message, ex.StackTrace);
                 ViewBag.Error = ex.Message;
                 return View(model);
+            }
+        }
+
+        private async Task BindStep28ForApplicationRateMethod()
+        {
+            MannerEstimationStep28ViewModel? mannerEstimationStep28ViewModel = await _mannerEstimationLogic.GetMannerEstimationStep28();
+            if (mannerEstimationStep28ViewModel != null)
+            {
+                mannerEstimationStep28ViewModel.AreaSpread = null;
+                mannerEstimationStep28ViewModel.ManureQuantity = null;
+                await _mannerEstimationLogic.SetMannerEstimationStep28(mannerEstimationStep28ViewModel);
             }
         }
 
