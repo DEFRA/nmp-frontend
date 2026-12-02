@@ -670,7 +670,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                     _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SoilType() post action");
                     return RedirectToDashboard();
                 }
-                ViewBag.SoilTypesList = await _mannerLogic.FetchSoilTypesByRB209CountryId(mannerEstimationStep7ViewModel.FarmRB209CountryId);
+                ViewBag.SoilTypesList = await _mannerLogic.FetchSoilTypesByRB209CountryId(model.FarmRB209CountryId);
                 return View(model);
             }
 
@@ -1140,6 +1140,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             try
             {
                 AddErrorIfNull(formData.ApplicationDate, _applicationDateKey, Resource.MsgEnterADateBeforeContinuing);
+                ValidationForDate(_applicationDateKey);
                 await ValidateApplicationDate(formData);
                 BindMannerFarmNameAndIdOnNavigation(sessionId);
                 BindSessionIdInViewBeg(sessionId);
@@ -4193,10 +4194,10 @@ namespace NMP.Portal.Areas.Manner.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SoilDrainageEndDate([FromRoute] string? sessionId, MannerEstimationStep32ViewModel model)
         {
-            _logger.LogTrace($"{_mannerEstimationControllerForLog} SoilDrainageEndDate() post action called");
-            ValidateSoilDrainageEndDate();
+            _logger.LogTrace($"{_mannerEstimationControllerForLog} SoilDrainageEndDate() post action called");            
             BindSessionIdInViewBeg(sessionId);
             AddErrorIfNull(model.SoilDrainageEndDate, _soilDrainageEndDateKey, Resource.MsgEnterADateBeforeContinuing);
+            ValidationForDate(_soilDrainageEndDateKey);
             ValidateMinMaxSoilDrainageDate(model);
             MannerEstimationStep32ViewModel? mannerEstimationStep32ViewModel = await _mannerEstimationLogic.GetMannerEstimationStep32();
             if (mannerEstimationStep32ViewModel == null)
@@ -4252,14 +4253,14 @@ namespace NMP.Portal.Areas.Manner.Controllers
                     Resource.MsgSoilDrainageEndDate1stJan30Apr);
             }
         }
-        private void ValidateSoilDrainageEndDate()
+        private void ValidationForDate(string key)
         {
-            if (ModelState.IsValid || !ModelState.ContainsKey(_soilDrainageEndDateKey))
+            if (ModelState.IsValid || !ModelState.ContainsKey(key))
             {
                 return;
             }
 
-            var errors = ModelState[_soilDrainageEndDateKey]?.Errors;
+            var errors = ModelState[key]?.Errors;
 
             if (errors == null || errors.Count == 0)
             {
@@ -4268,7 +4269,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
 
             var dateError = errors[0].ErrorMessage;
 
-            if (dateError == string.Format(Resource.MsgDateMustBeARealDate, _soilDrainageEndDateKey))
+            if (dateError == string.Format(Resource.MsgDateMustBeARealDate, key))
             {
                 errors.Clear();
                 errors.Add(Resource.MsgEnterValidDate);
@@ -4277,12 +4278,12 @@ namespace NMP.Portal.Areas.Manner.Controllers
 
             var missingDateMessages = new[]
             {
-        string.Format(Resource.MsgDateMustIncludeAMonth, _soilDrainageEndDateKey),
-        string.Format(Resource.MsgDateMustIncludeAMonthAndYear, _soilDrainageEndDateKey),
-        string.Format(Resource.MsgDateMustIncludeADayAndYear, _soilDrainageEndDateKey),
-        string.Format(Resource.MsgDateMustIncludeAYear, _soilDrainageEndDateKey),
-        string.Format(Resource.MsgDateMustIncludeADay, _soilDrainageEndDateKey),
-        string.Format(Resource.MsgDateMustIncludeADayAndMonth, _soilDrainageEndDateKey)
+        string.Format(Resource.MsgDateMustIncludeAMonth, key),
+        string.Format(Resource.MsgDateMustIncludeAMonthAndYear, key),
+        string.Format(Resource.MsgDateMustIncludeADayAndYear, key),
+        string.Format(Resource.MsgDateMustIncludeAYear, key),
+        string.Format(Resource.MsgDateMustIncludeADay, key),
+        string.Format(Resource.MsgDateMustIncludeADayAndMonth, key)
     };
 
             if (missingDateMessages.Contains(dateError))
@@ -5504,7 +5505,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 return View(model);
             }
 
-            model.MannerEstimateId = Convert.ToInt32(_mannerEstimationProtector.Unprotect(mannerEstimationStep38ViewModelmodel.EncryptedMannerEstimateId));
+            model.MannerEstimateId = Convert.ToInt32(_mannerEstimationProtector.Unprotect(mannerEstimationStep38ViewModel.EncryptedMannerEstimateId));
             _mannerEstimationLogic.SetMannerEstimationStep38(model);
             return RedirectToAction("UpdatePotashPrice", new { sid = sessionId });
         }
