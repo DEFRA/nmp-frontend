@@ -2397,6 +2397,8 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         await BindFarmData(model, farmID);
         (List<HarvestYearPlanResponse>? harvestYearPlanResponse, _) =
             await _cropLogic.FetchHarvestYearPlansByFarmId(model.Year.Value, farmID);
+
+        //retrieve the exact list of harvestYearPlanResponse for update
         (model, harvestYearPlanResponse) = await PrepareCropUpdateData(model, harvestYearPlanResponse, isBasePlan, allSowingAreSame, firstSowingDate);
 
         _cropLogic.RemoveHarvestYearFromSession(farmID, model.Year.Value);
