@@ -18,8 +18,7 @@ public class OrganicManureViewModel
     public List<string>? FieldList { get; set; }
     public int? ManureGroupId { get; set; }
     public int? ManureTypeId { get; set; }
-
-    [Display(ResourceType = typeof(Resource), Name = nameof(Resource.lblEnterTheDateInCorrectFormat))]
+        
     public DateTime? ApplicationDate { get; set; }
     public string? DefaultNutrientValue { get; set; }
     public int? FarmRB209CountryID { get; set; }
