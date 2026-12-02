@@ -1026,6 +1026,33 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to About your nitrogen recommendation.
+        /// </summary>
+        public static string lblAboutYourNitrogenRecommendation {
+            get {
+                return ResourceManager.GetString("lblAboutYourNitrogenRecommendation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The recommendations for {0} are based on a breakeven ratio of 5. This is the cost of 1kg of nitrogen from fertiliser divided by the value of 1kg of grain. If the price of nitrogen fertiliser or grain changes you can use the AHDB nitrogen fertiliser adjustment calculator to work out how much to increase or reduce your application. &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/knowledge-library/nitrogen-fertiliser-adjustment-calculator-for-cereals-and-oilseeds&quot;&gt;View the AHDB Nitrogen fertiliser adjustment calc [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string lblAboutYourNutrientRecommendationForCerealCrop {
+            get {
+                return ResourceManager.GetString("lblAboutYourNutrientRecommendationForCerealCrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The recommendations for winter oilseed rape are based on a breakeven ratio of 2.5. This is the cost of 1kg of nitrogen from fertiliser divided by the value of 1kg of rapeseed. If the price of nitrogen fertiliser or grain changes you can use the AHDB nitrogen fertiliser adjustment calculator to work out how much to increase or reduce your application. &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/knowledge-library/nitrogen-fertiliser-adjustment-calculator-for-cereals-and-oilseeds&quot;&gt;View the AHDB Nitrogen ferti [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string lblAboutYourNutrientRecommendationForWinterOilseedRape {
+            get {
+                return ResourceManager.GetString("lblAboutYourNutrientRecommendationForWinterOilseedRape", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Above 300 sea level.
         /// </summary>
         public static string lblAbove300SeaLevel {
@@ -6212,7 +6239,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You must have at least 3 years of record to demonstrate the actual yields achieved..
+        ///   Looks up a localized string similar to You must have at least 3 years of records to demonstrate the actual yields achieved..
         /// </summary>
         public static string lblFarmAverageYieldAdjustmentContentEight {
             get {
@@ -19179,7 +19206,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to We use the fresh weight yield to give phosphate and potash recommendation. AHDB publish guidance on measuring grass yields..
+        ///   Looks up a localized string similar to We use the fresh weight yield to give phosphate and potash recommendations. AHDB publish guidance on measuring grass yields..
         /// </summary>
         public static string lblWeUseTheFreshWeightYieldToGivePhosphate {
             get {

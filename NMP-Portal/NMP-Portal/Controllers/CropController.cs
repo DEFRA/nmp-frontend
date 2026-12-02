@@ -4628,6 +4628,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             {
                 model.FarmName = farm.Name;
                 model.FarmRB209CountryID = farm.RB209CountryID;
+                ViewBag.CountryId = farm.CountryID;
             }
             model.EncryptedFarmId = q;
         }
