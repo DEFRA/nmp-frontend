@@ -428,12 +428,16 @@
                                         </tr>
                                         @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
                                         {
-                                            <tr class="govuk-table__row">
-                                                <th class="govuk-table__cell" scope="row">@Resource.lblSward</th>
-                                                <td class="govuk-table__cell">
-                                                    @crop.CurrentSward
-                                                </td>
-                                            </tr>
+                                            bool isSwardTypeNeedToShow = ViewBag.CountryId == (int)NMP.Commons.Enums.FarmCountry.Scotland && crop.IsPermanentSward != null && !crop.IsPermanentSward;
+                                            if (isSwardTypeNeedToShow||Model.FarmRB209CountryID==(int)NMP.Commons.Enums.RB209Country.England)
+                                            {
+                                                <tr class="govuk-table__row">
+                                                    <th class="govuk-table__cell" scope="row">@Resource.lblSward</th>
+                                                    <td class="govuk-table__cell">
+                                                        @crop.CurrentSward
+                                                    </td>
+                                                </tr>
+                                            }
                                         }
 
                                         <tr class="govuk-table__row">
