@@ -2107,10 +2107,8 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
     private async Task<(bool flowControl, IActionResult value)> CheckPreviousGrassManagementRedirect(PlanViewModel model)
     {
-        Error? error = null;
-        List<GrassInPrevOrArableInNextYearResponse>? gassInPrevOrArableInNextYearList = null;
-        List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
-        (gassInPrevOrArableInNextYearList, error) = await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.Year ?? 0);
+        Error? error = null;         
+        (List<GrassInPrevOrArableInNextYearResponse>?  gassInPrevOrArableInNextYearList, error) = await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
         if (string.IsNullOrWhiteSpace(error?.Message) && gassInPrevOrArableInNextYearList != null)
         {
             (bool flowControl, (bool flowControl, IActionResult value) value) = CheckRedirection(model, gassInPrevOrArableInNextYearList);
@@ -2411,7 +2409,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         await GetPreviousGrassManagementListAsync(model);
         List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
         (List<GrassInPrevOrArableInNextYearResponse>? grassInPrevOrArableInNextYearList, Error? error) =
-            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.Year ?? 0);
+            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
 
         if (!string.IsNullOrWhiteSpace(error?.Message) || grassInPrevOrArableInNextYearList == null)
         {
@@ -8490,7 +8488,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     {
         List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
         (List<GrassInPrevOrArableInNextYearResponse>? infoList, Error? error) =
-            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.Year ?? 0);
+            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
 
         if (!string.IsNullOrWhiteSpace(error?.Message) || infoList == null)
         {
@@ -8531,7 +8529,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     {
         List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
         (List<GrassInPrevOrArableInNextYearResponse>? grassInPrevOrArableInNextYearList, Error? error) =
-            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.Year ?? 0);
+            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
 
         if (!string.IsNullOrWhiteSpace(error?.Message) || grassInPrevOrArableInNextYearList == null)
         {
@@ -8561,7 +8559,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     {
         List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
         (List<GrassInPrevOrArableInNextYearResponse>? grassInPrevOrArableInNextYearList, Error? error) =
-            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.Year ?? 0);
+            await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
 
         if (!string.IsNullOrWhiteSpace(error?.Message) || grassInPrevOrArableInNextYearList == null)
         {

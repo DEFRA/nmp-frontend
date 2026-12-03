@@ -745,7 +745,7 @@ public class ReportLogic(ILogger<ReportLogic> logger, IReportService reportServi
 
         // Step 2: Fallback to previous cropping data
         var (previousCroppingList, _) = await _cropLogic
-            .FetchDataByFieldId(fieldId, year - 1);
+              .FetchDataByFieldId(fieldId, year);
 
         if (previousCroppingList?.Any() == true)
         {
