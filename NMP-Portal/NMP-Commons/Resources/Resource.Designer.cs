@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -2093,6 +2093,15 @@ namespace NMP.Commons.Resources {
         public static string lblAHDBNutrientManagementGuide {
             get {
                 return ResourceManager.GetString("lblAHDBNutrientManagementGuide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AHDB Nutrient Management Guide (RB209).
+        /// </summary>
+        public static string lblAHDBNutrientManagementGuideForRecommendation {
+            get {
+                return ResourceManager.GetString("lblAHDBNutrientManagementGuideForRecommendation", resourceCulture);
             }
         }
         
@@ -11749,7 +11758,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to To comply with the {0} limit for each crop type the total nitrogen (N) applied in fertiliser and crop available nitrogen from organic manures must not be greater than the adjusted {1} limit..
+        ///   Looks up a localized string similar to To comply with the {0} limit for each crop type the total nitrogen (N) applied in fertiliser and crop-available nitrogen from organic manures must not be greater than the adjusted {1} limit..
         /// </summary>
         public static string lblNMaxReportSummaryContent {
             get {
@@ -13315,7 +13324,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can also read the FAS SRUC Technical Notes TN715 to TN718, and TN770 (specific to your area) on the Farm Advisory Service Website..
+        ///   Looks up a localized string similar to You can also read the FAS SRUC Technical Note TN774 on the Farm Advisory Service website..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentFour {
             get {
@@ -16195,7 +16204,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is calculated using AHDB Nutrient Management Guide (RB209). Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblSourceRb209 {
             get {
@@ -16344,6 +16353,15 @@ namespace NMP.Commons.Resources {
         public static string lblSpringWheat {
             get {
                 return ResourceManager.GetString("lblSpringWheat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SRUC FAS Technical Notes.
+        /// </summary>
+        public static string lblSRUCFASTechnicalNotes {
+            get {
+                return ResourceManager.GetString("lblSRUCFASTechnicalNotes", resourceCulture);
             }
         }
         
