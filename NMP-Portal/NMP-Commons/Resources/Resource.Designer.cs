@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -3024,7 +3024,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Based on your data, the grass growth class for these Field is:.
+        ///   Looks up a localized string similar to Based on your data, the grass growth class for these fields is:.
         /// </summary>
         public static string lblBasedOnYourDataTheGrassGrowthClassForTheseField {
             get {
@@ -3042,7 +3042,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Based on your data, the site class for these Field is:.
+        ///   Looks up a localized string similar to Based on your data, the site class for these fields is:.
         /// </summary>
         public static string lblBasedOnYourDataTheSiteClassForTheseField {
             get {
@@ -11839,7 +11839,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No, enter a different target yield for each fields.
+        ///   Looks up a localized string similar to No, enter a different target yield for each field.
         /// </summary>
         public static string lblNoEnterADifferentTargetYieldForEachFields {
             get {
@@ -20095,7 +20095,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the total target dry matter yield for {0} field in {1}?.
+        ///   Looks up a localized string similar to What is the total target dry matter yield for {0} in {1}?.
         /// </summary>
         public static string lblWhatIsTheTotalTargetDryMatterYieldFor {
             get {
@@ -20113,7 +20113,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the total target dry matter yield for fields in {0}?.
+        ///   Looks up a localized string similar to What is the total target dry matter yield for these fields in {0}?.
         /// </summary>
         public static string lblWhatIsTheTotalTargetDryMatterYieldForFields {
             get {
