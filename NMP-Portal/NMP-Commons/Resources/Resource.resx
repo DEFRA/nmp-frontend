@@ -6858,14 +6858,13 @@ livestock manure.</value>
     <value>Create a nutrient management plan for arable crops and grassland</value>
   </data>
   <data name="lblReleaseScheduleContentFive" xml:space="preserve">
-    <value>Get nutrient recommendations from AHDB digital RB209</value>
+    <value>Get nutrient recommendations from AHDB digital RB209 (England and Wales) and FAS SRUC Technical Notes (Scotland)</value>
   </data>
   <data name="lblReleaseScheduleContentSix" xml:space="preserve">
     <value>Plan organic material and inorganic fertiliser applications</value>
   </data>
   <data name="lblReleaseScheduleContentSeven" xml:space="preserve">
-    <value>See warning messages where applications may breach Nitrate Vulnerable   
-Zone (NVZ) rules and Control of Agricultural (CoAP) Warning Messages</value>
+    <value>See warning messages where applications may breach Nitrate Vulnerable Zone (NVZ) rules and Control of Agricultural (CoAP) Warning Messages</value>
   </data>
   <data name="lblReleaseScheduleContentEight" xml:space="preserve">
     <value>Create the following reports:</value>
@@ -6877,10 +6876,10 @@ Zone (NVZ) rules and Control of Agricultural (CoAP) Warning Messages</value>
     <value>Next releases</value>
   </data>
   <data name="lblReleaseScheduleContentTwelve" xml:space="preserve">
-    <value>Autumn/Winter 2026 &amp;emsp; Scotland Arable</value>
+    <value>Spring 2027 &amp;emsp; Planet Import</value>
   </data>
   <data name="lblReleaseScheduleContentThirteen" xml:space="preserve">
-    <value>Autumn/Winter 2026 &amp;emsp; Scotland Grassland</value>
+    <value>Spring 2027 &amp;emsp; Flexible harvest year copy. Copy data from any field in one harvest year to any field in another.</value>
   </data>
   <data name="lblReleaseScheduleContentSeventeen" xml:space="preserve">
     <value>N-max report</value>
@@ -6898,7 +6897,7 @@ Zone (NVZ) rules and Control of Agricultural (CoAP) Warning Messages</value>
     <value>&lt;a href="/HelpAndFeedback"&gt;Get help or give your feedback &lt;/a&gt;</value>
   </data>
   <data name="lblReleaseScheduleDate" xml:space="preserve">
-    <value>1st October 2026</value>
+    <value>16th December 2026</value>
   </data>
   <data name="lblAddOrUpdateFieldsOrSoilAnalysis" xml:space="preserve">
     <value>Add or update fields and soil analysis</value>
@@ -7532,8 +7531,7 @@ Regulations</value>
     <value>telephone 0333 240 8058</value>
   </data>
   <data name="lblReleaseScheduleContentTwo" xml:space="preserve">
-    <value>Currently available for England and Wales only. Features for Scotland will be   
-released later in the year – see &lt;strong&gt;Next Releases&lt;/strong&gt; below. </value>
+    <value>Now available for England, Wales and Scotland.</value>
   </data>
   <data name="lblSiteUnderMaintenance" xml:space="preserve">
     <value>NMPT service under maintenance</value>
