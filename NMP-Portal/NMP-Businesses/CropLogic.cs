@@ -694,10 +694,10 @@ public class CropLogic(ILogger<CropLogic> logger, IDataProtectionProvider dataPr
         return await _cropService.FetchGrassSiteClassAsync(fieldIds);
     }
 
-    public async Task<(List<GrassInPrevOrArableInNextYearResponse>?, Error?)> CheckIsGrassInPrevOrArableInNextYearAsync(List<int> fieldIds, int year)
+    public async Task<(List<GrassInPrevOrArableInNextYearResponse>?, Error?)> CheckIsGrassInPrevOrArableInNextYearAsync(List<Crop> crops,   int year)
     {
-        _logger.LogTrace("check is grass in previous or arable in next year for FieldIds: {FieldIds}, {HarvestYear}", string.Join(", ", fieldIds), year);
-        return await _cropService.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, year);
+        _logger.LogTrace("check is grass in previous or arable in next year for FieldIds: {FieldIds}, HarvestYear {HarvestYear}", string.Join(", ", crops.Select(c => c.FieldID)),  year);
+        return await _cropService.CheckIsGrassInPrevOrArableInNextYearAsync(crops, year);
     }
     public PlanViewModel? GetCropFromSession(Guid? sessionId)
     {
