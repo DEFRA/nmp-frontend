@@ -4081,7 +4081,7 @@ cubic metres per hectare  not set</value>
     <value>Annual dry matter yield</value>
   </data>
   <data name="lblBasedOnYourDataTheGrassGrowthClassForTheseField" xml:space="preserve">
-    <value>Based on your data, the grass growth class for these Field is:</value>
+    <value>Based on your data, the grass growth class for these fields is:</value>
   </data>
   <data name="lblBasedOnYourDataTheGrassGrowthClassForXField" xml:space="preserve">
     <value>Based on your data, the grass growth class for {0} is:</value>
@@ -4093,7 +4093,7 @@ cubic metres per hectare  not set</value>
     <value>Grass growth class</value>
   </data>
   <data name="lblNoEnterADifferentTargetYieldForEachFields" xml:space="preserve">
-    <value>No, enter a different target yield for each fields</value>
+    <value>No, enter a different target yield for each field</value>
   </data>
   <data name="lblTargetDryMatterYieldForField" xml:space="preserve">
     <value>Target dry matter yield for {0}</value>
@@ -4156,10 +4156,10 @@ cubic metres per hectare  not set</value>
     <value>What is the sward type for {0} in {1}?</value>
   </data>
   <data name="lblWhatIsTheTotalTargetDryMatterYieldFor" xml:space="preserve">
-    <value>What is the total target dry matter yield for {0} field in {1}?</value>
+    <value>What is the total target dry matter yield for {0} in {1}?</value>
   </data>
   <data name="lblWhatIsTheTotalTargetDryMatterYieldForFields" xml:space="preserve">
-    <value>What is the total target dry matter yield for fields in {0}?</value>
+    <value>What is the total target dry matter yield for these fields in {0}?</value>
   </data>
   <data name="RemoveAnOrganicMaterialApplication" xml:space="preserve">
     <value>Remove an organic material application</value>
@@ -8727,7 +8727,7 @@ following crop year 2</value>
     <value>Include cattle, sheep, pigs, goats and horses that are maintained on the NVZ area of the farm.</value>
   </data>
   <data name="lblBasedOnYourDataTheSiteClassForTheseField" xml:space="preserve">
-    <value>Based on your data, the site class for these Field is:</value>
+    <value>Based on your data, the site class for these fields is:</value>
   </data>
   <data name="lblBasedOnYourDataTheSiteClassForXField" xml:space="preserve">
     <value>Based on your data, the site class for {0} is:</value>
