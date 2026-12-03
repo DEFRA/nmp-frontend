@@ -8769,4 +8769,7 @@ following crop year 2</value>
   <data name="lblAboutYourNitrogenRecommendation" xml:space="preserve">
     <value>About your nitrogen recommendation</value>
   </data>
+  <data name="lblYouCanChangeThisLaterIfYouChooseToEnter" xml:space="preserve">
+    <value>You can change this later. If you choose to enter a yield value, it will be used for record-keeping purposes only.</value>
+  </data>
 </root>

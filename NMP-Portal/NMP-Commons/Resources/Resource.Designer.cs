@@ -21508,6 +21508,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You can change this later. If you choose to enter a yield value, it will be used for record-keeping purposes only..
+        /// </summary>
+        public static string lblYouCanChangeThisLaterIfYouChooseToEnter {
+            get {
+                return ResourceManager.GetString("lblYouCanChangeThisLaterIfYouChooseToEnter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You can continue but you should consider adjusting your application rate to comply with NVZ rules..
         /// </summary>
         public static string lblYouCanContinueButYouShouldConsiderAdjustingYour {
