@@ -925,7 +925,7 @@
                                             }
                                             managementTableIndex++;
                                         }
-                                        <p class="govuk-body-s margin-bottom-forty">@(Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland ? Resource.lblGuidanceForScotland : Resource.lblSourceRb209)</p>
+                                        <p class="govuk-body-s margin-bottom-forty">@(Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland ? Resource.lblGuidanceForScotland : string.Format(Resource.lblSourceRb209,Resource.lblAHDBNutrientManagementGuideForRecommendation))</p>
                                         @if (Model.Country == (int)NMP.Commons.Enums.FarmCountry.England)
                                         {
 
