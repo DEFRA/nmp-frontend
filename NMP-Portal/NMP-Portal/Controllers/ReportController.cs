@@ -192,6 +192,10 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
                 return View(model);
             }
 
+            if (model.Country == (int)NMP.Commons.Enums.FarmCountry.Scotland && model.NVZReportOption == (int)NMP.Commons.Enums.NvzReportOption.NmaxReport)
+            {
+                await ExpandWinterOilseedRapeSelection(model);
+            }
             SetReportDataToSession(model);
             if (model.FieldAndPlanReportOption != null && model.FieldAndPlanReportOption == (int)NMP.Commons.Enums.FieldAndPlanReportOption.CropFieldManagementReport)
             {
@@ -351,6 +355,10 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         List<SelectListItem> list = await SelectListCropGroupData(cropGroups, cropTypeList);
 
+        if (countryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
+        {
+            list = MergeWinterOilseedRapeAutumnSpring(list);
+        }
 
         // Final sorted distinct list
         ViewBag.CropTypeList = list
@@ -358,6 +366,76 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             .OrderBy(x => x.Text)
             .ToList();
     }
+    // Autumn and spring Winter oilseed rape are shown as one option on the selection page;
+    // the NMax report itself still lists them separately (see ExpandWinterOilseedRapeSelection).
+    private static List<SelectListItem> MergeWinterOilseedRapeAutumnSpring(List<SelectListItem> list)
+    {
+        string springId = ((int)NMP.Commons.Enums.CropTypes.WinterOilseedRape).ToString();
+        string autumnId = (-(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape).ToString();
+
+        var rapeItems = list.Where(x => x.Value == springId || x.Value == autumnId).ToList();
+        if (rapeItems.Count == 0)
+        {
+            return list;
+        }
+
+        list.RemoveAll(x => rapeItems.Contains(x));
+        list.Add(new SelectListItem
+        {
+            Value = rapeItems.Any(x => x.Value == springId) ? springId : autumnId,
+            Text = Resource.lblWinterOilseedRape
+        });
+        return list;
+    }
+
+    // Checks every Winter oilseed rape crop (all fields); a crop without applications counts as spring.
+    private async Task<(bool hasAutumn, bool hasSpring, HarvestYearPlanResponse? autumnCrop)> WinterOilseedRapeAutumnSpringForAllCrops(List<HarvestYearPlanResponse> plans)
+    {
+        bool hasAutumn = false;
+        bool hasSpring = false;
+        HarvestYearPlanResponse? autumnCrop = null;
+        foreach (var crop in plans.Where(x => x.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape))
+        {
+            WinterOilseedAutumnSpring check = await WinterOilseedRapeAutumnSpringCheck(crop.Year, crop.CropID);
+            if (check.IsAutumnOnly || check.IsAutumnSpringBoth)
+            {
+                hasAutumn = true;
+                autumnCrop ??= crop;
+            }
+            hasSpring |= !check.IsAutumnOnly || check.IsAutumnSpringBoth;
+        }
+        return (hasAutumn, hasSpring, autumnCrop);
+    }
+
+    private async Task ExpandWinterOilseedRapeSelection(ReportViewModel model)
+    {
+        string springId = ((int)NMP.Commons.Enums.CropTypes.WinterOilseedRape).ToString();
+        string autumnId = (-(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape).ToString();
+
+        if (model.CropTypeList == null || !model.CropTypeList.Any(x => x == springId || x == autumnId))
+        {
+            return;
+        }
+
+        (List<HarvestYearPlanResponse> plans, Error? error) = await _cropLogic.FetchHarvestYearPlansByFarmId(model.Year.Value, model.FarmId.Value);
+        if (!string.IsNullOrWhiteSpace(error?.Message) || plans == null)
+        {
+            return;
+        }
+
+        (bool hasAutumn, bool hasSpring, _) = await WinterOilseedRapeAutumnSpringForAllCrops(plans);
+
+        model.CropTypeList.RemoveAll(x => x == springId || x == autumnId);
+        if (hasSpring)
+        {
+            model.CropTypeList.Add(springId);
+        }
+        if (hasAutumn)
+        {
+            model.CropTypeList.Add(autumnId);
+        }
+    }
+
     private static async Task<List<SelectListItem>> SelectListCropGroupData(Dictionary<string, int[]> cropGroups, List<HarvestYearPlanResponse> cropTypeList)
     {
         var list = new List<SelectListItem>();
@@ -404,7 +482,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             cropTypes.Add(new CropTypeResponse
             {
                 CropTypeId = -(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape,
-                CropType = "Winter oilseed rape",
+                CropType = Resource.lblWinterOilseedRape,
                 CropGroupId = 1,
                 CountryId = 3
             });
@@ -413,25 +491,18 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
     }
     private async Task<(List<HarvestYearPlanResponse>, bool)> HandleWinterOilseedRapeAutumnSpringCropType(List<HarvestYearPlanResponse> cropTypeList, bool isAutumn)
     {
-        var existing = cropTypeList.FirstOrDefault(x => x.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape);
-        if (existing != null)
+        (bool hasAutumn, bool hasSpring, HarvestYearPlanResponse? autumnCrop) = await WinterOilseedRapeAutumnSpringForAllCrops(cropTypeList);
+        if (hasAutumn && autumnCrop != null)
         {
-            WinterOilseedAutumnSpring isWinterOilseedRapeAutumn = await WinterOilseedRapeAutumnSpringCheck(existing.Year, existing.CropID);
-            if (isWinterOilseedRapeAutumn.IsAutumnOnly || isWinterOilseedRapeAutumn.IsAutumnSpringBoth)
-            {
-                isAutumn = true;
-            }
-            if (isWinterOilseedRapeAutumn.IsAutumnOnly || isWinterOilseedRapeAutumn.IsAutumnSpringBoth)
-            {
-                var copy = JsonConvert.DeserializeObject<HarvestYearPlanResponse>(JsonConvert.SerializeObject(existing));
-                copy.CropTypeID = -(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
-                cropTypeList.Add(copy);
-            }
-            if (isWinterOilseedRapeAutumn.IsAutumnOnly && !isWinterOilseedRapeAutumn.IsAutumnSpringBoth)
-            {
-                cropTypeList.RemoveAll(x => x.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape);
-            }
-
+            isAutumn = true;
+            // clone the crop that actually has the autumn application, not just the first one
+            var copy = JsonConvert.DeserializeObject<HarvestYearPlanResponse>(JsonConvert.SerializeObject(autumnCrop));
+            copy.CropTypeID = -(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
+            cropTypeList.Add(copy);
+        }
+        if (!hasSpring)
+        {
+            cropTypeList.RemoveAll(x => x.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape);
         }
         return (cropTypeList, isAutumn);
     }
