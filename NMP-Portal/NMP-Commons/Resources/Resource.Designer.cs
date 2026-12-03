@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -3024,7 +3024,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Based on your data, the grass growth class for these Field is:.
+        ///   Looks up a localized string similar to Based on your data, the grass growth class for these fields is:.
         /// </summary>
         public static string lblBasedOnYourDataTheGrassGrowthClassForTheseField {
             get {
@@ -3042,7 +3042,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Based on your data, the site class for these Field is:.
+        ///   Looks up a localized string similar to Based on your data, the site class for these fields is:.
         /// </summary>
         public static string lblBasedOnYourDataTheSiteClassForTheseField {
             get {
@@ -11839,7 +11839,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No, enter a different target yield for each fields.
+        ///   Looks up a localized string similar to No, enter a different target yield for each field.
         /// </summary>
         public static string lblNoEnterADifferentTargetYieldForEachFields {
             get {
@@ -14386,7 +14386,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Get nutrient recommendations from AHDB digital RB209.
+        ///   Looks up a localized string similar to Get nutrient recommendations from AHDB digital RB209 (England and Wales) and FAS SRUC Technical Notes (Scotland).
         /// </summary>
         public static string lblReleaseScheduleContentFive {
             get {
@@ -14422,8 +14422,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to See warning messages where applications may breach Nitrate Vulnerable   
-        ///Zone (NVZ) rules and Control of Agricultural (CoAP) Warning Messages.
+        ///   Looks up a localized string similar to See warning messages where applications may breach Nitrate Vulnerable Zone (NVZ) rules and Control of Agricultural (CoAP) Warning Messages.
         /// </summary>
         public static string lblReleaseScheduleContentSeven {
             get {
@@ -14459,7 +14458,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Autumn/Winter 2026 &amp;emsp; Scotland Grassland.
+        ///   Looks up a localized string similar to Spring 2027 &amp;emsp; Flexible harvest year copy. Copy data from any field in one harvest year to any field in another..
         /// </summary>
         public static string lblReleaseScheduleContentThirteen {
             get {
@@ -14468,7 +14467,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Autumn/Winter 2026 &amp;emsp; Scotland Arable.
+        ///   Looks up a localized string similar to Spring 2027 &amp;emsp; Planet Import.
         /// </summary>
         public static string lblReleaseScheduleContentTwelve {
             get {
@@ -14504,8 +14503,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Currently available for England and Wales only. Features for Scotland will be   
-        ///released later in the year – see &lt;strong&gt;Next Releases&lt;/strong&gt; below. .
+        ///   Looks up a localized string similar to Now available for England, Wales and Scotland..
         /// </summary>
         public static string lblReleaseScheduleContentTwo {
             get {
@@ -14514,7 +14512,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1st October 2026.
+        ///   Looks up a localized string similar to 16th December 2026.
         /// </summary>
         public static string lblReleaseScheduleDate {
             get {
@@ -20097,7 +20095,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the total target dry matter yield for {0} field in {1}?.
+        ///   Looks up a localized string similar to What is the total target dry matter yield for {0} in {1}?.
         /// </summary>
         public static string lblWhatIsTheTotalTargetDryMatterYieldFor {
             get {
@@ -20115,7 +20113,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the total target dry matter yield for fields in {0}?.
+        ///   Looks up a localized string similar to What is the total target dry matter yield for these fields in {0}?.
         /// </summary>
         public static string lblWhatIsTheTotalTargetDryMatterYieldForFields {
             get {

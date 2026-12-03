@@ -34,7 +34,7 @@ public interface ICropService
 
     Task<bool> FetchIsPerennialByCropTypeIdAsync(int cropTypeId);
     Task<(List<GrassSiteClassResponse>, Error?)> FetchGrassSiteClassAsync(List<int> fieldIds);
-    Task<(List<GrassInPrevOrArableInNextYearResponse>?, Error?)> CheckIsGrassInPrevOrArableInNextYearAsync(List<int> fieldIds, int year);
+    Task<(List<GrassInPrevOrArableInNextYearResponse>?, Error?)> CheckIsGrassInPrevOrArableInNextYearAsync(List<Crop> crops, int year);
     Task<PlanViewModel?> LoadCropDataFromSession(string? cacheKey);
     Task SetCropDataToSession(PlanViewModel field, string? cacheKey);
     Task RemoveCropDataFromSession(string? cacheKey);
