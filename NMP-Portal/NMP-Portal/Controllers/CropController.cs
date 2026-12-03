@@ -2407,7 +2407,6 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     private async Task<List<int>> GetPreviousGrassManagementFieldIdsAsync(PlanViewModel model)
     {
         await GetPreviousGrassManagementListAsync(model);
-        List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
         (List<GrassInPrevOrArableInNextYearResponse>? grassInPrevOrArableInNextYearList, Error? error) =
             await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
 
@@ -8486,7 +8485,6 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     // Walks back from startIndex to the nearest field that actually shows the question; -1 if none.
     private async Task<int> FindPreviousGrassManagementIndexBackwardsAsync(PlanViewModel model, int startIndex)
     {
-        List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
         (List<GrassInPrevOrArableInNextYearResponse>? infoList, Error? error) =
             await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
 
@@ -8527,7 +8525,6 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
     private async Task<IActionResult> ResolvePreviousGrassManagementResultAsync(PlanViewModel model)
     {
-        List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
         (List<GrassInPrevOrArableInNextYearResponse>? grassInPrevOrArableInNextYearList, Error? error) =
             await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
 
@@ -8557,7 +8554,6 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
     private async Task<IActionResult> ResolveNextPreviousGrassManagementAsync(PlanViewModel model)
     {
-        List<int> fieldIds = model.Crops.Select(crop => crop.FieldID ?? 0).ToList();
         (List<GrassInPrevOrArableInNextYearResponse>? grassInPrevOrArableInNextYearList, Error? error) =
             await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
 
