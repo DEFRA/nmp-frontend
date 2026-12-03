@@ -3802,7 +3802,7 @@ cubic metres per hectare  not set</value>
     <value>The planting date for {0} should be before 1st February. If your planting date is after 1st February, you should change your crop type to a spring sown crop.</value>
   </data>
   <data name="lblSourceRb209" xml:space="preserve">
-    <value>Crop need is calculated using AHDB Nutrient Management Guide (RB209). Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
+    <value>Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
   </data>
   <data name="MsgEnterAnApplicationRateTo1DecimalPlace" xml:space="preserve">
     <value>Enter an application rate to 1 decimal place maximum.</value>
@@ -4408,7 +4408,7 @@ cubic metres per hectare  not set</value>
     <value>per ha</value>
   </data>
   <data name="lblNMaxReportSummaryContent" xml:space="preserve">
-    <value>To comply with the {0} limit for each crop type the total nitrogen (N) applied in fertiliser and crop available nitrogen from organic manures must not be greater than the adjusted {1} limit.</value>
+    <value>To comply with the {0} limit for each crop type the total nitrogen (N) applied in fertiliser and crop-available nitrogen from organic manures must not be greater than the adjusted {1} limit.</value>
   </data>
   <data name="lblNoCropTypesAvailable" xml:space="preserve">
     <value>You do not have any fields in an NVZ growing crops with an Nmax limit in HY {0}</value>
@@ -7463,7 +7463,7 @@ Regulations</value>
     <value>&lt;a href="https://map.environment.gov.scot/Soil_maps/?layer=16"  target="_blank"&gt;View the map&lt;/a&gt; (open a new window).</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentFour" xml:space="preserve">
-    <value>You can also read the FAS SRUC Technical Notes TN715 to TN718, and TN770 (specific to your area) on the Farm Advisory Service Website.</value>
+    <value>You can also read the FAS SRUC Technical Note TN774 on the Farm Advisory Service website.</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentFive" xml:space="preserve">
     <value>&lt;a href="https://www.fas.scot/publication-type/technical-notes/"  target="_blank"&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window).</value>
@@ -8768,5 +8768,14 @@ following crop year 2</value>
   </data>
   <data name="lblAboutYourNitrogenRecommendation" xml:space="preserve">
     <value>About your nitrogen recommendation</value>
+  </data>
+  <data name="lblYouCanChangeThisLaterIfYouChooseToEnter" xml:space="preserve">
+    <value>You can change this later. If you choose to enter a yield value, it will be used for record-keeping purposes only.</value>
+  </data>
+  <data name="lblAHDBNutrientManagementGuideForRecommendation" xml:space="preserve">
+    <value>AHDB Nutrient Management Guide (RB209)</value>
+  </data>
+  <data name="lblSRUCFASTechnicalNotes" xml:space="preserve">
+    <value>SRUC FAS Technical Notes</value>
   </data>
 </root>
