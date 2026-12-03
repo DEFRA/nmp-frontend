@@ -14386,7 +14386,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Get nutrient recommendations from AHDB digital RB209.
+        ///   Looks up a localized string similar to Get nutrient recommendations from AHDB digital RB209 (England and Wales) and FAS SRUC Technical Notes (Scotland).
         /// </summary>
         public static string lblReleaseScheduleContentFive {
             get {
@@ -14422,8 +14422,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to See warning messages where applications may breach Nitrate Vulnerable   
-        ///Zone (NVZ) rules and Control of Agricultural (CoAP) Warning Messages.
+        ///   Looks up a localized string similar to See warning messages where applications may breach Nitrate Vulnerable Zone (NVZ) rules and Control of Agricultural (CoAP) Warning Messages.
         /// </summary>
         public static string lblReleaseScheduleContentSeven {
             get {
@@ -14459,7 +14458,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Autumn/Winter 2026 &amp;emsp; Scotland Grassland.
+        ///   Looks up a localized string similar to Spring 2027 &amp;emsp; Flexible harvest year copy. Copy data from any field in one harvest year to any field in another..
         /// </summary>
         public static string lblReleaseScheduleContentThirteen {
             get {
@@ -14468,7 +14467,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Autumn/Winter 2026 &amp;emsp; Scotland Arable.
+        ///   Looks up a localized string similar to Spring 2027 &amp;emsp; Planet Import.
         /// </summary>
         public static string lblReleaseScheduleContentTwelve {
             get {
@@ -14504,8 +14503,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Currently available for England and Wales only. Features for Scotland will be   
-        ///released later in the year – see &lt;strong&gt;Next Releases&lt;/strong&gt; below. .
+        ///   Looks up a localized string similar to Now available for England, Wales and Scotland..
         /// </summary>
         public static string lblReleaseScheduleContentTwo {
             get {
@@ -14514,7 +14512,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1st October 2026.
+        ///   Looks up a localized string similar to 16th December 2026.
         /// </summary>
         public static string lblReleaseScheduleDate {
             get {
