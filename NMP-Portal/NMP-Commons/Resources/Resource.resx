@@ -8778,6 +8778,9 @@ following crop year 2</value>
   <data name="lblRecommendationFromthisService" xml:space="preserve">
     <value>The recommendations from this tool come from &amp;lt;a target="_blank" href="https://ahdb.org.uk/nutrient-management-guide-rb209"&amp;gt;RB209 (Nutrient Management Guide)&amp;lt;/a&amp;gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops.</value>
   </data>
+  <data name="lblWinterOilseedRape" xml:space="preserve">
+    <value>Winter oilseed rape</value>
+  </data>
   <data name="lblWhichCountryIsYourFarmIn" xml:space="preserve">
     <value>Which country is your Farm in?</value>
   </data>

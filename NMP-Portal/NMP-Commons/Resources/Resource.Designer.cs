@@ -21175,6 +21175,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Winter oilseed rape.
+        /// </summary>
+        public static string lblWinterOilseedRape {
+            get {
+                return ResourceManager.GetString("lblWinterOilseedRape", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Winter Oilseed Rape - autumn nitrogen.
         /// </summary>
         public static string lblWinterOilseedRapeAutumn {
