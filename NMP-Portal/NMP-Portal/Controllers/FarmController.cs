@@ -132,7 +132,8 @@ namespace NMP.Portal.Controllers
             FarmViewModel? model =  _farmLogic.GetFarmFromSession(sessionId);
             if (model == null)
             {
-                model = new FarmViewModel();
+                _logger.LogError("Farm Controller : Session not found in Name() action");
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             return View(model);
@@ -155,8 +156,15 @@ namespace NMP.Portal.Controllers
                 return View(farm);
             }
             _farmLogic.SetFarmToSession(farm);
-
-            return farm.IsCheckAnswer ? RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId }) : RedirectToAction("Country", new { sessionId = farm.SessionId });
+            if (farm.IsCheckAnswer)
+            {
+                return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
+            }
+            if (farm.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
+            {
+                return RedirectToAction("BusinessInformation", new { sessionId = farm.SessionId });
+            }
+            return  RedirectToAction("PostCode", new { sessionId = farm.SessionId });
         }
 
         [HttpGet]
@@ -164,14 +172,12 @@ namespace NMP.Portal.Controllers
         {
             _logger.LogTrace("Farm Controller : Country() action called");
             FarmViewModel? model = _farmLogic.GetFarmFromSession(sessionId);
-
+            if (model == null)
+            {
+                model = new FarmViewModel();
+            }
             try
             {
-                if (model == null)
-                {
-                    _logger.LogError("Farm Controller : Session not found in Country() action");
-                    return RedirectToDashboard();
-                }
 
                 ViewBag.CountryList = await _farmLogic.FetchCountryAsync();
                 BindNMPTFarmIdAndNameForNavigation(model);
@@ -224,7 +230,7 @@ namespace NMP.Portal.Controllers
             }
             catch (HttpRequestException hre)
             {
-                _logger.LogError(hre, "Farm Controller : HttpRequestException in Country() action");
+                _logger.LogError(hre, "Farm Controller : HttpRequestException in Country() post action");
                 return Functions.RedirectToErrorHandler((int)(hre.StatusCode ?? HttpStatusCode.InternalServerError));
             }
             catch (Exception ex)
@@ -263,11 +269,7 @@ namespace NMP.Portal.Controllers
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
-            if (model.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
-            {
-                return RedirectToAction("BusinessInformation", new { sessionId = model.SessionId });
-            }
-            return RedirectToAction("PostCode", new { sessionId = model.SessionId });
+            return RedirectToAction("Name", new { sessionId = model.SessionId });
         }
 
         [HttpGet]
@@ -606,7 +608,7 @@ namespace NMP.Portal.Controllers
             ValidateMaxLength(farm.Address1, "Address1", Resource.lblFirstLineAddress, 250);
             ValidateMaxLength(farm.Address2, "Address2", Resource.lblSecondLineAddress, 250);
             ValidateMaxLength(farm.Address3, "Address3", Resource.lblTownOrCity, 250);
-            ValidateMaxLength(farm.Address4, "Address4", Resource.lblCounty, 250);
+            ValidateMaxLength(farm.Address4, "Address4", Resource.lblCounty, 250);            
         }
 
         private async Task ValidateFarmUniquenessAsync(FarmViewModel farm)
