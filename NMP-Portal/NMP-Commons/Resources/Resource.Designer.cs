@@ -6500,7 +6500,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You should follow the guidance in the &lt;a href=&quot;https://www.fas.scot/technical-notes/&quot;  target=&quot;_blank&quot;&gt;FAS SRUC Technical Notes&lt;/a&gt; (opens in a new window) when making plans for your nutrients and crops..
+        ///   Looks up a localized string similar to You should follow guidance in the &lt;a href=&quot;https://www.fas.scot/technical-notes/&quot;  target=&quot;_blank&quot;&gt;FAS SRUC Technical Notes&lt;/a&gt; (opens in a new window) and &lt;a href=&quot;https://www.gov.scot/publications/nitrate-vulnerable-zones-guidance-for-farmers/&quot;  target=&quot;_blank&quot;&gt;Nitrate Vulnerable Zones (guidance for farmers)&lt;/a&gt; (opens in a new window) when making plans for your nutrients and crops..
         /// </summary>
         public static string lblFarmingRuleForScotlandContent8 {
             get {
@@ -6743,7 +6743,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add crops, organic and inorganic material applications, and get nutrient and lime recommendations from the FAS SRUC Technical Notes.
+        ///   Looks up a localized string similar to Add crops, organic and inorganic material applications, and get nutrient and lime recommendations from the &lt;a target=&quot;_blank&quot; href=&quot;https://www.fas.scot/technical-notes/&quot;&gt;FAS SRUC Technical Notes&lt;/a&gt;..
         /// </summary>
         public static string lblFarmSummaryContent2Scotland {
             get {
@@ -14215,7 +14215,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The recommendations from this tool come from &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/nutrient-management-guide-rb209&quot;&gt;RB209 (Nutrient Management Guide)&lt;/a&gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops..
+        ///   Looks up a localized string similar to The recommendations from this tool come from &amp;lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/nutrient-management-guide-rb209&quot;&amp;gt;RB209 (Nutrient Management Guide)&amp;lt;/a&amp;gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops..
         /// </summary>
         public static string lblRecommendationFromthisService {
             get {
@@ -17430,7 +17430,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This tool will help you plan and record your nutrient use and check compliance with relevant nutrient management legislation. The recommendations from this tool come from &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/nutrient-management-guide-rb209&quot;&gt;RB209 (Nutrient Management Guide).&lt;/a&gt; It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops..
+        ///   Looks up a localized string similar to This tool will help you plan and record your nutrient use and check compliance with relevant nutrient management legislation. The recommendations from this tool come from &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/nutrient-management-guide-rb209&quot;&gt;RB209 (Nutrient Management Guide) (England and Wales)&lt;/a&gt; and the  &lt;a target=&quot;_blank&quot; href=&quot;https://www.fas.scot/technical-notes/&quot;&gt;FAS SRUC Technical Notes (Scotland)&lt;/a&gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricult [rest of string was truncated]&quot;;.
         /// </summary>
         public static string lblThisToolWillHelpYouPlanAndRecordYourNutrientUseAndCheckCompliance {
             get {
