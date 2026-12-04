@@ -20689,6 +20689,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Which country is your Farm in?.
+        /// </summary>
+        public static string lblWhichCountryIsYourFarmIn {
+            get {
+                return ResourceManager.GetString("lblWhichCountryIsYourFarmIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Which crop is this inorganic fertiliser application for in {0}?.
         /// </summary>
         public static string lblWhichCropIsThisFertiliserApplication {
