@@ -5,11 +5,11 @@
 
 @{
     string title = (!string.IsNullOrEmpty(Model.EncryptedIsUpdate)) ? string.Format(Resource.lblUpdateFarm, Resource.lblFarm.ToLower()) : Resource.lblAddAFarm;
-    ViewData["Title"] = $"{string.Format(Resource.lblWhichCountryIsIn, Model.Name)} {Resource.lblHyphen} {title}";
+    ViewData["Title"] = $"{Resource.lblWhichCountryIsYourFarmIn} {Resource.lblHyphen} {title}";
     ViewBag.CurrentStep = (int)FarmWizardSteps.Country;
 }
 @section BeforeContent {
-    <govuk-back-link asp-action="@(Model.IsCheckAnswer ? "CheckAnswer" : "Name")" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblBack</govuk-back-link>
+    <govuk-back-link asp-action="@(Model.IsCheckAnswer ? "CheckAnswer" : "FarmList")" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblBack</govuk-back-link>
 }
 
 <div class="govuk-grid-row">
@@ -20,7 +20,7 @@
             <govuk-radios for="@Model.CountryID">
                 <govuk-radios-fieldset>
                     <govuk-radios-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l text-wrap-anywhere">
-                        @string.Format(Resource.lblWhichCountryIsIn, Model.Name)
+                        @Resource.lblWhichCountryIsYourFarmIn
                     </govuk-radios-fieldset-legend>
                     @if (ViewBag.CountryList != null)
                     {
