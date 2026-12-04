@@ -3402,9 +3402,6 @@ cubic metres per hectare  not set</value>
   <data name="lblRb209NutrientManagementGuide" xml:space="preserve">
     <value>RB209 (Nutrient Management Guide)</value>
   </data>
-  <data name="lblRecommendationFromthisService" xml:space="preserve">
-    <value>The recommendations from this tool come from &lt;a target="_blank" href="https://ahdb.org.uk/nutrient-management-guide-rb209"&gt;RB209 (Nutrient Management Guide)&lt;/a&gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops.</value>
-  </data>
   <data name="lblRpa" xml:space="preserve">
     <value>Rural Payments Agency</value>
   </data>
@@ -7145,7 +7142,7 @@ Regulations</value>
     <value>Read more about &lt;a href="https://www.gov.scot/policies/agriculture-and-the-environment/nvz/"  target="_blank"&gt;Nitrate Vulnerable Zones (NVZs)&lt;/a&gt; (opens in a new window).</value>
   </data>
   <data name="lblFarmingRuleForScotlandContent8" xml:space="preserve">
-    <value>You should follow the guidance in the &lt;a href="https://www.fas.scot/technical-notes/"  target="_blank"&gt;FAS SRUC Technical Notes&lt;/a&gt; (opens in a new window) when making plans for your nutrients and crops.</value>
+    <value>You should follow guidance in the &lt;a href="https://www.fas.scot/technical-notes/"  target="_blank"&gt;FAS SRUC Technical Notes&lt;/a&gt; (opens in a new window) and &lt;a href="https://www.gov.scot/publications/nitrate-vulnerable-zones-guidance-for-farmers/"  target="_blank"&gt;Nitrate Vulnerable Zones (guidance for farmers)&lt;/a&gt; (opens in a new window) when making plans for your nutrients and crops.</value>
   </data>
   <data name="lblFarmingRuleForEnglandContent1" xml:space="preserve">
     <value>They include about 55% of land in England.</value>
@@ -8350,7 +8347,7 @@ following crop year 2</value>
     <value>indices </value>
   </data>
   <data name="lblFarmSummaryContent2Scotland" xml:space="preserve">
-    <value>Add crops, organic and inorganic material applications, and get nutrient and lime recommendations from the FAS SRUC Technical Notes</value>
+    <value>Add crops, organic and inorganic material applications, and get nutrient and lime recommendations from the &lt;a target="_blank" href="https://www.fas.scot/technical-notes/"&gt;FAS SRUC Technical Notes&lt;/a&gt;.</value>
   </data>
   <data name="lblNextCropGroupCurrentYear" xml:space="preserve">
     <value>Crop available nitrogen (N) next grass crop – current year </value>
@@ -8443,7 +8440,7 @@ following crop year 2</value>
     <value>This tool includes:  </value>
   </data>
   <data name="lblThisToolWillHelpYouPlanAndRecordYourNutrientUseAndCheckCompliance" xml:space="preserve">
-    <value>This tool will help you plan and record your nutrient use and check compliance with relevant nutrient management legislation. The recommendations from this tool come from &lt;a target="_blank" href="https://ahdb.org.uk/nutrient-management-guide-rb209"&gt;RB209 (Nutrient Management Guide).&lt;/a&gt; It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops.</value>
+    <value>This tool will help you plan and record your nutrient use and check compliance with relevant nutrient management legislation. The recommendations from this tool come from &lt;a target="_blank" href="https://ahdb.org.uk/nutrient-management-guide-rb209"&gt;RB209 (Nutrient Management Guide) (England and Wales)&lt;/a&gt; and the  &lt;a target="_blank" href="https://www.fas.scot/technical-notes/"&gt;FAS SRUC Technical Notes (Scotland)&lt;/a&gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops.</value>
   </data>
   <data name="lblTheToolUsesTheMannerNpkModelToEstimateTheCropAvailable" xml:space="preserve">
     <value>The tool uses the MANNER-NPK model to estimate the crop available nutrient supply from applications of organic materials. You can use the MANNER-NPK tool if you only want to review the crop available nutrient supply from applications of organic materials.</value>
@@ -8777,5 +8774,11 @@ following crop year 2</value>
   </data>
   <data name="lblSRUCFASTechnicalNotes" xml:space="preserve">
     <value>SRUC FAS Technical Notes</value>
+  </data>
+  <data name="lblRecommendationFromthisService" xml:space="preserve">
+    <value>The recommendations from this tool come from &amp;lt;a target="_blank" href="https://ahdb.org.uk/nutrient-management-guide-rb209"&amp;gt;RB209 (Nutrient Management Guide)&amp;lt;/a&amp;gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops.</value>
+  </data>
+  <data name="lblWinterOilseedRape" xml:space="preserve">
+    <value>Winter oilseed rape</value>
   </data>
 </root>
