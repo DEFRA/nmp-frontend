@@ -45,7 +45,7 @@ else
             </p>
 
             <p class="govuk-body margin-bottom-thirty">
-                @Resource.lblYouCanAlso <a class="govuk-link" asp-action="Name" asp-controller="Farm">@Resource.lblAddANewFarm</a>
+                @Resource.lblYouCanAlso <a class="govuk-link" asp-action="Country" asp-controller="Farm">@Resource.lblAddANewFarm</a>
             </p>
 
         </div>
@@ -85,7 +85,7 @@ else
             else
             {
                 <p class="govuk-body">@Resource.lblYouHaveNotAddedAnyFarms</p>
-                <govuk-button-link asp-action="Name" asp-controller="Farm">@Resource.lblAddAFarm</govuk-button-link>
+                <govuk-button-link asp-action="Country" asp-controller="Farm">@Resource.lblAddAFarm</govuk-button-link>
             }
 
         </div>
