@@ -357,6 +357,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (countryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
         {
+            //To show winter oilseed rape autumn and spring as one crop 
             list = MergeWinterOilseedRapeAutumnSpring(list);
         }
 
