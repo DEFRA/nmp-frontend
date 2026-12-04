@@ -106,7 +106,7 @@
                         @foreach (var crop in Model.Crops)
                         {
                             var tablabel = Model.Crops.Count == 1 ? Resource.lblNutrientAndLimeRecommendations : Resource.lblCrop1Recommendations;
-                            var grassHeadingCrop =ViewBag.GrassHeadingCropOne;
+                            var grassHeadingCrop = ViewBag.GrassHeadingCropOne;
                             var tabId = "crop-1";
                             if (cropNumber == 2)
                             {
@@ -164,7 +164,7 @@
                                         }
                                         else
                                         {
-                                            @Resource.lblSourceRb209
+                                            @string.Format(Resource.lblSourceRb209,Resource.lblSRUCFASTechnicalNotes)
                                         }
                                     </p>
                                     @if (ViewBag.CountryId == (int)NMP.Commons.Enums.FarmCountry.England)
@@ -429,7 +429,7 @@
                                         @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
                                         {
                                             bool isSwardTypeNeedToShow = ViewBag.CountryId == (int)NMP.Commons.Enums.FarmCountry.Scotland && crop.IsPermanentSward != null && !crop.IsPermanentSward;
-                                            if (isSwardTypeNeedToShow||Model.FarmRB209CountryID==(int)NMP.Commons.Enums.RB209Country.England)
+                                            if (isSwardTypeNeedToShow || Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.England)
                                             {
                                                 <tr class="govuk-table__row">
                                                     <th class="govuk-table__cell" scope="row">@Resource.lblSward</th>
@@ -439,13 +439,18 @@
                                                 </tr>
                                             }
                                         }
+                                        @{
+                                            bool isGrasslandAndNewSward = (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && (crop.Establishment == (int)NMP.Commons.Enums.Season.Autumn || crop.Establishment == (int)NMP.Commons.Enums.Season.Spring));
+                                        }
+                                        @if (isGrasslandAndNewSward || crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass)
+                                        {
+                                            <tr class="govuk-table__row">
+                                                <th class="govuk-table__cell" scope="row">@Resource.lblPlantingDate</th>
+                                                <td class="govuk-table__cell">@(crop.SowingDate != null ? crop.SowingDate.Value.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotEntered)</td>
+                                            </tr>
+                                        }
 
-                                        <tr class="govuk-table__row">
-                                            <th class="govuk-table__cell" scope="row">@Resource.lblPlantingDate</th>
-                                            <td class="govuk-table__cell">@(crop.SowingDate != null ? crop.SowingDate.Value.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotEntered)</td>
-                                        </tr>
-                                        @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass &&
-                                                                    crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Other)
+                                        @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass && crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Other)
                                         {
                                             <tr class="govuk-table__row">
                                                 <th class="govuk-table__cell" scope="row">

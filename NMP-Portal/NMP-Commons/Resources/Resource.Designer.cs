@@ -2097,6 +2097,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to AHDB Nutrient Management Guide (RB209).
+        /// </summary>
+        public static string lblAHDBNutrientManagementGuideForRecommendation {
+            get {
+                return ResourceManager.GetString("lblAHDBNutrientManagementGuideForRecommendation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All.
         /// </summary>
         public static string lblAll {
@@ -3024,7 +3033,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Based on your data, the grass growth class for these Field is:.
+        ///   Looks up a localized string similar to Based on your data, the grass growth class for these fields is:.
         /// </summary>
         public static string lblBasedOnYourDataTheGrassGrowthClassForTheseField {
             get {
@@ -3042,7 +3051,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Based on your data, the site class for these Field is:.
+        ///   Looks up a localized string similar to Based on your data, the site class for these fields is:.
         /// </summary>
         public static string lblBasedOnYourDataTheSiteClassForTheseField {
             get {
@@ -6491,7 +6500,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You should follow the guidance in the &lt;a href=&quot;https://www.fas.scot/technical-notes/&quot;  target=&quot;_blank&quot;&gt;FAS SRUC Technical Notes&lt;/a&gt; (opens in a new window) when making plans for your nutrients and crops..
+        ///   Looks up a localized string similar to You should follow guidance in the &lt;a href=&quot;https://www.fas.scot/technical-notes/&quot;  target=&quot;_blank&quot;&gt;FAS SRUC Technical Notes&lt;/a&gt; (opens in a new window) and &lt;a href=&quot;https://www.gov.scot/publications/nitrate-vulnerable-zones-guidance-for-farmers/&quot;  target=&quot;_blank&quot;&gt;Nitrate Vulnerable Zones (guidance for farmers)&lt;/a&gt; (opens in a new window) when making plans for your nutrients and crops..
         /// </summary>
         public static string lblFarmingRuleForScotlandContent8 {
             get {
@@ -6734,7 +6743,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add crops, organic and inorganic material applications, and get nutrient and lime recommendations from the FAS SRUC Technical Notes.
+        ///   Looks up a localized string similar to Add crops, organic and inorganic material applications, and get nutrient and lime recommendations from the &lt;a target=&quot;_blank&quot; href=&quot;https://www.fas.scot/technical-notes/&quot;&gt;FAS SRUC Technical Notes&lt;/a&gt;..
         /// </summary>
         public static string lblFarmSummaryContent2Scotland {
             get {
@@ -11749,7 +11758,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to To comply with the {0} limit for each crop type the total nitrogen (N) applied in fertiliser and crop available nitrogen from organic manures must not be greater than the adjusted {1} limit..
+        ///   Looks up a localized string similar to To comply with the {0} limit for each crop type the total nitrogen (N) applied in fertiliser and crop-available nitrogen from organic manures must not be greater than the adjusted {1} limit..
         /// </summary>
         public static string lblNMaxReportSummaryContent {
             get {
@@ -11839,7 +11848,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No, enter a different target yield for each fields.
+        ///   Looks up a localized string similar to No, enter a different target yield for each field.
         /// </summary>
         public static string lblNoEnterADifferentTargetYieldForEachFields {
             get {
@@ -13315,7 +13324,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can also read the FAS SRUC Technical Notes TN715 to TN718, and TN770 (specific to your area) on the Farm Advisory Service Website..
+        ///   Looks up a localized string similar to You can also read the FAS SRUC Technical Note TN774 on the Farm Advisory Service website..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentFour {
             get {
@@ -14206,7 +14215,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The recommendations from this tool come from &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/nutrient-management-guide-rb209&quot;&gt;RB209 (Nutrient Management Guide)&lt;/a&gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops..
+        ///   Looks up a localized string similar to The recommendations from this tool come from &amp;lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/nutrient-management-guide-rb209&quot;&amp;gt;RB209 (Nutrient Management Guide)&amp;lt;/a&amp;gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops..
         /// </summary>
         public static string lblRecommendationFromthisService {
             get {
@@ -16195,7 +16204,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is calculated using AHDB Nutrient Management Guide (RB209). Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblSourceRb209 {
             get {
@@ -16344,6 +16353,15 @@ namespace NMP.Commons.Resources {
         public static string lblSpringWheat {
             get {
                 return ResourceManager.GetString("lblSpringWheat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SRUC FAS Technical Notes.
+        /// </summary>
+        public static string lblSRUCFASTechnicalNotes {
+            get {
+                return ResourceManager.GetString("lblSRUCFASTechnicalNotes", resourceCulture);
             }
         }
         
@@ -17412,7 +17430,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This tool will help you plan and record your nutrient use and check compliance with relevant nutrient management legislation. The recommendations from this tool come from &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/nutrient-management-guide-rb209&quot;&gt;RB209 (Nutrient Management Guide).&lt;/a&gt; It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops..
+        ///   Looks up a localized string similar to This tool will help you plan and record your nutrient use and check compliance with relevant nutrient management legislation. The recommendations from this tool come from &lt;a target=&quot;_blank&quot; href=&quot;https://ahdb.org.uk/nutrient-management-guide-rb209&quot;&gt;RB209 (Nutrient Management Guide) (England and Wales)&lt;/a&gt; and the  &lt;a target=&quot;_blank&quot; href=&quot;https://www.fas.scot/technical-notes/&quot;&gt;FAS SRUC Technical Notes (Scotland)&lt;/a&gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricult [rest of string was truncated]&quot;;.
         /// </summary>
         public static string lblThisToolWillHelpYouPlanAndRecordYourNutrientUseAndCheckCompliance {
             get {
@@ -20095,7 +20113,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the total target dry matter yield for {0} field in {1}?.
+        ///   Looks up a localized string similar to What is the total target dry matter yield for {0} in {1}?.
         /// </summary>
         public static string lblWhatIsTheTotalTargetDryMatterYieldFor {
             get {
@@ -20113,7 +20131,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the total target dry matter yield for fields in {0}?.
+        ///   Looks up a localized string similar to What is the total target dry matter yield for these fields in {0}?.
         /// </summary>
         public static string lblWhatIsTheTotalTargetDryMatterYieldForFields {
             get {
@@ -21148,6 +21166,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Winter oilseed rape.
+        /// </summary>
+        public static string lblWinterOilseedRape {
+            get {
+                return ResourceManager.GetString("lblWinterOilseedRape", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Winter Oilseed Rape - autumn nitrogen.
         /// </summary>
         public static string lblWinterOilseedRapeAutumn {
@@ -21504,6 +21531,15 @@ namespace NMP.Commons.Resources {
         public static string lblYouCanChangeThisLater {
             get {
                 return ResourceManager.GetString("lblYouCanChangeThisLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can change this later. If you choose to enter a yield value, it will be used for record-keeping purposes only..
+        /// </summary>
+        public static string lblYouCanChangeThisLaterIfYouChooseToEnter {
+            get {
+                return ResourceManager.GetString("lblYouCanChangeThisLaterIfYouChooseToEnter", resourceCulture);
             }
         }
         

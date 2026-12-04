@@ -223,7 +223,7 @@ public class CropService(ILogger<CropService> logger, IHttpContextAccessor httpC
             return secondCropLinkingList
                 .Where(c =>
                     c.FirstCropID == firstCropTypeId &&
-                    c.RB209CountryID == rb209CountryId || c.RB209CountryID==(int)NMP.Commons.Enums.RB209Country.All)
+                    (c.RB209CountryID == rb209CountryId || c.RB209CountryID==(int)NMP.Commons.Enums.RB209Country.All))
                 .Select(c => c.SecondCropID)
                 .ToList();
         }
@@ -735,7 +735,7 @@ public class CropService(ILogger<CropService> logger, IHttpContextAccessor httpC
         return (grassGrowthClasses, error);
     }
 
-    public async Task<(List<GrassInPrevOrArableInNextYearResponse>?, Error?)> CheckIsGrassInPrevOrArableInNextYearAsync(List<int> fieldIds, int year)
+    public async Task<(List<GrassInPrevOrArableInNextYearResponse>?, Error?)> CheckIsGrassInPrevOrArableInNextYearAsync(List<Crop> crops, int year)
     {
         Error? error = null;
         List<GrassInPrevOrArableInNextYearResponse>? grassInPrevOrArableInNextYearList = null;
@@ -744,7 +744,11 @@ public class CropService(ILogger<CropService> logger, IHttpContextAccessor httpC
             HttpClient httpClient = await GetNMPAPIClient();
             var fieldIdsRequest = new
             {
-                fieldIds,
+                fieldIds = crops.Select(crop => new
+                {
+                    fieldId=crop.FieldID,
+                    cropOrder=crop.CropOrder,
+                }),
                 year
             };
             var jsonContent = JsonConvert.SerializeObject(fieldIdsRequest);

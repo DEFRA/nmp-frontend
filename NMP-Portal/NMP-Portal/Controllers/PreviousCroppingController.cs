@@ -427,11 +427,11 @@ namespace NMP.Portal.Controllers
                 return RedirectToAction("PreviousGrassManagement", new { sessionId = sessionId });
             }
            _previousCroppingLogic.SetPreviousCroppingToSession(model);
-
+            (List<Crop> crops,_)= await _cropLogic.FetchCropPlanByFieldIdAndYear(model.FieldID, model.HarvestYear??0);
             List<int> fieldIds = new List<int>();
             fieldIds.Add(model.FieldID);
             (List<GrassInPrevOrArableInNextYearResponse>? grassInPrevOrArableInNextYearList, Error? error) =
-                await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(fieldIds, model.HarvestYear ?? 0);
+                await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(crops, model.HarvestYear ?? 0);
 
             if (!string.IsNullOrWhiteSpace(error?.Message) || grassInPrevOrArableInNextYearList == null)
             {

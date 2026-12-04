@@ -73,7 +73,7 @@
                 <h2 class="govuk-heading-m">@Resource.lblFarmSummaryContent1</h2>
                 @if(Model.CountryID==(int)NMP.Commons.Enums.FarmCountry.Scotland)
                 {
-                    <p class="govuk-body">@Resource.lblFarmSummaryContent2Scotland</p>
+                    <p class="govuk-body">@Html.Raw(Resource.lblFarmSummaryContent2Scotland)</p>
                 }
                 else
                 {
