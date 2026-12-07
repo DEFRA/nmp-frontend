@@ -63,7 +63,7 @@
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.NitrateVulnerableZoneList[i]" value="@Model.NitrateVulnerableZoneList[i]" />
         }
     }
-
+    <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsCountryChanged" value="@Model.IsCountryChanged.ToString().ToLower()" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsManualAddress" value="@Model.IsManualAddress.ToString().ToLower()" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsCheckAnswer" value="@Model.IsCheckAnswer.ToString().ToLower()" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsPostCodeChanged" value="@Model.IsPostCodeChanged" />

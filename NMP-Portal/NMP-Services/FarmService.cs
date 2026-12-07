@@ -44,7 +44,7 @@ public class FarmService(ILogger<FarmService> logger, IHttpContextAccessor httpC
             }
 
             // check if farm already exists or not
-            bool IsFarmExist = await IsFarmExistAsync(farmData.Farm.Name, farmData.Farm.Postcode, farmData.Farm.ID, orgId);
+            bool IsFarmExist = await IsFarmExistAsync(farmData.Farm.Name, farmData.Farm.Postcode, farmData.Farm.ID??0, orgId);
             if (IsFarmExist)
             {
                 error = new Error();
@@ -166,7 +166,7 @@ public class FarmService(ILogger<FarmService> logger, IHttpContextAccessor httpC
         Error? error = null;
 
         //check if Updated farm Name already exist or not in the Postcode...
-        bool IsFarmNameWithInPostCodeAlreadyExist = await IsFarmExistAsync(farmData.Farm.Name, farmData.Farm.Postcode, farmData.Farm.ID, orgId);
+        bool IsFarmNameWithInPostCodeAlreadyExist = await IsFarmExistAsync(farmData.Farm.Name, farmData.Farm.Postcode, farmData.Farm.ID??0, orgId);
         if (IsFarmNameWithInPostCodeAlreadyExist)
         {
             error = new Error

@@ -3799,7 +3799,7 @@ cubic metres per hectare  not set</value>
     <value>The planting date for {0} should be before 1st February. If your planting date is after 1st February, you should change your crop type to a spring sown crop.</value>
   </data>
   <data name="lblSourceRb209" xml:space="preserve">
-    <value>Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
+    <value>Crop need is from the {0}. Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
   </data>
   <data name="MsgEnterAnApplicationRateTo1DecimalPlace" xml:space="preserve">
     <value>Enter an application rate to 1 decimal place maximum.</value>
@@ -6873,10 +6873,10 @@ livestock manure.</value>
     <value>Next releases</value>
   </data>
   <data name="lblReleaseScheduleContentTwelve" xml:space="preserve">
-    <value>Spring 2027 &amp;emsp; Planet Import</value>
+    <value>PLANET farm data import</value>
   </data>
   <data name="lblReleaseScheduleContentThirteen" xml:space="preserve">
-    <value>Spring 2027 &amp;emsp; Flexible harvest year copy. Copy data from any field in one harvest year to any field in another.</value>
+    <value>Flexible harvest year copy. Copy data from any field in one harvest year to any field in another.</value>
   </data>
   <data name="lblReleaseScheduleContentSeventeen" xml:space="preserve">
     <value>N-max report</value>
@@ -7406,10 +7406,10 @@ Regulations</value>
     <value>You can add fields to different NVZs later if you need to.</value>
   </data>
   <data name="lblWhatIsTheLPIDNumber" xml:space="preserve">
-    <value>What is the land parcel identification number (LPID) (optional)?</value>
+    <value>What is the land parcel identification number (LPID) for {0} (optional)?</value>
   </data>
   <data name="lblHintOfLPIDNumber" xml:space="preserve">
-    <value>For example, AA/12345/12345. This will only be shown on your reports.</value>
+    <value>For example, AA/12345/12345. This can help you reference your fields and plans in reports within this tool. It is not shared with any other organisation.</value>
   </data>
   <data name="MsgLPIDNumberFormatError" xml:space="preserve">
     <value>LPID number should match the following format AA/12345/12345.</value>
@@ -7463,7 +7463,7 @@ Regulations</value>
     <value>You can also read the FAS SRUC Technical Note TN774 on the Farm Advisory Service website.</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentFive" xml:space="preserve">
-    <value>&lt;a href="https://www.fas.scot/publication-type/technical-notes/"  target="_blank"&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window).</value>
+    <value>&lt;a href="https://www.fas.scot/technical-notes/"  target="_blank"&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window).</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentSix" xml:space="preserve">
     <value>If you are still unsure, use PSC Index 1.</value>
@@ -7615,7 +7615,7 @@ Regulations</value>
     <value>Previous crop in {0}</value>
   </data>
   <data name="lblGuidanceForScotland" xml:space="preserve">
-    <value>Crop need is based on guidance in the FAS SRUC Technical Notes. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
+    <value>Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
   </data>
   <data name="lblWinterRainfall" xml:space="preserve">
     <value>Winter rainfall</value>
@@ -8772,8 +8772,8 @@ following crop year 2</value>
   <data name="lblAHDBNutrientManagementGuideForRecommendation" xml:space="preserve">
     <value>AHDB Nutrient Management Guide (RB209)</value>
   </data>
-  <data name="lblSRUCFASTechnicalNotes" xml:space="preserve">
-    <value>SRUC FAS Technical Notes</value>
+  <data name="lblFASSRUCTechnicalNotes" xml:space="preserve">
+    <value>FAS SRUC Technical Notes (RB209)</value>
   </data>
   <data name="lblRecommendationFromthisService" xml:space="preserve">
     <value>The recommendations from this tool come from &amp;lt;a target="_blank" href="https://ahdb.org.uk/nutrient-management-guide-rb209"&amp;gt;RB209 (Nutrient Management Guide)&amp;lt;/a&amp;gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops.</value>
@@ -8783,5 +8783,11 @@ following crop year 2</value>
   </data>
   <data name="lblWhichCountryIsYourFarmIn" xml:space="preserve">
     <value>Which country is your Farm in?</value>
+  </data>
+  <data name="lblWhichNitrateVulnerableZonesAreTheFieldsAtFieldNameInNotSet" xml:space="preserve">
+    <value>Which Nitrate Vulnerable Zones (NVZ) are the fields at {0} in not set?</value>
+</data>
+  <data name="lblSpring2027" xml:space="preserve">
+    <value>Spring 2027</value>
   </data>
 </root>

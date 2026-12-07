@@ -6843,6 +6843,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to FAS SRUC Technical Notes (RB209).
+        /// </summary>
+        public static string lblFASSRUCTechnicalNotes {
+            get {
+                return ResourceManager.GetString("lblFASSRUCTechnicalNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The FAS SRUC Technical Notes recommend that sulphur is applied to most crops where you expect or recognise sulphur deficiency​..
         /// </summary>
         public static string lblFASSRUCTechnicalNotesGuide {
@@ -7716,7 +7725,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is based on guidance in the FAS SRUC Technical Notes. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblGuidanceForScotland {
             get {
@@ -8031,7 +8040,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For example, AA/12345/12345. This will only be shown on your reports..
+        ///   Looks up a localized string similar to For example, AA/12345/12345. This can help you reference your fields and plans in reports within this tool. It is not shared with any other organisation..
         /// </summary>
         public static string lblHintOfLPIDNumber {
             get {
@@ -13315,7 +13324,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;a href=&quot;https://www.fas.scot/publication-type/technical-notes/&quot;  target=&quot;_blank&quot;&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window)..
+        ///   Looks up a localized string similar to &lt;a href=&quot;https://www.fas.scot/technical-notes/&quot;  target=&quot;_blank&quot;&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window)..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentFive {
             get {
@@ -14467,7 +14476,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Spring 2027 &amp;emsp; Flexible harvest year copy. Copy data from any field in one harvest year to any field in another..
+        ///   Looks up a localized string similar to Flexible harvest year copy. Copy data from any field in one harvest year to any field in another..
         /// </summary>
         public static string lblReleaseScheduleContentThirteen {
             get {
@@ -14476,7 +14485,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Spring 2027 &amp;emsp; Planet Import.
+        ///   Looks up a localized string similar to PLANET farm data import.
         /// </summary>
         public static string lblReleaseScheduleContentTwelve {
             get {
@@ -16204,7 +16213,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the {0}. Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblSourceRb209 {
             get {
@@ -16303,6 +16312,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Spring 2027.
+        /// </summary>
+        public static string lblSpring2027 {
+            get {
+                return ResourceManager.GetString("lblSpring2027", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Spring barley.
         /// </summary>
         public static string lblSpringBarley {
@@ -16353,15 +16371,6 @@ namespace NMP.Commons.Resources {
         public static string lblSpringWheat {
             get {
                 return ResourceManager.GetString("lblSpringWheat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SRUC FAS Technical Notes.
-        /// </summary>
-        public static string lblSRUCFASTechnicalNotes {
-            get {
-                return ResourceManager.GetString("lblSRUCFASTechnicalNotes", resourceCulture);
             }
         }
         
@@ -19816,7 +19825,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the land parcel identification number (LPID) (optional)?.
+        ///   Looks up a localized string similar to What is the land parcel identification number (LPID) for {0} (optional)?.
         /// </summary>
         public static string lblWhatIsTheLPIDNumber {
             get {
@@ -20937,6 +20946,15 @@ namespace NMP.Commons.Resources {
         public static string lblWhichNitrateVulnerableZoneNVZIsIn {
             get {
                 return ResourceManager.GetString("lblWhichNitrateVulnerableZoneNVZIsIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which Nitrate Vulnerable Zones (NVZ) are the fields at {0} in not set?.
+        /// </summary>
+        public static string lblWhichNitrateVulnerableZonesAreTheFieldsAtFieldNameInNotSet {
+            get {
+                return ResourceManager.GetString("lblWhichNitrateVulnerableZonesAreTheFieldsAtFieldNameInNotSet", resourceCulture);
             }
         }
         

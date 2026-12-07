@@ -3322,12 +3322,12 @@ managementPeriod.CropID.HasValue
         public async Task<IActionResult> IncorporationMethod(Guid? sessionId)
         {
             _logger.LogTrace($"Organic Manure Controller : IncorporationMethod() action called");
-            OrganicManureViewModel? model = new OrganicManureViewModel();
+            OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             Error? error = null;
-            model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
+            
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = model.SessionId });
+                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             if ((model.ApplicationMethod == (int)NMP.Commons.Enums.ApplicationMethod.DeepInjection2530cm) || (model.ApplicationMethod == (int)NMP.Commons.Enums.ApplicationMethod.ShallowInjection57cm))
@@ -3838,7 +3838,7 @@ managementPeriod.CropID.HasValue
                 return (BuildApplicationMethodOrIncorporationRedirect(model, error.Message), string.Empty);
             }
 
-            string halfPostCode = farm.ClimateDataPostCode.Substring(0, 4).Trim();
+            string halfPostCode = Functions.ExtractFirstHalfPostcode(farm.ClimateDataPostCode);      
             return (null, halfPostCode);
         }
 
