@@ -60,13 +60,23 @@
                     string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblTownOrCity),
                     string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblCounty)
                 };
-                
+
                 <govuk-error-summary>
-                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    @foreach (var errorMsg in ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(error => error.ErrorMessage))
                     {
-                        <govuk-error-summary-item asp-action="@(addressErrors.Contains(error.ErrorMessage) ? action : "#")" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">
-                            @error.ErrorMessage
-                        </govuk-error-summary-item>
+                        @if (addressErrors.Contains(errorMsg))
+                        {
+                            <govuk-error-summary-item asp-action="@action" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">
+                                @errorMsg
+                            </govuk-error-summary-item>
+                        }
+                        else
+                        {
+                            <govuk-error-summary-item href="#">
+                                @errorMsg
+                            </govuk-error-summary-item>
+                        }
+
                     }
                 </govuk-error-summary>
 
@@ -220,7 +230,7 @@
                 }
                 @if (Model.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland && Model.NVZFields != (int)NMP.Commons.Enums.NvzFields.NoFieldsInNVZ)
                 {
-                    <govuk-summary-list-row class=@((ViewBag.SelectedNVZs != null && ViewBag.SelectedNVZs.Count > 0)?"" : "govuk-error-message")>
+                    <govuk-summary-list-row class=@((ViewBag.SelectedNVZs != null && ViewBag.SelectedNVZs.Count > 0) ? "" : "govuk-error-message")>
                         <govuk-summary-list-row-key>
                             @string.Format(Resource.lblWhichNVZAreTheFieldsAtYourFarmIn, Model.Name)
                         </govuk-summary-list-row-key>
