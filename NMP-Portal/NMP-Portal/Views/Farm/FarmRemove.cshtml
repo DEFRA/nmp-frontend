@@ -7,10 +7,10 @@
     var noRemoveFarm = Convert.ToBoolean((int)NMP.Commons.Enums.TrueFalse.False);
 }
 
-@if (TempData["Error"] != null)
+@if (TempData["RemoveFarmError"] != null)
 {
     <govuk-error-summary>
-        <govuk-error-summary-item href="#">@TempData["Error"]</govuk-error-summary-item>
+        <govuk-error-summary-item href="#">@TempData["RemoveFarmError"]</govuk-error-summary-item>
     </govuk-error-summary>
 }
 @if (Model != null)

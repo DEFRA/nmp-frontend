@@ -1287,7 +1287,7 @@ namespace NMP.Portal.Controllers
                                 model.NitrateVulnerableZoneList.Contains(n.NvzId.ToString()))
                     .Select(s => s.NvzName)
                     .ToList();
-
+                ViewBag.FieldCount = await _farmLogic.FetchFieldCountByFarmIdAsync(model.ID ?? 0);
                 return View(model);
             }
 
@@ -1701,7 +1701,7 @@ namespace NMP.Portal.Controllers
                     (string message, Error error) = await _farmLogic.DeleteFarmByIdAsync(id);
                     if (error != null && !string.IsNullOrWhiteSpace(error.Message))
                     {
-                        TempData["AddFarmError"] = error.Message;
+                        TempData["RemoveFarmError"] = error.Message;
                         return View(farm);
                     }
                     if (!string.IsNullOrWhiteSpace(message))
