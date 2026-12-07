@@ -85,6 +85,15 @@
 
                         <govuk-input-suffix>@Resource.lblPercentage</govuk-input-suffix>
                     </govuk-input>
+                    @if (Model.ManureTypeId == (int)NMP.Commons.Enums.ManureTypes.CattleSlurry || Model.ManureTypeId == (int)NMP.Commons.Enums.ManureTypes.PigSlurry || Model.ManureTypeId == (int)NMP.Commons.Enums.ManureTypes.PoultryManure)
+                    {
+
+                        <govuk-button type="submit" class="govuk-button--secondary"
+                                      formaction="@Url.Action("UpdateNutrientValues", "Report")">
+
+                            @Resource.lblUpdateNutrientValuesBasedOnDryMatterContent
+                        </govuk-button>
+                    }
                     <govuk-input for=@Model.N inputmode="numeric" input-class="govuk-input--width-5" spellcheck="false">
                         <govuk-input-label is-page-heading="true">
                             @Resource.lblTotalNitrogenN
