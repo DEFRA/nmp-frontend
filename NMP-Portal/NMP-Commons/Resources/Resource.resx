@@ -7463,7 +7463,7 @@ Regulations</value>
     <value>You can also read the FAS SRUC Technical Note TN774 on the Farm Advisory Service website.</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentFive" xml:space="preserve">
-    <value>&lt;a href="https://www.fas.scot/publication-type/technical-notes/"  target="_blank"&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window).</value>
+    <value>&lt;a href="https://www.fas.scot/technical-notes/"  target="_blank"&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window).</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentSix" xml:space="preserve">
     <value>If you are still unsure, use PSC Index 1.</value>
