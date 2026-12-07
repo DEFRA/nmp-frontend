@@ -43,7 +43,7 @@
     }
 }
 @section BeforeContent {
-    <govuk-back-link asp-action=@(ViewBag.IsDataChange ? "Cancel" : "BackCheckAnswer") asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblBack</govuk-back-link>
+    <govuk-back-link asp-action=@(ViewBag.IsDataChange == true ? "Cancel" : "BackCheckAnswer") asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblBack</govuk-back-link>
 }
 <form class="form-with-overlay" asp-action="@(!string.IsNullOrEmpty(Model.EncryptedIsUpdate) ? "FarmUpdate" : "CheckAnswer")" asp-controller="Farm" method="post">
     @Html.AntiForgeryToken()
@@ -53,22 +53,20 @@
             @if (!ViewData.ModelState.IsValid)
             {
                 var action = Model.IsManualAddress ? "ManualAddress" : "Address";
-                var errorAction = "";
+                var addressErrors = new[]
+                {
+                    string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblFirstLineAddress),
+                    string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblSecondLineAddress),
+                    string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblTownOrCity),
+                    string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblCounty)
+                };
+                
                 <govuk-error-summary>
-                    @foreach (var state in ViewData.ModelState)
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
                     {
-                        foreach (var error in state.Value.Errors.Where(error =>
-                        error.ErrorMessage.Equals(string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblFirstLineAddress))
-                        || error.ErrorMessage.Equals(string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblSecondLineAddress))
-                        || error.ErrorMessage.Equals(string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblTownOrCity))
-                        || error.ErrorMessage.Equals(string.Format(Resource.MsgYourAddressFieldsHasExceededTheMaximumCharacterLimit, Resource.lblCounty))))
-                        {
-                            errorAction = action;
-
-                            <govuk-error-summary-item href="@errorAction">
-                                @error.ErrorMessage
-                            </govuk-error-summary-item>
-                        }
+                        <govuk-error-summary-item asp-action="@(addressErrors.Contains(error.ErrorMessage) ? action : "#")" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">
+                            @error.ErrorMessage
+                        </govuk-error-summary-item>
                     }
                 </govuk-error-summary>
 
@@ -110,15 +108,15 @@
                         <govuk-summary-list-row-action asp-action="Name" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblChange <span class="govuk-visually-hidden">@(Resource.lblFarmName)</span></govuk-summary-list-row-action>
                     </govuk-summary-list-row-actions>
                 </govuk-summary-list-row>
-              
+
                 @if (Model.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
                 {
-                    <govuk-summary-list-row>
+                    <govuk-summary-list-row class=@((string.IsNullOrWhiteSpace(Model.BusinessName)) ? "govuk-error-message" : "")>
                         <govuk-summary-list-row-key>
                             @Resource.lblBusinessName
                         </govuk-summary-list-row-key>
                         <govuk-summary-list-row-value>
-                            @Model.BusinessName
+                            @(string.IsNullOrWhiteSpace(Model.BusinessName) ? Resource.lblNotSet : Model.BusinessName)
                         </govuk-summary-list-row-value>
                         <govuk-summary-list-row-actions>
                             <govuk-summary-list-row-action asp-action="BusinessInformation" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblChange <span class="govuk-visually-hidden">@(Resource.lblBusinessName)</span></govuk-summary-list-row-action>
@@ -222,15 +220,22 @@
                 }
                 @if (Model.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland && Model.NVZFields != (int)NMP.Commons.Enums.NvzFields.NoFieldsInNVZ)
                 {
-                    <govuk-summary-list-row>
+                    <govuk-summary-list-row class=@((ViewBag.SelectedNVZs != null && ViewBag.SelectedNVZs.Count > 0)?"" : "govuk-error-message")>
                         <govuk-summary-list-row-key>
                             @string.Format(Resource.lblWhichNVZAreTheFieldsAtYourFarmIn, Model.Name)
                         </govuk-summary-list-row-key>
                         <govuk-summary-list-row-value>
-                            @foreach (var selectedNvz in ViewBag.SelectedNVZs)
+                            @if (ViewBag.SelectedNVZs != null && ViewBag.SelectedNVZs.Count > 0)
                             {
-                                @selectedNvz
-                                <br />
+                                @foreach (var selectedNvz in ViewBag.SelectedNVZs)
+                                {
+                                    @selectedNvz
+                                    <br />
+                                }
+                            }
+                            else
+                            {
+                                @Resource.lblNotSet
                             }
                         </govuk-summary-list-row-value>
 

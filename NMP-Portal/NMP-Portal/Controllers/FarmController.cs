@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Newtonsoft.Json;
 using NMP.Application;
 using NMP.Businesses;
@@ -156,7 +157,7 @@ namespace NMP.Portal.Controllers
                 return View(farm);
             }
             _farmLogic.SetFarmToSession(farm);
-            if (farm.IsCheckAnswer)
+            if (farm.IsCheckAnswer && !farm.IsCountryChanged)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
             }
@@ -213,6 +214,11 @@ namespace NMP.Portal.Controllers
                     ViewBag.CountryList = await _farmLogic.FetchCountryAsync();
                     return View("Country", farm);
                 }
+                FarmViewModel? farmViewModel = _farmLogic.GetFarmFromSession(farm.SessionId);
+                if (farmViewModel != null && farmViewModel.CountryID != farm.CountryID)
+                {
+                    farm.IsCountryChanged = true;
+                }
 
                 farm.EnglishRules = farm.CountryID != (int)NMP.Commons.Enums.FarmCountry.Scotland;
 
@@ -220,10 +226,16 @@ namespace NMP.Portal.Controllers
                 {
                     farm.Country = Enum.GetName(typeof(NMP.Commons.Enums.FarmCountry), farm.CountryID);
                 }
-
+                if(farm.CountryID != (int)NMP.Commons.Enums.FarmCountry.Scotland)
+                {
+                    farm.BusinessName = null;
+                    farm.SBI = null;
+                    farm.CPH = null;
+                    farm.NitrateVulnerableZoneList = null;
+                }
                 _farmLogic.SetFarmToSession(farm);
 
-                if (farm.IsCheckAnswer)
+                if (farm.IsCheckAnswer && !farm.IsCountryChanged)
                 {
                     return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
                 }
@@ -265,7 +277,7 @@ namespace NMP.Portal.Controllers
             _farmLogic.SetFarmToSession(model);
             BindNMPTFarmIdAndNameForNavigation(model);
 
-            if (model.IsCheckAnswer)
+            if (model.IsCheckAnswer && !model.IsCountryChanged)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
@@ -305,7 +317,7 @@ namespace NMP.Portal.Controllers
 
             _farmLogic.SetFarmToSession(model);
 
-            return model.IsCheckAnswer ? RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId }) : RedirectToAction("PostCode", new { sessionId = model.SessionId });
+            return model.IsCheckAnswer && !model.IsCountryChanged ? RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId }) : RedirectToAction("PostCode", new { sessionId = model.SessionId });
         }
 
         [HttpGet]
@@ -348,7 +360,10 @@ namespace NMP.Portal.Controllers
                     if (!isPostcodeChanged)
                     {
                         farm.IsPostCodeChanged = false;
-                        return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
+                        if (!farm.IsCountryChanged)
+                        {
+                            return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
+                        }
                     }
                     else
                     {
@@ -463,7 +478,7 @@ namespace NMP.Portal.Controllers
 
                 _farmLogic.SetFarmToSession(farm);
 
-                return (farm.IsPostCodeChanged || !farm.IsCheckAnswer)
+                return (farm.IsPostCodeChanged || !farm.IsCheckAnswer || farm.IsCountryChanged)
                     ? RedirectToAction("ClimatePostCode", new { sessionId = farm.SessionId })
                     : RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
             }
@@ -608,7 +623,22 @@ namespace NMP.Portal.Controllers
             ValidateMaxLength(farm.Address1, "Address1", Resource.lblFirstLineAddress, 250);
             ValidateMaxLength(farm.Address2, "Address2", Resource.lblSecondLineAddress, 250);
             ValidateMaxLength(farm.Address3, "Address3", Resource.lblTownOrCity, 250);
-            ValidateMaxLength(farm.Address4, "Address4", Resource.lblCounty, 250);            
+            ValidateMaxLength(farm.Address4, "Address4", Resource.lblCounty, 250);
+        }
+
+        private void ValidateScotlandProperties(FarmViewModel farm)
+        {
+            if (farm.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
+            {
+                if (farm.NVZFields != (int)NMP.Commons.Enums.NvzFields.NoFieldsInNVZ && farm.NitrateVulnerableZoneList == null)
+                {
+                    ModelState.AddModelError("NitrateVulnerableZoneList", string.Format(Resource.lblWhichNitrateVulnerableZonesAreTheFieldsAtFieldNameInNotSet, farm.Name));
+                }
+                if (string.IsNullOrWhiteSpace(farm.BusinessName))
+                {
+                    ModelState.AddModelError("BusinessName", string.Format("{0} {1}", Resource.lblBusinessName, Resource.lblNotSet.ToLower()));
+                }
+            }
         }
 
         private async Task ValidateFarmUniquenessAsync(FarmViewModel farm)
@@ -820,7 +850,7 @@ namespace NMP.Portal.Controllers
             }
 
             _farmLogic.SetFarmToSession(farm);
-            if (farm.IsCheckAnswer)
+            if (farm.IsCheckAnswer && !farm.IsCountryChanged)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
             }
@@ -855,7 +885,7 @@ namespace NMP.Portal.Controllers
             }
 
             _farmLogic.SetFarmToSession(farm);
-            if (farm.IsCheckAnswer)
+            if (farm.IsCheckAnswer && !farm.IsCountryChanged)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
             }
@@ -932,7 +962,7 @@ namespace NMP.Portal.Controllers
 
             _farmLogic.SetFarmToSession(farm);
 
-            if (farm.IsCheckAnswer)
+            if (farm.IsCheckAnswer && !farm.IsCountryChanged)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
             }
@@ -978,7 +1008,7 @@ namespace NMP.Portal.Controllers
 
             _farmLogic.SetFarmToSession(farm);
 
-            if (farm.IsCheckAnswer)
+            if (farm.IsCheckAnswer && !farm.IsCountryChanged)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
             }
@@ -1021,7 +1051,7 @@ namespace NMP.Portal.Controllers
 
             _farmLogic.SetFarmToSession(farm);
 
-            if (farm.IsCheckAnswer)
+            if (farm.IsCheckAnswer && !farm.IsCountryChanged)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = farm.SessionId });
             }
@@ -1095,6 +1125,7 @@ namespace NMP.Portal.Controllers
                 model.EncryptedIsUpdate = q;
             }
 
+            model.IsCountryChanged = false;
             _farmLogic.SetFarmToSession(model);
 
             if (!string.IsNullOrWhiteSpace(q))
@@ -1103,7 +1134,7 @@ namespace NMP.Portal.Controllers
             }
 
             var previousModel = _farmLogic.GetFarmDataBeforeUpdateFromSession(model.SessionId);
-
+            ModelState.Clear();
             bool isDataChanged = false;
             if (previousModel != null)
             {
@@ -1115,11 +1146,13 @@ namespace NMP.Portal.Controllers
             ViewBag.IsDataChange = isDataChanged;
             if (model.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
             {
+                
+                model.RegisteredOrganicProducer = false;
+                _farmLogic.SetFarmToSession(model);
                 var nvzs = await GetNvzActionProgramItemsByCountryIdAsync(model.CountryID ?? 0);
                 ViewBag.SelectedNVZs = nvzs.Where(n => model.NitrateVulnerableZoneList != null && model.NitrateVulnerableZoneList.Contains(n.Value)).Select(s => s.Text).ToList();
-                ViewBag.FieldCount = await _farmLogic.FetchFieldCountByFarmIdAsync(model.ID);
+                ViewBag.FieldCount = await _farmLogic.FetchFieldCountByFarmIdAsync(model.ID??0);
             }
-
 
             ViewBag.NMPTFarmId = model.EncryptedFarmId;
             ViewBag.NMPTFarmName = model?.Name;
@@ -1139,6 +1172,8 @@ namespace NMP.Portal.Controllers
                     ModelState.AddModelError(_rainfallActionName, string.Format("{0} {1}", Resource.lblAverageAnnualRainfall, Resource.lblNotSet));
                 }
                 ValidateFieldLengths(model);  //Validate max length for address fields.
+                ValidateScotlandProperties(model);
+
                 var nvzs = await _farmLogic.FetchNvzActionProgramsByCountryIdAsync(model.CountryID ?? 0);
                 int nvzProgramId = 0;
                 if (model.CountryID != (int)NMP.Commons.Enums.FarmCountry.Scotland)
@@ -1160,6 +1195,7 @@ namespace NMP.Portal.Controllers
                         ViewBag.NMPTFarmId = model?.EncryptedFarmId;
                         ViewBag.NMPTFarmName = model?.Name;
                     }
+                    ViewBag.FieldCount = await _farmLogic.FetchFieldCountByFarmIdAsync(model.ID ?? 0);
                     return View(model);
                 }
 
@@ -1918,7 +1954,7 @@ namespace NMP.Portal.Controllers
             cacheKey = sessionId + " " + "CropDataBeforeUpdate";
             _farmLogic.RemoveNmptSession(cacheKey);
 
-            
+
             if (!string.IsNullOrWhiteSpace(farmId) && !string.IsNullOrWhiteSpace(year))
             {
                 int decryptedFarmId = Convert.ToInt32(_dataProtector.Unprotect(farmId));
@@ -1926,7 +1962,7 @@ namespace NMP.Portal.Controllers
                 //HarvestYearPlan
                 cacheKey = decryptedFarmId + " " + decryptedYear + " " + "HarvestYearPlan";
                 _farmLogic.RemoveNmptSession(cacheKey);
-                
+
             }
 
             //ExcessWinterRainfall

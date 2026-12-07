@@ -8784,4 +8784,7 @@ following crop year 2</value>
   <data name="lblWhichCountryIsYourFarmIn" xml:space="preserve">
     <value>Which country is your Farm in?</value>
   </data>
+  <data name="lblWhichNitrateVulnerableZonesAreTheFieldsAtFieldNameInNotSet" xml:space="preserve">
+    <value>Which Nitrate Vulnerable Zones (NVZ) are the fields at {0} in not set?</value>
+  </data>
 </root>
