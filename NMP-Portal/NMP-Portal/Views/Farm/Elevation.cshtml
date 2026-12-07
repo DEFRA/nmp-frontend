@@ -9,7 +9,7 @@
     var NoneAbove300m = (int)NMP.Commons.Enums.FieldsAbove300SeaLevel.NoneAbove300m;
 
     var backAction = "";
-    if (Model.IsCheckAnswer)
+    if (Model.IsCheckAnswer && !Model.IsCountryChanged)
     {
         backAction = "CheckAnswer";
     }

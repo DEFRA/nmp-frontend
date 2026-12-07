@@ -1737,7 +1737,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             }
             foreach (var farm in farmList)
             {
-                (_, var fields) = await _fieldLogic.FetchFieldByFarmId(farm.ID, true.ToString());
+                (_, var fields) = await _fieldLogic.FetchFieldByFarmId(farm.ID??0, true.ToString());
 
                 if (fields != null && fields.Any())
                 {
