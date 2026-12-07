@@ -3799,7 +3799,7 @@ cubic metres per hectare  not set</value>
     <value>The planting date for {0} should be before 1st February. If your planting date is after 1st February, you should change your crop type to a spring sown crop.</value>
   </data>
   <data name="lblSourceRb209" xml:space="preserve">
-    <value>Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
+    <value>Crop need is from the {0}. Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
   </data>
   <data name="MsgEnterAnApplicationRateTo1DecimalPlace" xml:space="preserve">
     <value>Enter an application rate to 1 decimal place maximum.</value>
@@ -7463,7 +7463,7 @@ Regulations</value>
     <value>You can also read the FAS SRUC Technical Note TN774 on the Farm Advisory Service website.</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentFive" xml:space="preserve">
-    <value>&lt;a href="https://www.fas.scot/publication-type/technical-notes/"  target="_blank"&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window).</value>
+    <value>&lt;a href="https://www.fas.scot/technical-notes/"  target="_blank"&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window).</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentSix" xml:space="preserve">
     <value>If you are still unsure, use PSC Index 1.</value>
@@ -7615,7 +7615,7 @@ Regulations</value>
     <value>Previous crop in {0}</value>
   </data>
   <data name="lblGuidanceForScotland" xml:space="preserve">
-    <value>Crop need is based on guidance in the FAS SRUC Technical Notes. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
+    <value>Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
   </data>
   <data name="lblWinterRainfall" xml:space="preserve">
     <value>Winter rainfall</value>
@@ -8772,14 +8772,17 @@ following crop year 2</value>
   <data name="lblAHDBNutrientManagementGuideForRecommendation" xml:space="preserve">
     <value>AHDB Nutrient Management Guide (RB209)</value>
   </data>
-  <data name="lblSRUCFASTechnicalNotes" xml:space="preserve">
-    <value>SRUC FAS Technical Notes</value>
+  <data name="lblFASSRUCTechnicalNotes" xml:space="preserve">
+    <value>FAS SRUC Technical Notes (RB209)</value>
   </data>
   <data name="lblRecommendationFromthisService" xml:space="preserve">
     <value>The recommendations from this tool come from &amp;lt;a target="_blank" href="https://ahdb.org.uk/nutrient-management-guide-rb209"&amp;gt;RB209 (Nutrient Management Guide)&amp;lt;/a&amp;gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops.</value>
   </data>
   <data name="lblWinterOilseedRape" xml:space="preserve">
     <value>Winter oilseed rape</value>
+  </data>
+  <data name="lblWhichCountryIsYourFarmIn" xml:space="preserve">
+    <value>Which country is your Farm in?</value>
   </data>
   <data name="lblSpring2027" xml:space="preserve">
     <value>Spring 2027</value>

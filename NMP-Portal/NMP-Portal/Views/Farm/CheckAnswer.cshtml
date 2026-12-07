@@ -87,6 +87,20 @@
             <govuk-summary-list>
                 <govuk-summary-list-row>
                     <govuk-summary-list-row-key>
+                        @Resource.lblWhichCountryIsYourFarmIn
+                    </govuk-summary-list-row-key>
+                    <govuk-summary-list-row-value>
+                        @Model.Country
+                    </govuk-summary-list-row-value>
+                    <govuk-summary-list-row-actions>
+                        @if (string.IsNullOrEmpty(Model.EncryptedIsUpdate))
+                        {
+                            <govuk-summary-list-row-action asp-action="Country" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblChange <span class="govuk-visually-hidden">@(Resource.lblWhichCountryIsYourFarmIn)</span></govuk-summary-list-row-action>
+                        }
+                    </govuk-summary-list-row-actions>
+                </govuk-summary-list-row>
+                <govuk-summary-list-row>
+                    <govuk-summary-list-row-key>
                         @Resource.lblFarmName
                     </govuk-summary-list-row-key>
                     <govuk-summary-list-row-value>
@@ -96,20 +110,7 @@
                         <govuk-summary-list-row-action asp-action="Name" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblChange <span class="govuk-visually-hidden">@(Resource.lblFarmName)</span></govuk-summary-list-row-action>
                     </govuk-summary-list-row-actions>
                 </govuk-summary-list-row>
-                <govuk-summary-list-row>
-                    <govuk-summary-list-row-key>
-                        @Resource.lblCountry
-                    </govuk-summary-list-row-key>
-                    <govuk-summary-list-row-value>
-                        @Model.Country
-                    </govuk-summary-list-row-value>
-                    <govuk-summary-list-row-actions>
-                        @if (string.IsNullOrEmpty(Model.EncryptedIsUpdate))
-                        {
-                            <govuk-summary-list-row-action asp-action="Country" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblChange <span class="govuk-visually-hidden">@(Resource.lblCountry)</span></govuk-summary-list-row-action>
-                        }
-                    </govuk-summary-list-row-actions>
-                </govuk-summary-list-row>
+              
                 @if (Model.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
                 {
                     <govuk-summary-list-row>
@@ -120,7 +121,7 @@
                             @Model.BusinessName
                         </govuk-summary-list-row-value>
                         <govuk-summary-list-row-actions>
-                            <govuk-summary-list-row-action asp-action="BusinessInformation" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblChange <span class="govuk-visually-hidden">@(Resource.lblPostCode)</span></govuk-summary-list-row-action>
+                            <govuk-summary-list-row-action asp-action="BusinessInformation" asp-controller="Farm" asp-route-sessionId="@Model.SessionId">@Resource.lblChange <span class="govuk-visually-hidden">@(Resource.lblBusinessName)</span></govuk-summary-list-row-action>
                         </govuk-summary-list-row-actions>
                     </govuk-summary-list-row>
                     <govuk-summary-list-row>

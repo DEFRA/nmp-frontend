@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -6843,6 +6843,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to FAS SRUC Technical Notes (RB209).
+        /// </summary>
+        public static string lblFASSRUCTechnicalNotes {
+            get {
+                return ResourceManager.GetString("lblFASSRUCTechnicalNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The FAS SRUC Technical Notes recommend that sulphur is applied to most crops where you expect or recognise sulphur deficiency​..
         /// </summary>
         public static string lblFASSRUCTechnicalNotesGuide {
@@ -7716,7 +7725,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is based on guidance in the FAS SRUC Technical Notes. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblGuidanceForScotland {
             get {
@@ -13315,7 +13324,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;a href=&quot;https://www.fas.scot/publication-type/technical-notes/&quot;  target=&quot;_blank&quot;&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window)..
+        ///   Looks up a localized string similar to &lt;a href=&quot;https://www.fas.scot/technical-notes/&quot;  target=&quot;_blank&quot;&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window)..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentFive {
             get {
@@ -16204,7 +16213,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the {0}. Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblSourceRb209 {
             get {
@@ -16362,15 +16371,6 @@ namespace NMP.Commons.Resources {
         public static string lblSpringWheat {
             get {
                 return ResourceManager.GetString("lblSpringWheat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SRUC FAS Technical Notes.
-        /// </summary>
-        public static string lblSRUCFASTechnicalNotes {
-            get {
-                return ResourceManager.GetString("lblSRUCFASTechnicalNotes", resourceCulture);
             }
         }
         
@@ -20694,6 +20694,15 @@ namespace NMP.Commons.Resources {
         public static string lblWhichCountryIsIn {
             get {
                 return ResourceManager.GetString("lblWhichCountryIsIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which country is your Farm in?.
+        /// </summary>
+        public static string lblWhichCountryIsYourFarmIn {
+            get {
+                return ResourceManager.GetString("lblWhichCountryIsYourFarmIn", resourceCulture);
             }
         }
         
