@@ -4337,7 +4337,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
 
         private async Task FetchDefaultTotalRainfall(MannerEstimationStep32ViewModel model)
         {
-            string halfPostCode = model.PostCode[..4].Trim();
+            string halfPostCode = Functions.ExtractFirstHalfPostcode(model.PostCode);
 
             if (model.ApplicationDate.HasValue &&
                 model.SoilDrainageEndDate.HasValue)
