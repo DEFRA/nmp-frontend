@@ -7406,10 +7406,10 @@ Regulations</value>
     <value>You can add fields to different NVZs later if you need to.</value>
   </data>
   <data name="lblWhatIsTheLPIDNumber" xml:space="preserve">
-    <value>What is the land parcel identification number (LPID) (optional)?</value>
+    <value>What is the land parcel identification number (LPID) for {0} (optional)?</value>
   </data>
   <data name="lblHintOfLPIDNumber" xml:space="preserve">
-    <value>For example, AA/12345/12345. This will only be shown on your reports.</value>
+    <value>For example, AA/12345/12345. This can help you reference your fields and plans in reports within this tool. It is not shared with any other organisation.</value>
   </data>
   <data name="MsgLPIDNumberFormatError" xml:space="preserve">
     <value>LPID number should match the following format AA/12345/12345.</value>

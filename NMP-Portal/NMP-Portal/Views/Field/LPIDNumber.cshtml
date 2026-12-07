@@ -35,7 +35,7 @@
             @await Html.PartialAsync("~/Views/Field/_FieldWizardHiddenFields.cshtml", Model)
             <govuk-input for="LPIDNumber">
                 <govuk-input-label is-page-heading="true" class="govuk-label--l">
-                    @Resource.lblWhatIsTheLPIDNumber
+                    @string.Format(Resource.lblWhatIsTheLPIDNumber,Model.Name)
                 </govuk-input-label>
                 <govuk-input-hint>@Resource.lblHintOfLPIDNumber</govuk-input-hint>
             </govuk-input>

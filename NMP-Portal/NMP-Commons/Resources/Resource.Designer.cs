@@ -8031,7 +8031,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For example, AA/12345/12345. This will only be shown on your reports..
+        ///   Looks up a localized string similar to For example, AA/12345/12345. This can help you reference your fields and plans in reports within this tool. It is not shared with any other organisation..
         /// </summary>
         public static string lblHintOfLPIDNumber {
             get {
@@ -19816,7 +19816,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the land parcel identification number (LPID) (optional)?.
+        ///   Looks up a localized string similar to What is the land parcel identification number (LPID) for {0} (optional)?.
         /// </summary>
         public static string lblWhatIsTheLPIDNumber {
             get {
