@@ -6843,6 +6843,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to FAS SRUC Technical Notes (RB209).
+        /// </summary>
+        public static string lblFASSRUCTechnicalNotes {
+            get {
+                return ResourceManager.GetString("lblFASSRUCTechnicalNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The FAS SRUC Technical Notes recommend that sulphur is applied to most crops where you expect or recognise sulphur deficiency​..
         /// </summary>
         public static string lblFASSRUCTechnicalNotesGuide {
@@ -7716,7 +7725,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is based on guidance in the FAS SRUC Technical Notes. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblGuidanceForScotland {
             get {
@@ -16204,7 +16213,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the {0}. Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblSourceRb209 {
             get {
@@ -16353,15 +16362,6 @@ namespace NMP.Commons.Resources {
         public static string lblSpringWheat {
             get {
                 return ResourceManager.GetString("lblSpringWheat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SRUC FAS Technical Notes.
-        /// </summary>
-        public static string lblSRUCFASTechnicalNotes {
-            get {
-                return ResourceManager.GetString("lblSRUCFASTechnicalNotes", resourceCulture);
             }
         }
         
