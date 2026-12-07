@@ -83,6 +83,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
     private readonly string _farmAreaForLivestockManureAction = "FarmAreaForLivestockManure";
     private readonly string _averageOccupancy = "AverageOccupancy";
     private readonly string _manureType = "ManureType";
+    private readonly string _livestockManualNutrientValue = "LivestockManualNutrientValue";
     private void BindNMPTFarmIdAndNameForNavigation(ReportViewModel? model)
     {
 
@@ -2899,6 +2900,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         {
             model.IsDefaultValueChange = true;
             model.IsManureTypeChange = true;
+            model.IsCalculateBasedOnDryMatter = false;
             if (manureType != null && reportViewModel.ManureTypeId != null)
             {
                 model.ManureType = manureType;
@@ -3335,7 +3337,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
                 BindFromManureType(model);
 
             SetReportDataToSession(model);
-            return RedirectToAction("LivestockManualNutrientValue", new { sessionId = model.SessionId });
+            return RedirectToAction(_livestockManualNutrientValue, new { sessionId = model.SessionId });
         }
 
         // ✅ Reset nutrients
@@ -3368,7 +3370,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             {
                 model.DefaultNutrientValue = Resource.lblIwantToEnterARecentOrganicMaterialAnalysis;
                 SetReportDataToSession(model);
-                return (flowControl: false, value: RedirectToAction("LivestockManualNutrientValue", new { sessionId = model.SessionId }));
+                return (flowControl: false, value: RedirectToAction(_livestockManualNutrientValue, new { sessionId = model.SessionId }));
             }
 
             if (farmManure != null)
@@ -3966,7 +3968,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             if (!string.IsNullOrWhiteSpace(model.DefaultNutrientValue) && (model.DefaultNutrientValue == Resource.lblIwantToEnterARecentOrganicMaterialAnalysis))
             {
                 TempData["ErrorOnLivestockManualNutrientValue"] = ex.Message;
-                return RedirectToAction("LivestockManualNutrientValue", new { sessionId = sessionId });
+                return RedirectToAction(_livestockManualNutrientValue, new { sessionId = sessionId });
             }
             else
             {
@@ -8309,4 +8311,69 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         return fieldCount;
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateNutrientValues(ReportViewModel model)
+    {
+        ValidatePropertiesForManualNutrientValue();
+        ValidateManualNutrientValuesIfNull(model);
+
+        ValidateManualNutrientMinMaxValues(model);
+        if (!ModelState.IsValid)
+        {
+
+            return View(_livestockManualNutrientValue, model);
+        }
+
+        await BindNutrientValuesForDryMatterUpdate(model);
+
+        _reportLogic.SetLivestockDataToSession(model);
+        ModelState.Clear();
+        return View(_livestockManualNutrientValue, model);
+    }
+
+    private async Task BindNutrientValuesForDryMatterUpdate(ReportViewModel model)
+    {
+        var manureNutrientResponse = new ManureNutrientResponse
+        {
+            id = model.ManureTypeId.Value,
+            dryMatter = model.DryMatterPercent.Value,
+            totalN = model.N.Value,
+            uric = model.UricAcid.Value,
+            p2O5 = model.P2O5.Value,
+            k2O = model.K2O.Value,
+            sO3 = model.SO3.Value,
+            mgO = model.MgO.Value
+        };
+
+        var (result, _) =
+            await _mannerLogic.CalculateDefaultNutrientValueBasedOnDryMatter(manureNutrientResponse);
+
+        if (result != null)
+        {
+            UpdateModelWithNutrients(model, result);
+        }
+    }
+
+    private static void UpdateModelWithNutrients(
+    ReportViewModel model,
+    ManureNutrientResponse result)
+    {
+        model.N = RoundToTwoDecimalPlaces(result.totalN);
+        model.NO3N = RoundToTwoDecimalPlaces(result.nO3N);
+        model.NH4N = RoundToTwoDecimalPlaces(result.nH4N);
+        model.UricAcid = RoundToTwoDecimalPlaces(result.uric);
+        model.P2O5 = RoundToTwoDecimalPlaces(result.p2O5);
+        model.K2O = RoundToTwoDecimalPlaces(result.k2O);
+        model.SO3 = RoundToTwoDecimalPlaces(result.sO3);
+        model.MgO = RoundToTwoDecimalPlaces(result.mgO);
+
+        model.DryMatterPercent = result.dryMatter;
+        model.IsCalculateBasedOnDryMatter = true;
+    }
+
+    private static decimal RoundToTwoDecimalPlaces(decimal value)
+    {
+        return Math.Round(value, 2);
+    }
 }
