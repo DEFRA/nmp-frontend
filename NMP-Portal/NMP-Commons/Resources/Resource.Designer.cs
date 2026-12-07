@@ -14467,7 +14467,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Spring 2027 &amp;emsp; Flexible harvest year copy. Copy data from any field in one harvest year to any field in another..
+        ///   Looks up a localized string similar to Flexible harvest year copy. Copy data from any field in one harvest year to any field in another..
         /// </summary>
         public static string lblReleaseScheduleContentThirteen {
             get {
@@ -14476,7 +14476,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Spring 2027 &amp;emsp; Planet Import.
+        ///   Looks up a localized string similar to PLANET farm data import.
         /// </summary>
         public static string lblReleaseScheduleContentTwelve {
             get {
@@ -16299,6 +16299,15 @@ namespace NMP.Commons.Resources {
         public static string lblSpring {
             get {
                 return ResourceManager.GetString("lblSpring", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spring 2027.
+        /// </summary>
+        public static string lblSpring2027 {
+            get {
+                return ResourceManager.GetString("lblSpring2027", resourceCulture);
             }
         }
         
