@@ -1,0 +1,122 @@
+﻿@using NMP.Commons.Resources
+@model NMP.Commons.ServiceResponses.FieldAndCropReportResponse
+@{
+    bool isScotland = ViewData["IsScotland"] as bool? ?? false;
+    object year = ViewData["Year"];
+}
+<h2 class="govuk-heading-l  margin-bottom-thirty">@Model.Name</h2>
+@if (!isScotland)
+{
+    <div class="table-container">
+        <table class="govuk-table data-table">
+            <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">@Resource.lblTotalFieldArea</th>
+                    <th scope="col" class="govuk-table__header">@Resource.lblCropedArea</th>
+                    <th scope="col" class="govuk-table__header">@Resource.lblManureNonSpreadArea</th>
+                    <th scope="col" class="govuk-table__header">@Resource.lblPreviousCrop</th>
+                    @if (Model.PreviousCropID == (int)NMP.Commons.Enums.CropTypes.Grass)
+                    {
+                        <th scope="col" class="govuk-table__header">@Resource.lblManagement</th>
+                    }
+                </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">@string.Format("{0:N1}", Model.TotalArea)</td>
+                    <td class="govuk-table__cell">@string.Format("{0:N1}", Model.CroppedArea)</td>
+                    <td class="govuk-table__cell">
+                        @(Model.ManureNonSpreadingArea != null ? string.Format("{0:N1}", Model.ManureNonSpreadingArea) : Resource.lblNotEntered)
+                    </td>
+                    <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(Model.PreviousCrop) ? Resource.lblNotEntered : Model.PreviousCrop)</td>
+                    @if (Model.PreviousCropID == (int)NMP.Commons.Enums.CropTypes.Grass)
+                    {
+                        <td class="govuk-table__cell">@Model.Management</td>
+                    }
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+}
+else
+{
+    <p class="govuk-body">
+        <h4 class="govuk-heading-m">@Resource.lblFieldAndSoilDetails</h4>
+    </p>
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+            <table class="govuk-table data-table">
+                <thead class="govuk-table__head">
+                    <tr class="govuk-table__row">
+                        <th scope="col" class="govuk-table__header">@Resource.lblTotalFieldArea</th>
+                        <td class="govuk-table__cell">
+                            @(string.Format(Resource.lblHectare, string.Format("{0:N1}", Model.TotalArea)))
+                        </td>
+                    </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                    <tr class="govuk-table__row">
+                        <th scope="row" class="govuk-table__header">@Resource.lblCropedArea</th>
+                        <td class="govuk-table__cell">
+                            @(string.Format(Resource.lblHectare, string.Format("{0:N1}", Model.CroppedArea)))
+                        </td>
+                    </tr>
+                    <tr class="govuk-table__row">
+                        <th scope="row" class="govuk-table__header">@Resource.lblManureNonSpreadArea</th>
+                        <td class="govuk-table__cell">
+                            @(Model.ManureNonSpreadingArea != null ? string.Format(Resource.lblHectare, string.Format("{0:N1}", Model.ManureNonSpreadingArea)) : Resource.lblNotEntered)
+                        </td>
+                    </tr>
+                    @if (Model.SoilDetails != null)
+                    {
+                        <tr class="govuk-table__row">
+                            <th scope="col" class="govuk-table__header">@Resource.lblSoilType</th>
+                            <td class="govuk-table__cell">
+                                @(Model.SoilDetails.SoilTypeName != null ? Model.SoilDetails.SoilTypeName : Resource.lblNotEntered)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="govuk-grid-column-one-half">
+            <table class="govuk-table data-table">
+                <tbody class="govuk-table__body">
+                    @if (Model.SoilDetails != null)
+                    {
+                        <tr class="govuk-table__row">
+                            <th scope="row" class="govuk-table__header">@Resource.lblSulpherDeficient</th>
+                            <td class="govuk-table__cell">
+                                @{
+                                    string sulphurText;
+
+                                    if (!Model.SoilDetails.SulphurDeficient.HasValue)
+                                        sulphurText = Resource.lblNotEntered;
+                                    else if (Model.SoilDetails.SulphurDeficient.Value)
+                                        sulphurText = Resource.lblYes;
+                                    else
+                                        sulphurText = Resource.lblNo;
+                                }
+                                @sulphurText
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.SoilDetails != null)
+                    {
+                        <tr class="govuk-table__row">
+                            <th scope="col" class="govuk-table__header">@Resource.lblPhosphorusSorptionCapacityPsc</th>
+                            <td class="govuk-table__cell">
+                                @(!string.IsNullOrWhiteSpace(Model.SoilDetails.PscIndexName) ? Model.SoilDetails.PscIndexName : Resource.lblNotEntered)
+                            </td>
+                        </tr>
+                    }
+                    <tr class="govuk-table__row">
+                        <th scope="col" class="govuk-table__header">@string.Format(Resource.lblPreviousCropInYear, year)</th>
+                        <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(Model.PreviousCrop) ? Resource.lblNotEntered : Model.PreviousCrop)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
