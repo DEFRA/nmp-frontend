@@ -3799,7 +3799,7 @@ cubic metres per hectare  not set</value>
     <value>The planting date for {0} should be before 1st February. If your planting date is after 1st February, you should change your crop type to a spring sown crop.</value>
   </data>
   <data name="lblSourceRb209" xml:space="preserve">
-    <value>Crop need is calculated using {0}. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
+    <value>Crop need is from the {0}. Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
   </data>
   <data name="MsgEnterAnApplicationRateTo1DecimalPlace" xml:space="preserve">
     <value>Enter an application rate to 1 decimal place maximum.</value>
@@ -7615,7 +7615,7 @@ Regulations</value>
     <value>Previous crop in {0}</value>
   </data>
   <data name="lblGuidanceForScotland" xml:space="preserve">
-    <value>Crop need is based on guidance in the FAS SRUC Technical Notes. Supply from manures calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
+    <value>Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine).</value>
   </data>
   <data name="lblWinterRainfall" xml:space="preserve">
     <value>Winter rainfall</value>
@@ -8772,8 +8772,8 @@ following crop year 2</value>
   <data name="lblAHDBNutrientManagementGuideForRecommendation" xml:space="preserve">
     <value>AHDB Nutrient Management Guide (RB209)</value>
   </data>
-  <data name="lblSRUCFASTechnicalNotes" xml:space="preserve">
-    <value>SRUC FAS Technical Notes</value>
+  <data name="lblFASSRUCTechnicalNotes" xml:space="preserve">
+    <value>FAS SRUC Technical Notes (RB209)</value>
   </data>
   <data name="lblRecommendationFromthisService" xml:space="preserve">
     <value>The recommendations from this tool come from &amp;lt;a target="_blank" href="https://ahdb.org.uk/nutrient-management-guide-rb209"&amp;gt;RB209 (Nutrient Management Guide)&amp;lt;/a&amp;gt;. It gives fertiliser recommendations for all major nutrients and lime, and for most agricultural and horticultural crops.</value>
