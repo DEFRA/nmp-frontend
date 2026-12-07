@@ -340,10 +340,10 @@
                             @RenderNullableDecimalRow(Resource.lblSulphurSO3, Model.SO3, Resource.lblValueKgPerHectare)
                             @RenderNullableDecimalRow(Resource.lblMagnesiumMgO, Model.MgO, Resource.lblValueKgPerHectare)
                             
-                            @if ((Model.Lime.HasValue))
-                            {
-                                <span class="nutrient_row">@Resource.lblLime <span class="figure w35">@($"{Model.Lime.Value}{Resource.lblTonnesForReport}")</span></span>
-                            }
+                        @if (Model.Lime.HasValue && Model.Lime.Value > 0)
+                        {
+                            <span class="nutrient_row">@Resource.lblLime <span class="figure w35">@($"{Model.Lime.Value}{Resource.lblTonnesForReport}")</span></span>
+                        }
                         </govuk-summary-list-row-value>
                         <govuk-summary-list-row-actions>
                             <govuk-summary-list-row-action asp-action="NutrientValues" asp-controller="FertiliserManure" asp-route-sessionId="@Model.SessionId">@Resource.lblChange
