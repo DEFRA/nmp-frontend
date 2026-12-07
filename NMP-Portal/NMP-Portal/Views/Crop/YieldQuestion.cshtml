@@ -53,7 +53,14 @@
         <div class="govuk-grid-column-two-thirds">
             <govuk-radios for="@Model.YieldQuestion">
                 <govuk-radios-fieldset>
-                    <govuk-radios-hint>@Resource.lblYouCanChangeThisLaterIfYouChooseToEnter</govuk-radios-hint>
+                    @if (ViewBag.DefaultYield != null && ViewBag.DefaultYield > 0)
+                    {
+                        <govuk-radios-hint>@Resource.lblYouCanChangeThisLater</govuk-radios-hint>
+                    }
+                    else
+                    {
+                        <govuk-radios-hint>@Resource.lblYouCanChangeThisLaterIfYouChooseToEnter</govuk-radios-hint>
+                    }
                     <govuk-radios-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @if (ViewBag.DefaultYield != null && ViewBag.DefaultYield > 0)
                         {
