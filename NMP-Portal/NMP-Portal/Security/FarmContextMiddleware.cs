@@ -20,7 +20,7 @@ namespace NMP.Portal.Security
                 if (farm != null)
                 {
                     farmContext.EncryptedFarmId = encryptedfarmId;
-                    farmContext.FarmId = farm.ID;
+                    farmContext.FarmId = farm.ID??0;
                     farmContext.FarmName = farm.Name ?? "Unknown";
                 }
             }
