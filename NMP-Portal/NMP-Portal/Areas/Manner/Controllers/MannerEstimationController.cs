@@ -1737,7 +1737,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             }
             foreach (var farm in farmList)
             {
-                (_, var fields) = await _fieldLogic.FetchFieldByFarmId(farm.ID, true.ToString());
+                (_, var fields) = await _fieldLogic.FetchFieldByFarmId(farm.ID??0, true.ToString());
 
                 if (fields != null && fields.Any())
                 {
@@ -4337,7 +4337,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
 
         private async Task FetchDefaultTotalRainfall(MannerEstimationStep32ViewModel model)
         {
-            string halfPostCode = model.PostCode[..4].Trim();
+            string halfPostCode = Functions.ExtractFirstHalfPostcode(model.PostCode);
 
             if (model.ApplicationDate.HasValue &&
                 model.SoilDrainageEndDate.HasValue)

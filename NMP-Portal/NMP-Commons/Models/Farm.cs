@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace NMP.Commons.Models;
 public class Farm
 {
-    public int ID { get; set; }
+    public int? ID { get; set; }
     [StringLength(250,ErrorMessageResourceType = typeof(Resource), ErrorMessageResourceName = nameof(Resource.MsgFarmNameMinMaxValidation))]
 
     public string? Name { get; set; }

@@ -1872,7 +1872,7 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
             soilAnalysis = BindSoilAnalysisData(model, userId, soilAnalysis);
             FieldData fieldData = FieldDataForSave(model, userId, previousCropping, soilAnalysis);
 
-            (Field? fieldResponse, Error? error1) = await _fieldLogic.AddFieldAsync(fieldData, farm.ID, farm.Name);
+            (Field? fieldResponse, Error? error1) = await _fieldLogic.AddFieldAsync(fieldData, farm.ID??0, farm.Name);
             if (error1 == null && fieldResponse != null)
             {
                 string success = _farmDataProtector.Protect("true");

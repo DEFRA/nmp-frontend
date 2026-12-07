@@ -18,4 +18,5 @@ public class FarmViewModel:Farm
     public int? GrassArea { get; set; }
     public bool? IsCancel { get; set; }
     public List<string>? NitrateVulnerableZoneList { get; set; }
+    public bool IsCountryChanged { get; set; } = false;
 }

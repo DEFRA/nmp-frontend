@@ -10,7 +10,7 @@
     bool isScotland = Model.CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland;
     string actionName;
 
-    if (Model.IsCheckAnswer)
+    if (Model.IsCheckAnswer && !Model.IsCountryChanged)
         actionName = "CheckAnswer";
     else if (isScotland)
         actionName = "BusinessInformation";

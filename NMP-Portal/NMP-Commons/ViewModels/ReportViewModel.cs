@@ -174,6 +174,7 @@ namespace NMP.Commons.ViewModels
         public bool? IsFarmAverageYieldAdjustment { get; set; }
         public List<FarmAverageYieldsViewModel>? FarmAverageYields { get; set; }
         public bool IsLivestockTypeChange { get; set; } = false;
+        public bool IsCalculateBasedOnDryMatter { get; set; } = false;
 
     }
 }
