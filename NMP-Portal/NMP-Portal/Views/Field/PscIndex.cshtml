@@ -2,7 +2,7 @@
 @using NMP.Commons.Enums
 @model NMP.Commons.ViewModels.FieldViewModel
 @{
-    var heading = Resource.lblPhosphorusSorptionCapacity;
+    var heading = string.Format(Resource.lblPhosphorusSorptionCapacity, Model.Name);
     ViewData["Title"] = (Model != null && !string.IsNullOrEmpty(Model.EncryptedIsUpdate)) ? $"{heading} {Resource.lblHyphen} {Resource.lblUpdateField}" : $"{heading} {Resource.lblHyphen} {Resource.lblAddField}";
 
     var backAction = "";
@@ -48,25 +48,37 @@
                 <p class="govuk-body">
                     @Html.Raw(Resource.lblPhosphorusSorptionCapacityContentThree)
                 </p>
-                <p class="govuk-body">
+                <p class="govuk-heading-m">
                     @Resource.lblPhosphorusSorptionCapacityContentFour
                 </p>
                 <p class="govuk-body">
                     @Html.Raw(Resource.lblPhosphorusSorptionCapacityContentFive)
                 </p>
-                <p class="govuk-body">
-                    @Resource.lblPhosphorusSorptionCapacityContentSix
-                </p>
+                
                 <govuk-radios for="@Model.PscIndexID">
                     <govuk-radios-fieldset>
-                        <govuk-radios-fieldset-legend is-page-heading="false">
-                            @string.Format(Resource.lblPhosphorusSorptionCapacityContentSeven, Model.Name)
+                        <govuk-radios-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--m">
+                            @string.Format(Resource.lblPhosphorusSorptionCapacityContentSix, Model.Name)
                         </govuk-radios-fieldset-legend>
+                        <govuk-radios-hint>@Resource.lblPhosphorusSorptionCapacityContentSeven</govuk-radios-hint>
                         @if (ViewBag.PscIndexList != null)
                         {
                             @foreach (var item in ViewBag.PscIndexList)
                             {
-                                <govuk-radios-item value="@item.Id">@item.Name</govuk-radios-item>
+                                var hint = (NMP.Commons.Enums.PscIndices)item.Id switch
+                                {
+                                    NMP.Commons.Enums.PscIndices.PscIndex1 => Resource.lblPscIndex1Hint,
+                                    NMP.Commons.Enums.PscIndices.PscIndex2 => Resource.lblPscIndex2Hint,
+                                    NMP.Commons.Enums.PscIndices.PscIndex3 => Resource.lblPscIndex3Hint,
+                                    _ => null
+                                };
+
+                                <govuk-radios-item value="@item.Id">@item.Name
+                                    @if (hint != null)
+                                    {
+                                        <span class="govuk-hint"><br />@hint</span>
+                                    }
+                                </govuk-radios-item>
                             }
                         }
 
