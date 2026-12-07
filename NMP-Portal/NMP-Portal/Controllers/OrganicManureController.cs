@@ -3838,7 +3838,7 @@ managementPeriod.CropID.HasValue
                 return (BuildApplicationMethodOrIncorporationRedirect(model, error.Message), string.Empty);
             }
 
-            string halfPostCode = farm.ClimateDataPostCode.Substring(0, 4).Trim();
+            string halfPostCode = Functions.ExtractFirstHalfPostcode(farm.ClimateDataPostCode);      
             return (null, halfPostCode);
         }
 

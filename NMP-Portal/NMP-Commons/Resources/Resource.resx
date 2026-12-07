@@ -6873,10 +6873,10 @@ livestock manure.</value>
     <value>Next releases</value>
   </data>
   <data name="lblReleaseScheduleContentTwelve" xml:space="preserve">
-    <value>Spring 2027 &amp;emsp; Planet Import</value>
+    <value>PLANET farm data import</value>
   </data>
   <data name="lblReleaseScheduleContentThirteen" xml:space="preserve">
-    <value>Spring 2027 &amp;emsp; Flexible harvest year copy. Copy data from any field in one harvest year to any field in another.</value>
+    <value>Flexible harvest year copy. Copy data from any field in one harvest year to any field in another.</value>
   </data>
   <data name="lblReleaseScheduleContentSeventeen" xml:space="preserve">
     <value>N-max report</value>
@@ -8786,5 +8786,8 @@ following crop year 2</value>
   </data>
   <data name="lblWhichNitrateVulnerableZonesAreTheFieldsAtFieldNameInNotSet" xml:space="preserve">
     <value>Which Nitrate Vulnerable Zones (NVZ) are the fields at {0} in not set?</value>
+</data>
+  <data name="lblSpring2027" xml:space="preserve">
+    <value>Spring 2027</value>
   </data>
 </root>
