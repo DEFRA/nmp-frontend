@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -6122,7 +6122,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Existing swards.
+        ///   Looks up a localized string similar to Existing sward.
         /// </summary>
         public static string lblExistingSwards {
             get {
@@ -6649,6 +6649,15 @@ namespace NMP.Commons.Resources {
         public static string lblFarmNameAddressAndPostcode {
             get {
                 return ResourceManager.GetString("lblFarmNameAddressAndPostcode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you have multiple farms/holdings, include all the farmed area under this farm..
+        /// </summary>
+        public static string lblFarmNameHintForScotland {
+            get {
+                return ResourceManager.GetString("lblFarmNameHintForScotland", resourceCulture);
             }
         }
         
@@ -11380,7 +11389,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to New swards.
+        ///   Looks up a localized string similar to New sward.
         /// </summary>
         public static string lblNewSwards {
             get {
@@ -15754,7 +15763,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to RB209 soil analysis uses a sodium bicarbonate soil extract (Olsen’s method) for phosphorus (P), and an ammonium nitrate soil extract for potassium (K) and magnesium (Mg), and is typically used by laboratories in England and Wales..
+        ///   Looks up a localized string similar to RB209 soil analysis uses a sodium bicarbonate soil extract (Olsen’s method) for phosphorus (P), and an ammonium nitrate soil extract for potassium (K) and magnesium (Mg), and is typically used by laboratories in England and Wales. RB209 soil analysis will express values as an index of 0 to 9..
         /// </summary>
         public static string lblSoilAnalysisMethodHintRb209 {
             get {
@@ -15763,7 +15772,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SAC soil analysis uses an ammonium acetate soil extract (Modified Morgan’s method) for phosphorus (P), potassium (K) and magnesium (Mg) and is typically used by laboratories in Scotland..
+        ///   Looks up a localized string similar to SAC soil analysis uses an ammonium acetate soil extract (Modified Morgan’s method) for phosphorus (P), potassium (K) and magnesium (Mg) and is typically used by laboratories in Scotland. SAC soil analysis will express values as a status, e.g. Moderate (M), High (H), Very High (VH)..
         /// </summary>
         public static string lblSoilAnalysisMethodHintSac {
             get {
