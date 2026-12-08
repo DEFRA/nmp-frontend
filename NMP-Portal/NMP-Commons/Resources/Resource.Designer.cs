@@ -10129,6 +10129,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The farm area includes the utilisable agricultural area, including rough grazing, and land that is on a formal lease of 2 years or more. It does not include surface waters, areas of hardstanding, buildings or woodland (unless the woodland is used for grazing), and any land covered by a greenhouse..
+        /// </summary>
+        public static string lblLivestockReportContentThirtySixScotland {
+            get {
+                return ResourceManager.GetString("lblLivestockReportContentThirtySixScotland", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Livestock manure imports and exports net total:.
         /// </summary>
         public static string lblLivestockReportContentThirtyThree {
