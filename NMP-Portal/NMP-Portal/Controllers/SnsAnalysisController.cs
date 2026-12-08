@@ -64,7 +64,10 @@ namespace NMP.Portal.Controllers
 
             return RedirectToAction(_recommendationsAction, "Crop", new { q = q, r = r, s = s });
         }
-
+        public IActionResult RedirectToDashboard()
+        {
+            return RedirectToAction("Index", "Dashboard", new { area = "" });
+        }
         [HttpGet]
         public async Task<IActionResult> SoilSampleDate(string? q, string? r, string? s, string? c, string? f, Guid? sessionId)   //q=farmId,r=fieldId,s=harvestYear, c=cropId (ID from crop table),f=fieldName
         {
@@ -152,7 +155,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new {sessionId=model.SessionId});
+                    return RedirectToDashboard();
                 }
             }
 
@@ -227,7 +230,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
 
                 SnsAnalysisViewModel? model = BindSessionData(sessionId);
@@ -273,7 +276,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
 
@@ -405,7 +408,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
 
                 }
                 SnsAnalysisViewModel? model = BindSessionData(sessionId);
@@ -455,7 +458,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
 
@@ -483,7 +486,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 BindNMPTFarmIdAndNameForNavigation(model);
@@ -532,7 +535,7 @@ namespace NMP.Portal.Controllers
                     }
                     else
                     {
-                        return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                        return RedirectToDashboard();
                     }
                 }
                 _snsAnalysisLogic.SetSnsToSession(model);
@@ -765,7 +768,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
 
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
@@ -834,7 +837,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 BindNMPTFarmIdAndNameForNavigation(model);
@@ -880,7 +883,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
 
@@ -930,7 +933,7 @@ namespace NMP.Portal.Controllers
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 if (model==null)
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
                 return View(model);
@@ -973,7 +976,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
 
@@ -1019,7 +1022,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 BindNMPTFarmIdAndNameForNavigation(model);
@@ -1077,7 +1080,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
             return await RedirectForCalculateNitrogenUnCurrentCrop(model);
@@ -1118,7 +1121,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId });
+                    return RedirectToDashboard();
                 }
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 List<SeasonResponse> seasons = await _fieldLogic.FetchSeasons();
@@ -1176,7 +1179,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
 
@@ -1225,7 +1228,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId });
+                    return RedirectToDashboard();
                 }
 
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
@@ -1288,7 +1291,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
             _snsAnalysisLogic.SetSnsToSession(model);
@@ -1313,7 +1316,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId });
+                    return RedirectToDashboard();
                 }
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 ViewBag.SeasonList = await _fieldLogic.FetchSeasons();
@@ -1371,7 +1374,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
             _snsAnalysisLogic.SetSnsToSession(model);
@@ -1419,7 +1422,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId });
+                    return RedirectToDashboard();
                 }
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 BindNMPTFarmIdAndNameForNavigation(model);
@@ -1472,7 +1475,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
 
@@ -1510,7 +1513,7 @@ namespace NMP.Portal.Controllers
             _logger.LogTrace("Field Controller : BackActionForCalculateNitrogenCropQuestion() action called");
             if (!HasSnsDataInSession(sessionId))
             {
-                return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
 
@@ -1538,7 +1541,7 @@ namespace NMP.Portal.Controllers
             _logger.LogTrace($"Field Controller : BackActionForEstimateOfNitrogenMineralisationQuestion() action called");
             if (!HasSnsDataInSession(sessionId))
             {
-                return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
             if (model.IsCheckAnswer)
@@ -1584,7 +1587,7 @@ namespace NMP.Portal.Controllers
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 if (model==null)
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }                
                 BindNMPTFarmIdAndNameForNavigation(model);
                 return View(model);
@@ -1625,7 +1628,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
             }
 
@@ -1730,7 +1733,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
 
                 if (model == null)
@@ -1823,7 +1826,7 @@ namespace NMP.Portal.Controllers
             }
             else
             {
-                return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
 
             model.IsCheckAnswer = false;
@@ -1937,7 +1940,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!HasSnsDataInSession(sessionId))
                 {
-                    return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 SnsAnalysisViewModel? model = _snsAnalysisLogic.GetSnsFromSession(sessionId);
                 BindNMPTFarmIdAndNameForNavigation(model);
