@@ -164,7 +164,7 @@
     {
         summaryRows.Add(new SummaryListRowViewModel
         {
-            Key = Resource.lblPhosphorusSorptionCapacity,
+            Key = string.Format(Resource.lblPhosphorusSorptionCapacity, Model.Name),
             Value = @ViewBag.PscIndexName,
             ActionName = "PscIndex",
             ControllerName = "Field",
