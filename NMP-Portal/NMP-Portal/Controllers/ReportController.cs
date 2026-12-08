@@ -1080,13 +1080,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
                 .Select(cropType => int.Parse(cropType)).ToList();
 
                 // Winter oilseed rape autumn (negative id) must be rendered before spring
-                int autumnId = -(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
-                int springId = (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
-                if (cropGroupIds != null && cropGroupIds.Contains(autumnId) && cropGroupIds.Contains(springId))
-                {
-                    cropGroupIds.Remove(autumnId);
-                    cropGroupIds.Insert(cropGroupIds.IndexOf(springId), autumnId);
-                }
+                WinterOilseedRapeAutmnSpringOrder(cropGroupIds);
 
                 List<CropTypeResponse> cropTypes = await _fieldLogic.FetchAllCropTypes();
                 if (cropGroupIds != null)
@@ -1109,6 +1103,17 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             return RedirectToAction(_exportFieldsOrCropTypeAction, new { sessionId = sessionId });
         }
         return View(model);
+    }
+
+    private static void WinterOilseedRapeAutmnSpringOrder(List<int>? cropGroupIds)
+    {
+        int autumnId = -(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
+        int springId = (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
+        if (cropGroupIds != null && cropGroupIds.Contains(autumnId) && cropGroupIds.Contains(springId))
+        {
+            cropGroupIds.Remove(autumnId);
+            cropGroupIds.Insert(cropGroupIds.IndexOf(springId), autumnId);
+        }
     }
 
     private async Task<(bool flowControl, IActionResult value)> BindNMaxLimitReportData(ReportViewModel model, Error? error, List<HarvestYearPlanResponse> harvestYearPlanResponse, Dictionary<string, int[]> cropGroups, Dictionary<int, int[]> idToGroup, List<CropTypeResponse> cropTypes, int cropGroup)
