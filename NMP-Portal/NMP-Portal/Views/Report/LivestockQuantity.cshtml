@@ -43,9 +43,7 @@
                         @(string.Format(Resource.lblHowMuchDidYouImport, Model.ImportExport.Value == (int)NMP.Commons.Enums.ImportExport.Import ?
                                                 Resource.lblImport.ToLower() : Resource.lblExport.ToLower()))@Resource.lblQuestionMark
                     </govuk-input-label>
-                    <govuk-input-hint>
-                        @Resource.lblQuantityMustBeBetweenOneTo9999999
-                    </govuk-input-hint>
+                    
                     <govuk-input-suffix>@unit</govuk-input-suffix>
                 </govuk-input>
             </govuk-fieldset>
