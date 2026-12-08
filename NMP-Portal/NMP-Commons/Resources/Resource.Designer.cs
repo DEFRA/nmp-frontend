@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -13315,7 +13315,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Phosphorus sorption capacity (PSC).
+        ///   Looks up a localized string similar to Phosphorus sorption capacity (PSC) for &apos;{0}&apos;.
         /// </summary>
         public static string lblPhosphorusSorptionCapacity {
             get {
@@ -13324,7 +13324,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;a href=&quot;https://www.fas.scot/technical-notes/&quot;  target=&quot;_blank&quot;&gt;View the FAS SRUC technical notes&lt;/a&gt; (open in a new window)..
+        ///   Looks up a localized string similar to You can check the estimated PSC index for your field on the &lt;a href=&quot;https://map.environment.gov.scot/Soil_maps/?layer=16&quot;  target=&quot;_blank&quot;&gt;Scottish Soils PSC map (opens in new tab)&lt;/a&gt;..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentFive {
             get {
@@ -13333,7 +13333,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can also read the FAS SRUC Technical Note TN774 on the Farm Advisory Service website..
+        ///   Looks up a localized string similar to Finding your PSC index.
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentFour {
             get {
@@ -13342,7 +13342,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The phosphorus sorption capacity (PSC) of soil is its ability to bind with applied phosphorus..
+        ///   Looks up a localized string similar to Phosphorus sorption capacity (PSC) is how well your soil binds to the phosphate you apply..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentOne {
             get {
@@ -13351,7 +13351,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is the phosphorus sorption capacity (PSC) of the soil in {0}?.
+        ///   Looks up a localized string similar to If you are unsure, use PSC Index 1..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentSeven {
             get {
@@ -13360,7 +13360,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to If you are still unsure, use PSC Index 1..
+        ///   Looks up a localized string similar to What is {0}&apos;s PSC index?.
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentSix {
             get {
@@ -13369,7 +13369,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;a href=&quot;https://map.environment.gov.scot/Soil_maps/?layer=16&quot;  target=&quot;_blank&quot;&gt;View the map&lt;/a&gt; (open a new window)..
+        ///   Looks up a localized string similar to You can also read the FAS SRUC Technical Note TN774 on the &lt;a href=&quot;https://www.fas.scot/technical-notes/&quot;  target=&quot;_blank&quot;&gt;Farm Advisory Service website&lt;/a&gt;..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentThree {
             get {
@@ -13378,11 +13378,20 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to If you are unsure about the PSC for your soil, the Scotland Soils website provides a map of soil PSC indices..
+        ///   Looks up a localized string similar to Entering your field’s PSC Index helps this service recommend the correct quantity of phosphate for your crops..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentTwo {
             get {
                 return ResourceManager.GetString("lblPhosphorusSorptionCapacityContentTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Phosphorus sorption capacity (PSC).
+        /// </summary>
+        public static string lblPhosphorusSorptionCapacityPsc {
+            get {
+                return ResourceManager.GetString("lblPhosphorusSorptionCapacityPsc", resourceCulture);
             }
         }
         
@@ -13986,6 +13995,33 @@ namespace NMP.Commons.Resources {
         public static string lblPrivateBetaDisclaimerContentTwo {
             get {
                 return ResourceManager.GetString("lblPrivateBetaDisclaimerContentTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Low phosphate binding (includes peaty and humose soils).
+        /// </summary>
+        public static string lblPscIndex1Hint {
+            get {
+                return ResourceManager.GetString("lblPscIndex1Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Medium phosphate binding.
+        /// </summary>
+        public static string lblPscIndex2Hint {
+            get {
+                return ResourceManager.GetString("lblPscIndex2Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to High phosphate binding (includes calcareous soils).
+        /// </summary>
+        public static string lblPscIndex3Hint {
+            get {
+                return ResourceManager.GetString("lblPscIndex3Hint", resourceCulture);
             }
         }
         
