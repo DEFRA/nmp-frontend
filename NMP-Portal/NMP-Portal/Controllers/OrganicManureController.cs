@@ -1732,7 +1732,7 @@ managementPeriod.CropID.HasValue
             {
                 if (model == null)
                 {
-                    return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
 
                 BindNMPTFarmIdAndNameForNavigation(model);
@@ -2010,7 +2010,7 @@ managementPeriod.CropID.HasValue
             var model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
 
             try
@@ -2359,7 +2359,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -2681,7 +2681,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             if (IsOtherManure(model))
@@ -2724,7 +2724,7 @@ managementPeriod.CropID.HasValue
             model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             try
             {
@@ -2962,7 +2962,7 @@ managementPeriod.CropID.HasValue
                 model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
                 if (model == null)
                 {
-                    return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -3011,7 +3011,7 @@ managementPeriod.CropID.HasValue
                 OrganicManureViewModel? organicManureViewModel = _organicManureLogic.GetOrganicManureFromSession(model.SessionId);
                 if (organicManureViewModel == null)
                 {
-                    return RedirectToAction(_farmList, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
 
                 if (model.ApplicationRate != organicManureViewModel.ApplicationRate)
@@ -3187,7 +3187,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             ResetWarnings(model, true);
@@ -3216,7 +3216,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? organicManureViewModel = _organicManureLogic.GetOrganicManureFromSession(model.SessionId);
             if (organicManureViewModel == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = model.SessionId });
+                return RedirectToDashboard();
             }
 
             if (model.ApplicationRate != organicManureViewModel.ApplicationRate)
@@ -3327,7 +3327,7 @@ managementPeriod.CropID.HasValue
             
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             if ((model.ApplicationMethod == (int)NMP.Commons.Enums.ApplicationMethod.DeepInjection2530cm) || (model.ApplicationMethod == (int)NMP.Commons.Enums.ApplicationMethod.ShallowInjection57cm))
@@ -3525,7 +3525,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? organicManure = _organicManureLogic.GetOrganicManureFromSession(model.SessionId);
             if (organicManure == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = model.SessionId });
+                return RedirectToDashboard();
             }
 
             if (organicManure.IncorporationMethod != null && organicManure.IncorporationMethod == (int)NMP.Commons.Enums.IncorporationMethod.NotIncorporated)
@@ -3545,7 +3545,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -3660,7 +3660,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
 
             try
@@ -3921,7 +3921,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
 
             if (model.IsCheckAnswer)
@@ -5497,7 +5497,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             model.IsCheckAnswer = false;
             _organicManureLogic.SetOrganicManureToSession(model);
@@ -5527,7 +5527,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -5619,7 +5619,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -5684,7 +5684,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             (List<RainTypeResponse> rainType, Error error) = await _organicManureLogic.FetchRainTypeList();
@@ -5724,7 +5724,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             return View(model);
@@ -5752,7 +5752,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             return View(model);
@@ -5849,7 +5849,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             (List<MoistureTypeResponse> moisterTypes, Error error) = await _organicManureLogic.FetchMoisterTypeList();
@@ -7446,7 +7446,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -7480,7 +7480,7 @@ managementPeriod.CropID.HasValue
             {
                 if (model == null)
                 {
-                    return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
             }
@@ -7623,7 +7623,7 @@ managementPeriod.CropID.HasValue
                     model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
                     if (model == null)
                     {
-                        return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                        return RedirectToDashboard();
                     }
                     BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -7761,7 +7761,7 @@ managementPeriod.CropID.HasValue
             {
                 if (model == null)
                 {
-                    return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -8149,7 +8149,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -8748,7 +8748,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             try
@@ -8811,7 +8811,7 @@ managementPeriod.CropID.HasValue
                 OrganicManureViewModel? orgManureViewModel = _organicManureLogic.GetOrganicManureFromSession(model.SessionId);
                 if (orgManureViewModel == null)
                 {
-                    return RedirectToAction(_farmList, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
 
 
@@ -9119,7 +9119,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -9184,7 +9184,7 @@ managementPeriod.CropID.HasValue
                 }
                 else
                 {
-                    return RedirectToAction(_farmList, "Farm", new { sessionId = model.SessionId });
+                    return RedirectToDashboard();
                 }
                 if (model.IsAnyChangeInSameDefoliationFlag)
                 {
@@ -9350,7 +9350,7 @@ managementPeriod.CropID.HasValue
             {
                 if (model == null)
                 {
-                    return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
 
                 BindNMPTFarmIdAndNameForNavigation(model);
@@ -9918,7 +9918,7 @@ managementPeriod.CropID.HasValue
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             if (model == null)
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
 
             if (model.IsAnyCropIsGrass.HasValue && model.IsAnyCropIsGrass.Value)
@@ -10892,7 +10892,7 @@ managementPeriod.CropID.HasValue
             {
                 ValidateNumericErrorForNutrientValues();
             }
-
+            BindNMPTFarmIdAndNameForNavigation(model);
             ValidateNutrientValuesIfNull(model);
             ValidateNutrientValues(model);
             if (!ModelState.IsValid)
