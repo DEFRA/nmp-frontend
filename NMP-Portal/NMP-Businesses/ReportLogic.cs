@@ -24,6 +24,7 @@ public class ReportLogic(ILogger<ReportLogic> logger, IReportService reportServi
     private readonly IOrganicManureLogic _organicManureLogic = organicManureLogic;
     private readonly string _reportDataSessionKey = "ReportData";
     private readonly string _livestockDataBeforeUpdate = "LivestockDataBeforeUpdate";
+    private readonly string _previousSessionName = "LivestockImportExportDataBeforeUpdate";
 
     public async Task<(NutrientsLoadingFarmDetail, Error)> AddNutrientsLoadingFarmDetailsAsync(NutrientsLoadingFarmDetail nutrientsLoadingFarmDetailsData)
     {
@@ -306,6 +307,11 @@ public class ReportLogic(ILogger<ReportLogic> logger, IReportService reportServi
         decimal baseVal = standardYield.Value;
 
         int cropType = crop.CropTypeID.Value;
+
+        if (crop.Yield <= standardYield)
+        {
+            return 0;
+        }
 
         return cropType switch
         {
@@ -786,20 +792,37 @@ public class ReportLogic(ILogger<ReportLogic> logger, IReportService reportServi
 
     }
 
-    public ReportViewModel? GetLivestockDataFromSession(Guid? sessionId)
+    public ReportViewModel? GetPreviousLivestockDataFromSession(Guid? sessionId)
     {
         string cacheKey = sessionId + " " + _livestockDataBeforeUpdate;
         return _reportService.GetReportDataFromSessionAsync(cacheKey).GetAwaiter().GetResult();
     }
 
-    public void SetLivestockDataToSession(ReportViewModel reportViewModel)
+    public void SetPreviousLivestockDataToSession(ReportViewModel reportViewModel)
     {
         string cacheKey = reportViewModel.SessionId + " " + _livestockDataBeforeUpdate;
         _reportService.SetReportDataToSessionAsync(reportViewModel, cacheKey).GetAwaiter().GetResult();
     }
-    public void RemoveLivestockDataFromSession(Guid? sessionId)
+    public void RemovePreviousLivestockDataFromSession(Guid? sessionId)
     {
         string cacheKey = sessionId + " " + _livestockDataBeforeUpdate;
+        _reportService.RemoveReportDataSessionAsync(cacheKey).GetAwaiter().GetResult();
+
+    }
+    public ReportViewModel? GetPreviousImportExportDataFromSession(Guid? sessionId)
+    {
+        string cacheKey = sessionId + " " + _previousSessionName;
+        return _reportService.GetReportDataFromSessionAsync(cacheKey).GetAwaiter().GetResult();
+    }
+
+    public void SetPreviousImportExportDataToSession(ReportViewModel reportViewModel)
+    {
+        string cacheKey = reportViewModel.SessionId + " " + _previousSessionName;
+        _reportService.SetReportDataToSessionAsync(reportViewModel, cacheKey).GetAwaiter().GetResult();
+    }
+    public void RemovePreviousImportExportDataFromSession(Guid? sessionId)
+    {
+        string cacheKey = sessionId + " " + _previousSessionName;
         _reportService.RemoveReportDataSessionAsync(cacheKey).GetAwaiter().GetResult();
 
     }

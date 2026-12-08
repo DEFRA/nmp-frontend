@@ -5,6 +5,8 @@
 @{
     var currentStep = ViewBag.CurrentStep as int?;
 }
+@if(Model!= null)
+{
 <div hidden="hidden">
     @if (currentStep != (int)ReportWizardSteps.ReportOption)
     {
@@ -164,7 +166,7 @@
     }
     @if (currentStep != (int)ReportWizardSteps.LivestockImportExportDate)
     {
-        <govuk-date-input class="govuk-visually-hidden" type="hidden" asp-for="@Model.LivestockImportExportDate"></govuk-date-input>
+        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.LivestockImportExportDate"></govuk-date-input>
     }
     @if (currentStep != (int)ReportWizardSteps.LivestockManualNutrientValue)
     {
@@ -252,3 +254,4 @@
 
 
 </div>
+}

@@ -70,7 +70,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
     private readonly string _farmSummaryAction = "FarmSummary";
     private readonly string _dryMatterPercent = "DryMatterPercent";
     private readonly string _uricAcid = "UricAcid";
-    private readonly string _previousSessionName = "LivestockImportExportDataBeforeUpdate";
+    
     private readonly string _livestockCheckAnswerAction = "LivestockCheckAnswer";
     private readonly string _manageLivestockAction = "ManageLivestock";
     private readonly string _tempDataErrorOnLivestockGroup = "ErrorOnLivestockGroup";
@@ -110,7 +110,10 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         _logger.LogTrace($"Report Controller : Index() action called");
         return View();
     }
-
+    public IActionResult RedirectToDashboard()
+    {
+        return RedirectToAction("Index", "Dashboard", new { area = "" });
+    }
 
 
     private IActionResult RdirectForExportFieldOrCropTypeException(ReportViewModel model, Exception ex)
@@ -141,7 +144,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         try
@@ -593,7 +596,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -968,7 +971,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         if (model == null)
         {
             _logger.LogTrace("Report Controller : ReportType() action : ReportViewModel is null in session");
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         try
         {
@@ -1053,7 +1056,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         {
             if (model == null)
             {
-                return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -1079,6 +1082,9 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
                 var cropGroupIds = model.CropTypeList?
                 .Select(cropType => int.Parse(cropType)).ToList();
 
+                // Winter oilseed rape autumn (negative id) must be rendered before spring
+                WinterOilseedRapeAutmnSpringOrder(cropGroupIds);
+
                 List<CropTypeResponse> cropTypes = await _fieldLogic.FetchAllCropTypes();
                 if (cropGroupIds != null)
                 {
@@ -1100,6 +1106,17 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             return RedirectToAction(_exportFieldsOrCropTypeAction, new { sessionId = sessionId });
         }
         return View(model);
+    }
+
+    private static void WinterOilseedRapeAutmnSpringOrder(List<int>? cropGroupIds)
+    {
+        int autumnId = -(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
+        int springId = (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
+        if (cropGroupIds != null && cropGroupIds.Contains(autumnId) && cropGroupIds.Contains(springId))
+        {
+            cropGroupIds.Remove(autumnId);
+            cropGroupIds.Insert(cropGroupIds.IndexOf(springId), autumnId);
+        }
     }
 
     private async Task<(bool flowControl, IActionResult value)> BindNMaxLimitReportData(ReportViewModel model, Error? error, List<HarvestYearPlanResponse> harvestYearPlanResponse, Dictionary<string, int[]> cropGroups, Dictionary<int, int[]> idToGroup, List<CropTypeResponse> cropTypes, int cropGroup)
@@ -1557,7 +1574,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         {
             if (model == null)
             {
-                return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
         }
@@ -1620,7 +1637,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         {
             if (model == null)
             {
-                return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
 
             if (model.FarmId != null && model.Country == null)
@@ -1777,7 +1794,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -1942,7 +1959,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -2075,7 +2092,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         try
         {
@@ -2237,7 +2254,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         try
@@ -2434,7 +2451,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
 
         try
@@ -2491,11 +2508,11 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         (NutrientsLoadingFarmDetail? nutrientsLoadingFarmDetails, _) = await _reportLogic.FetchNutrientsLoadingFarmDetailsByFarmIdAndYearAsync(model.FarmId ?? 0, model.Year ?? 0);
-        if (nutrientsLoadingFarmDetails != null)
+        if (nutrientsLoadingFarmDetails != null&&nutrientsLoadingFarmDetails.IsAnyLivestockImport.HasValue && !nutrientsLoadingFarmDetails.IsAnyLivestockImport.Value && ((model.IsAnyLivestockImport.HasValue && !model.IsAnyLivestockImport.Value) || !model.IsAnyLivestockImport.HasValue))
         {
             model.IsAnyLivestockImport = nutrientsLoadingFarmDetails.IsAnyLivestockImport;
         }
@@ -2572,11 +2589,11 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         (NutrientsLoadingFarmDetail? nutrientsLoadingFarmDetails, _) = await _reportLogic.FetchNutrientsLoadingFarmDetailsByFarmIdAndYearAsync(model.FarmId ?? 0, model.Year ?? 0);
-        if (nutrientsLoadingFarmDetails != null)
+        if (nutrientsLoadingFarmDetails != null && nutrientsLoadingFarmDetails.IsAnyLivestockExport.HasValue && ((model.IsAnyLivestockExport.HasValue&&!model.IsAnyLivestockExport.Value)|| !model.IsAnyLivestockExport.HasValue))
         {
             model.IsAnyLivestockExport = nutrientsLoadingFarmDetails.IsAnyLivestockExport;
         }
@@ -2646,7 +2663,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -2736,7 +2753,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
 
         BindNMPTFarmIdAndNameForNavigation(model);
@@ -2938,7 +2955,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         try
         {
@@ -3000,7 +3017,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         try
         {
@@ -3261,7 +3278,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         var model = GetReportDataFromSession(sessionId);
         if (model == null)
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
 
         BindNMPTFarmIdAndNameForNavigation(model);
         try
@@ -3646,7 +3663,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -3955,7 +3972,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         try
         {
@@ -4027,7 +4044,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         try
         {
@@ -4072,7 +4089,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         try
@@ -4104,10 +4121,10 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
     {
         if (!string.IsNullOrWhiteSpace(i))
         {
-            HttpContext?.Session.SetObjectAsJson(_previousSessionName, model);
+            _reportLogic.SetPreviousImportExportDataToSession(model);
 
         }
-        var previousModel = HttpContext?.Session.GetObjectFromJson<ReportViewModel>(_previousSessionName);
+        var previousModel = _reportLogic.GetPreviousImportExportDataFromSession(model.SessionId);
 
         bool isDataChanged = false;
 
@@ -4250,7 +4267,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         try
@@ -4468,7 +4485,8 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
     public async Task<IActionResult> ManageImportExport(string q, string y, string r, string s, string t,Guid? sessionId)
     {
         _logger.LogTrace($"Report Controller : ManageImportExport() action called");
-        RemovePreviousSessionName();
+        
+        _reportLogic.RemovePreviousImportExportDataFromSession(sessionId);
         List<NutrientsLoadingManures> nutrientsLoadingManuresList = new List<NutrientsLoadingManures>();
         ReportViewModel model = new ReportViewModel();
         string action = string.Empty;
@@ -4535,13 +4553,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         return View(model);
     }
 
-    private void RemovePreviousSessionName()
-    {
-        if (HttpContext.Session.Keys.Contains(_previousSessionName))
-        {
-            HttpContext.Session.Remove(_previousSessionName);
-        }
-    }
+    
 
     private (bool flowControl, IActionResult? value) RedirectForImportExportIfNoRecord(List<NutrientsLoadingManures> nutrientsLoadingManuresList, ReportViewModel model, string action)
     {
@@ -4694,13 +4706,13 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         {
             if (model == null)
             {
-                return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             (List<NutrientsLoadingLiveStockViewModel> nutrientsLoadingLiveStockList, _) = await _reportLogic.FetchLivestockByFarmIdAndYear(model.FarmId.Value, model.Year ?? 0, IsScotland(model));
             ViewBag.LiveStockList = nutrientsLoadingLiveStockList;
             (NutrientsLoadingFarmDetail? nutrientsLoadingFarmDetails, _) = await _reportLogic.FetchNutrientsLoadingFarmDetailsByFarmIdAndYearAsync(model.FarmId ?? 0, model.Year ?? 0);
-            if (nutrientsLoadingFarmDetails != null)
+            if (nutrientsLoadingFarmDetails != null && nutrientsLoadingFarmDetails.IsAnyLivestockNumber.HasValue && !nutrientsLoadingFarmDetails.IsAnyLivestockNumber.Value && ((model.IsAnyLivestockNumber.HasValue && !model.IsAnyLivestockNumber.Value) || !model.IsAnyLivestockNumber.HasValue))
             {
                 model.IsAnyLivestockNumber = nutrientsLoadingFarmDetails.IsAnyLivestockNumber;
             }
@@ -4787,7 +4799,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         try
@@ -4885,7 +4897,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
         try
         {
@@ -4978,7 +4990,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
 
         try
@@ -5103,7 +5115,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
         try
         {
@@ -5270,7 +5282,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         {
             if (model == null)
             {
-                return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
             await BindNitrogenAndPhosphate(model);
@@ -5365,7 +5377,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
 
         BindNMPTFarmIdAndNameForNavigation(model);
@@ -5458,7 +5470,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
 
         BindNMPTFarmIdAndNameForNavigation(model);
@@ -5555,7 +5567,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
 
         BindNMPTFarmIdAndNameForNavigation(model);
@@ -5695,7 +5707,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
 
         BindNMPTFarmIdAndNameForNavigation(model);
@@ -5836,7 +5848,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
     private void BindViewBegForIsDataChangeLivestockCheckAnswer(ReportViewModel model)
     {
-        var previousModel = _reportLogic.GetLivestockDataFromSession(model.SessionId);
+        var previousModel = _reportLogic.GetPreviousLivestockDataFromSession(model.SessionId);
 
         bool isDataChanged = false;
 
@@ -5943,7 +5955,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
         Error? error = null;
         try
@@ -6013,7 +6025,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
             if (!string.IsNullOrWhiteSpace(livestockId))
             {
-                _reportLogic.SetLivestockDataToSession(model);
+                _reportLogic.SetPreviousLivestockDataToSession(model);
             }
             BindViewBegForIsDataChangeLivestockCheckAnswer(model);
         }
@@ -6272,7 +6284,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         _logger.LogTrace($"Report Controller : ManageLivestock() action called");
         ReportViewModel model = new ReportViewModel();
        
-        _reportLogic.RemoveLivestockDataFromSession(sessionId);
+        _reportLogic.RemovePreviousLivestockDataFromSession(sessionId);
         model.SessionId = sessionId ?? model.SessionId;
 
         if (!string.IsNullOrWhiteSpace(q))
@@ -6486,7 +6498,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId });
+            return RedirectToDashboard();
         }
         model.IsLivestockCheckAnswer = false;
         SetReportDataToSession(model);
@@ -6550,7 +6562,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -6726,7 +6738,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -6869,7 +6881,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId }  );
+            return RedirectToDashboard();
         }
 
         if (model.IsCheckAnswer)
@@ -6912,7 +6924,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -6968,7 +6980,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         {
             if (model == null)
             {
-                return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+                return RedirectToDashboard();
             }
             BindNMPTFarmIdAndNameForNavigation(model);
         }
@@ -7108,7 +7120,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new { sessionId = sessionId });
+            return RedirectToDashboard();
         }
 
         BindNMPTFarmIdAndNameForNavigation(model);
@@ -7628,7 +7640,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId});
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
 
@@ -7961,7 +7973,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId=sessionId});
+            return RedirectToDashboard();
         }
         model = BindCropTypeListForAverageYield(model);
         BindNMPTFarmIdAndNameForNavigation(model);
@@ -8059,7 +8071,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         ReportViewModel? model = GetReportDataFromSession(sessionId);
         if (model == null)
         {
-            return RedirectToAction(_farmListAction, "Farm", new {sessionId=sessionId});
+            return RedirectToDashboard();
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         //fetch data from [FarmAverageYields]
@@ -8317,7 +8329,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
     {
         ValidatePropertiesForManualNutrientValue();
         ValidateManualNutrientValuesIfNull(model);
-
+        BindNMPTFarmIdAndNameForNavigation(model);
         ValidateManualNutrientMinMaxValues(model);
         if (!ModelState.IsValid)
         {
@@ -8327,7 +8339,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         await BindNutrientValuesForDryMatterUpdate(model);
 
-        _reportLogic.SetLivestockDataToSession(model);
+        _reportLogic.SetReportDataToSession(model);
         ModelState.Clear();
         return View(_livestockManualNutrientValue, model);
     }
