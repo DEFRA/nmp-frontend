@@ -7460,13 +7460,13 @@ Regulations</value>
     <value>You can also read the FAS SRUC Technical Note TN774 on the &lt;a href="https://www.fas.scot/technical-notes/"  target="_blank"&gt;Farm Advisory Service website&lt;/a&gt;.</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentFour" xml:space="preserve">
-    <value>Finding your PSC index</value>
+    <value>Finding your PSC Index</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentFive" xml:space="preserve">
-    <value>You can check the estimated PSC index for your field on the &lt;a href="https://map.environment.gov.scot/Soil_maps/?layer=16"  target="_blank"&gt;Scottish Soils PSC map (opens in new tab)&lt;/a&gt;.</value>
+    <value>You can check the estimated PSC Index for your field on the &lt;a href="https://map.environment.gov.scot/Soil_maps/?layer=16"  target="_blank"&gt;Scottish Soils PSC map (opens in new tab)&lt;/a&gt;.</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentSix" xml:space="preserve">
-    <value>What is {0}'s PSC index?</value>
+    <value>What is {0}'s PSC Index?</value>
   </data>
   <data name="lblPhosphorusSorptionCapacityContentSeven" xml:space="preserve">
     <value>If you are unsure, use PSC Index 1.</value>
@@ -7648,10 +7648,10 @@ Regulations</value>
     <value>Forage turnips</value>
   </data>
   <data name="lblWinterOilseedRapeSpring" xml:space="preserve">
-    <value>Winter Oilseed Rape - spring nitrogen</value>
+    <value>Winter oilseed rape (spring nitrogen)</value>
   </data>
   <data name="lblWinterOilseedRapeAutumn" xml:space="preserve">
-    <value>Winter Oilseed Rape - autumn nitrogen</value>
+    <value>Winter oilseed rape (autumn nitrogen)</value>
   </data>
   <data name="lblStandardRate" xml:space="preserve">
     <value>Standard rate</value>
