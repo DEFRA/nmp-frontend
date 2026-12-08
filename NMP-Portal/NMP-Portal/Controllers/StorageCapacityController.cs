@@ -299,7 +299,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!TryGetStorageSession(sessionId, out model))
                 {
-                    return RedirectToAction(_farmList, new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
 
                 BindNMPTFarmIdAndNameForNavigation(model);
@@ -426,7 +426,7 @@ namespace NMP.Portal.Controllers
 
             }
         }
-
+        
         [HttpGet]
         public IActionResult Dimensions(Guid? sessionId)
         {
@@ -436,7 +436,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!TryGetStorageSession(sessionId, out model))
                 {
-                    return RedirectToAction(_farmList, new { sessionId = sessionId });
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
             }
@@ -848,7 +848,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!TryGetStorageSession(sessionId, out model))
                 {
-                    return RedirectToFarmList(sessionId);
+                    return RedirectToDashboard();
                 }
                 (SolidManureTypeResponse solidManureTypeResponse, Error error) = await _storageCapacityLogic.FetchSolidManureTypeById(model.StorageTypeID.Value);
                 if (error == null || string.IsNullOrWhiteSpace(error.Message))
@@ -960,7 +960,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!TryGetStorageSession(sessionId, out model))
                 {
-                    return RedirectToFarmList(sessionId);
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
             }
@@ -1048,7 +1048,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!TryGetStorageSession(sessionId, out model))
                 {
-                    return RedirectToFarmList(sessionId);
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
                 (List<BankSlopeAnglesResponse> bankSlopeAngles, Error error) = await _storageCapacityLogic.FetchBankSlopeAngles();
@@ -1273,7 +1273,7 @@ namespace NMP.Portal.Controllers
                 {
                     if (!TryGetStorageSession(sessionId, out model))
                     {
-                        return RedirectToFarmList(sessionId);
+                        return RedirectToDashboard();
                     }
                     CalculateCapacityVolumnAndSurfaceArea(model);
                 }
@@ -1560,7 +1560,7 @@ namespace NMP.Portal.Controllers
             StorageCapacityViewModel? model = null;
             if (!TryGetStorageSession(sessionId, out model))
             {
-                return RedirectToFarmList(sessionId);
+                return RedirectToDashboard();
             }
             model.IsCheckAnswer = false;
             _storageCapacityLogic.SetStorageCapacityToSession(model);
@@ -2006,7 +2006,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!TryGetStorageSession(sessionId, out model))
                 {
-                    return RedirectToFarmList(sessionId);
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
             }
@@ -2139,7 +2139,7 @@ namespace NMP.Portal.Controllers
 
             if (!TryGetStorageSession(sessionId, out _))
             {
-                return RedirectToAction(_farmList, "Farm", new { sessionId });
+                return RedirectToDashboard();
             }
 
             StorageCapacityViewModel? model = GetStorageCapacityFromSession(sessionId);
@@ -2254,7 +2254,7 @@ namespace NMP.Portal.Controllers
             {
                 if (!TryGetStorageSession(sessionId, out model))
                 {
-                    return RedirectToFarmList(sessionId);
+                    return RedirectToDashboard();
                 }
                 BindNMPTFarmIdAndNameForNavigation(model);
             }
@@ -2555,7 +2555,7 @@ namespace NMP.Portal.Controllers
         private async Task<IActionResult> HandleMaterialStatesExceptionAsync(StorageCapacityViewModel model, Exception ex, string? encryptedFarmId)
         {
             if (model == null)
-                return RedirectToAction(_farmSummaryActionName, "Farm", new { q = encryptedFarmId });
+                return RedirectToDashboard();
 
             if (model.IsStoreCapacityExist)
             {
@@ -2777,9 +2777,6 @@ namespace NMP.Portal.Controllers
             return model != null;
         }
 
-        private IActionResult RedirectToFarmList(Guid? sessionId)
-        {
-            return RedirectToAction(_farmList, "Farm", new { sessionId = sessionId });
-        }
+      
     }
 }
