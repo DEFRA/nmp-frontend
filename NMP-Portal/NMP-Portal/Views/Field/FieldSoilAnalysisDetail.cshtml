@@ -127,7 +127,7 @@
                     @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland)
                     {
                         <tr class="govuk-table__row">
-                            <td class="govuk-table__cell">@Resource.lblPhosphorusSorptionCapacity</td>
+                            <td class="govuk-table__cell">@string.Format(Resource.lblPhosphorusSorptionCapacity, Model.Name)</td>
                             <td class="govuk-table__cell">@ViewBag.PscIndexName</td>
                         </tr>
                     }
