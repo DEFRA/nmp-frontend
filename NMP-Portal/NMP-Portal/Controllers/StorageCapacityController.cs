@@ -2555,7 +2555,7 @@ namespace NMP.Portal.Controllers
         private async Task<IActionResult> HandleMaterialStatesExceptionAsync(StorageCapacityViewModel model, Exception ex, string? encryptedFarmId)
         {
             if (model == null)
-                return RedirectToDashboard();
+                return RedirectToAction(_farmSummaryActionName, "Farm", new { q = encryptedFarmId });
 
             if (model.IsStoreCapacityExist)
             {
