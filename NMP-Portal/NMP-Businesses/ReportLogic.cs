@@ -307,6 +307,11 @@ public class ReportLogic(ILogger<ReportLogic> logger, IReportService reportServi
 
         int cropType = crop.CropTypeID.Value;
 
+        if (crop.Yield <= standardYield)
+        {
+            return 0;
+        }
+
         return cropType switch
         {
             (int)NMP.Commons.Enums.CropTypes.WinterWheat => CalculateScotlandYieldAdjustment(yield, baseVal, 2),

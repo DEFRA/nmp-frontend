@@ -13324,7 +13324,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can check the estimated PSC index for your field on the &lt;a href=&quot;https://map.environment.gov.scot/Soil_maps/?layer=16&quot;  target=&quot;_blank&quot;&gt;Scottish Soils PSC map (opens in new tab)&lt;/a&gt;..
+        ///   Looks up a localized string similar to You can check the estimated PSC Index for your field on the &lt;a href=&quot;https://map.environment.gov.scot/Soil_maps/?layer=16&quot;  target=&quot;_blank&quot;&gt;Scottish Soils PSC map (opens in new tab)&lt;/a&gt;..
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentFive {
             get {
@@ -13333,7 +13333,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Finding your PSC index.
+        ///   Looks up a localized string similar to Finding your PSC Index.
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentFour {
             get {
@@ -13360,7 +13360,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is {0}&apos;s PSC index?.
+        ///   Looks up a localized string similar to What is {0}&apos;s PSC Index?.
         /// </summary>
         public static string lblPhosphorusSorptionCapacityContentSix {
             get {
@@ -21238,7 +21238,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Winter Oilseed Rape - autumn nitrogen.
+        ///   Looks up a localized string similar to Winter oilseed rape (autumn nitrogen).
         /// </summary>
         public static string lblWinterOilseedRapeAutumn {
             get {
@@ -21247,7 +21247,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Winter Oilseed Rape - spring nitrogen.
+        ///   Looks up a localized string similar to Winter oilseed rape (spring nitrogen).
         /// </summary>
         public static string lblWinterOilseedRapeSpring {
             get {
