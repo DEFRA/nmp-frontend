@@ -308,7 +308,7 @@ public class ReportLogic(ILogger<ReportLogic> logger, IReportService reportServi
 
         int cropType = crop.CropTypeID.Value;
 
-        if (crop.Yield <= standardYield)
+        if (yield <= standardYield)
         {
             return 0;
         }

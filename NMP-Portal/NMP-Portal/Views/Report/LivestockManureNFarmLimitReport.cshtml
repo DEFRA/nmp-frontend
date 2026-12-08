@@ -1094,7 +1094,8 @@ else
             @Resource.lblLivestockReportContentThirtyFive
         </h2>
         <p class="govuk-body-s">
-            @Resource.lblLivestockReportContentThirtySix
+            @(Model.FarmRB209CountryID != null && Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland ? Resource.lblLivestockReportContentThirtySixScotland : Resource.lblLivestockReportContentThirtySix)
+
         </p>
     </div>
 </div>
