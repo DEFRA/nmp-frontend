@@ -20752,7 +20752,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Which country is your Farm in?.
+        ///   Looks up a localized string similar to Which country is your farm in?.
         /// </summary>
         public static string lblWhichCountryIsYourFarmIn {
             get {
