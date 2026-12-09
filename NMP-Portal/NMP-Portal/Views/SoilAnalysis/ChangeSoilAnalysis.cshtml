@@ -25,6 +25,13 @@
     string? potassiumStatus = string.Empty;
     string? magnesiumStatus = string.Empty;
     string? ph = string.Empty;
+    var potassiumAndMagnesiumFormat = Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                              ? "{0:N1}"
+                              : "{0:N0}";
+                                
+    var phosphorusAndOrgMatterFormat = Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+            ? "{0:N2}"
+            : "{0:N0}";
 }
 
 @if (Model != null)
@@ -38,7 +45,7 @@
 
         @if (Model.SoilNutrientValueType.HasValue && Model.SoilNutrientValueType.Value == (int)NMP.Commons.Enums.SoilNutrientValueType.Index)
         {
-
+          
             phosphorusIndex = Model.PhosphorusIndex.HasValue
                      ? Model.PhosphorusIndex.ToString()
                      : Resource.lblNotSet;
@@ -60,24 +67,21 @@
         }
         else if (Model.SoilNutrientValueType.HasValue && Model.SoilNutrientValueType.Value == (int)NMP.Commons.Enums.SoilNutrientValueType.Miligram)
         {
-            var phosphorusFormat = Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
-   ? "{0:N1}"
-   : "{0:N0}";
             @if (Model.PhosphorusMethodologyID == (int)NMP.Commons.Enums.PhosphorusMethodology.Sac)
             {
                 @if ((Model.PH.HasValue) || Model.Potassium.HasValue ||Model.Phosphorus.HasValue || Model.Magnesium.HasValue)
                 {
 
                    
-                    phosphorus = ((!Model.Phosphorus.HasValue) ? Resource.lblNotEntered : string.Format(phosphorusFormat, Model.Phosphorus) + Resource.lblMg + $" ({Resource.lblStatus} {Model.PhosphorusStatus})");
-                    potassium = ((!Model.Potassium.HasValue) ? Resource.lblNotEntered : string.Format("{0:N0}", Model.Potassium) + Resource.lblMg + $" ({Resource.lblStatus} {Model.PotassiumStatus})");
-                    magnesium = ((!Model.Magnesium.HasValue) ? Resource.lblNotEntered : string.Format("{0:N0}", Model.Magnesium) + Resource.lblMg + $" ({Resource.lblStatus} {Model.MagnesiumStatus})");
+                    phosphorus = ((!Model.Phosphorus.HasValue) ? Resource.lblNotEntered : string.Format(phosphorusAndOrgMatterFormat, Model.Phosphorus) + Resource.lblMg + $" ({Resource.lblStatus} {Model.PhosphorusStatus})");
+                    potassium = ((!Model.Potassium.HasValue) ? Resource.lblNotEntered : string.Format(potassiumAndMagnesiumFormat, Model.Potassium) + Resource.lblMg + $" ({Resource.lblStatus} {Model.PotassiumStatus})");
+                    magnesium = ((!Model.Magnesium.HasValue) ? Resource.lblNotEntered : string.Format(potassiumAndMagnesiumFormat, Model.Magnesium) + Resource.lblMg + $" ({Resource.lblStatus} {Model.MagnesiumStatus})");
                 }
                 else
                 {
-                    phosphorus = ((!Model.Phosphorus.HasValue) ? Resource.lblNotSet : string.Format(phosphorusFormat, Model.Phosphorus) + Resource.lblMg + $" ({Resource.lblStatus} {Model.PhosphorusStatus})");
-                    potassium = ((!Model.Potassium.HasValue) ? Resource.lblNotSet : string.Format("{0:N0}", Model.Potassium) + Resource.lblMg + $" ({Resource.lblStatus} {Model.PotassiumStatus})");
-                    magnesium = ((!Model.Magnesium.HasValue) ? Resource.lblNotSet : string.Format("{0:N0}", Model.Magnesium) + Resource.lblMg + $" ({Resource.lblStatus} {Model.MagnesiumStatus})");
+                    phosphorus = ((!Model.Phosphorus.HasValue) ? Resource.lblNotSet : string.Format(phosphorusAndOrgMatterFormat, Model.Phosphorus) + Resource.lblMg + $" ({Resource.lblStatus} {Model.PhosphorusStatus})");
+                    potassium = ((!Model.Potassium.HasValue) ? Resource.lblNotSet : string.Format(potassiumAndMagnesiumFormat, Model.Potassium) + Resource.lblMg + $" ({Resource.lblStatus} {Model.PotassiumStatus})");
+                    magnesium = ((!Model.Magnesium.HasValue) ? Resource.lblNotSet : string.Format(potassiumAndMagnesiumFormat, Model.Magnesium) + Resource.lblMg + $" ({Resource.lblStatus} {Model.MagnesiumStatus})");
                 }
             }
             else
@@ -85,15 +89,15 @@
                 @if ((Model.PH.HasValue) || Model.Potassium.HasValue ||
                                                      Model.Phosphorus.HasValue || Model.Magnesium.HasValue)
                 {
-                    phosphorus = ((!Model.Phosphorus.HasValue) ? Resource.lblNotEntered : string.Format(phosphorusFormat, Model.Phosphorus) + Resource.lblMg + $" ({Resource.lblIndex} {Model.PhosphorusIndex})");
-                    potassium = ((!Model.Potassium.HasValue) ? Resource.lblNotEntered : string.Format("{0:N0}", Model.Potassium) + Resource.lblMg + $" ({Resource.lblIndex} {Model.PotassiumIndexValue})");
-                    magnesium = ((!Model.Magnesium.HasValue) ? Resource.lblNotEntered : string.Format("{0:N0}", Model.Magnesium) + Resource.lblMg + $" ({Resource.lblIndex} {Model.MagnesiumIndex})");
+                    phosphorus = ((!Model.Phosphorus.HasValue) ? Resource.lblNotEntered : string.Format(phosphorusAndOrgMatterFormat, Model.Phosphorus) + Resource.lblMg + $" ({Resource.lblIndex} {Model.PhosphorusIndex})");
+                    potassium = ((!Model.Potassium.HasValue) ? Resource.lblNotEntered : string.Format(potassiumAndMagnesiumFormat, Model.Potassium) + Resource.lblMg + $" ({Resource.lblIndex} {Model.PotassiumIndexValue})");
+                    magnesium = ((!Model.Magnesium.HasValue) ? Resource.lblNotEntered : string.Format(potassiumAndMagnesiumFormat, Model.Magnesium) + Resource.lblMg + $" ({Resource.lblIndex} {Model.MagnesiumIndex})");
                 }
                 else
                 {
-                    phosphorus = ((!Model.Phosphorus.HasValue) ? Resource.lblNotSet : string.Format(phosphorusFormat, Model.Phosphorus) + Resource.lblMg + $" ({Resource.lblIndex} {Model.PhosphorusIndex})");
-                    potassium = ((!Model.Potassium.HasValue) ? Resource.lblNotSet : string.Format("{0:N0}", Model.Potassium) + Resource.lblMg + $" ({Resource.lblIndex} {Model.PotassiumIndexValue})");
-                    magnesium = ((!Model.Magnesium.HasValue) ? Resource.lblNotSet : string.Format("{0:N0}", Model.Magnesium) + Resource.lblMg + $" ({Resource.lblIndex} {Model.MagnesiumIndex})");
+                    phosphorus = ((!Model.Phosphorus.HasValue) ? Resource.lblNotSet : string.Format(phosphorusAndOrgMatterFormat, Model.Phosphorus) + Resource.lblMg + $" ({Resource.lblIndex} {Model.PhosphorusIndex})");
+                    potassium = ((!Model.Potassium.HasValue) ? Resource.lblNotSet : string.Format(potassiumAndMagnesiumFormat, Model.Potassium) + Resource.lblMg + $" ({Resource.lblIndex} {Model.PotassiumIndexValue})");
+                    magnesium = ((!Model.Magnesium.HasValue) ? Resource.lblNotSet : string.Format(potassiumAndMagnesiumFormat, Model.Magnesium) + Resource.lblMg + $" ({Resource.lblIndex} {Model.MagnesiumIndex})");
                 }
             }
         }
@@ -366,7 +370,7 @@
                             @Resource.lblOrganicMatterPercentage
                         </govuk-summary-list-row-key>
                         <govuk-summary-list-row-value>
-                            @((!Model.OrganicMatterPercentage.HasValue) ? Resource.lblNotEntered : (string.Format("{0}{1}", Model.OrganicMatterPercentage, Resource.lblPercentage)))
+                            @((!Model.OrganicMatterPercentage.HasValue) ? Resource.lblNotEntered : (string.Format(phosphorusAndOrgMatterFormat, Model.OrganicMatterPercentage, Resource.lblPercentage)))
                         </govuk-summary-list-row-value>
                         <govuk-summary-list-row-actions>
                             <govuk-summary-list-row-action asp-action="SoilNutrientValue" asp-controller="SoilAnalysis" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden">@(Resource.lblMagnesiumIndex)</span></govuk-summary-list-row-action>

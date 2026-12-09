@@ -295,6 +295,13 @@
             });
             if (Model.SoilAnalyses.SoilNutrientValueType.HasValue)
             {
+                var potassiumAndMagnesiumFormat = Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                                ? "{0:N1}"
+                                : "{0:N0}";
+                                
+                var phosphorusAndOrgMatterFormat = Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                        ? "{0:N2}"
+                        : "{0:N0}";
                 if (Model.SoilAnalyses.PH != null)
                 {
                     summaryRows.Add(new SummaryListRowViewModel
@@ -306,7 +313,7 @@
                     });
                 }
                 @if (Model.SoilAnalyses.SoilNutrientValueType.Value == (int)NMP.Commons.Enums.SoilNutrientValueType.Miligram)
-                {
+                {                    
                     var phosphorusSuffix = $" ({Resource.lblIndex} {Model.SoilAnalyses.PhosphorusIndex})";
                     var potassiumSuffix = $" ({Resource.lblIndex} {Model.PotassiumIndexValue})";
                     var magnesiumSuffix = $" ({Resource.lblIndex} {Model.SoilAnalyses.MagnesiumIndex})";
@@ -337,11 +344,9 @@
                         }
                         else
                         {
-                            var format = Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
-                                ? "{0:N1}"
-                                : "{0:N0}";
+                            
 
-                            phosphorusValue = string.Format(format, Model.SoilAnalyses.Phosphorus)
+                            phosphorusValue = string.Format(phosphorusAndOrgMatterFormat, Model.SoilAnalyses.Phosphorus)
                                 + Resource.lblMg
                                 + phosphorusSuffix;
                         }
@@ -353,18 +358,18 @@
                             Value = phosphorusValue,
                             ActionName = "SoilNutrientValue",
                             ControllerName = "Field"
-                        });
+                        });                        
                         summaryRows.Add(new SummaryListRowViewModel
                         {
                             Key = Resource.lblPotassiumPerLitreOfSoil,
-                            Value = ((!Model.SoilAnalyses.Potassium.HasValue) ? Resource.lblNotSet : string.Format("{0:N0}", Model.SoilAnalyses.Potassium) + Resource.lblMg + potassiumSuffix),
+                            Value = ((!Model.SoilAnalyses.Potassium.HasValue) ? Resource.lblNotSet : string.Format(potassiumAndMagnesiumFormat, Model.SoilAnalyses.Potassium) + Resource.lblMg + potassiumSuffix),
                             ActionName = "SoilNutrientValue",
                             ControllerName = "Field"
                         });
                         summaryRows.Add(new SummaryListRowViewModel
                         {
                             Key = Resource.lblMagnesiumPerLitreOfSoil,
-                            Value = ((!Model.SoilAnalyses.Magnesium.HasValue) ? @Resource.lblNotSet : string.Format("{0:N0}", Model.SoilAnalyses.Magnesium) + Resource.lblMg + magnesiumSuffix),
+                            Value = ((!Model.SoilAnalyses.Magnesium.HasValue) ? @Resource.lblNotSet : string.Format(potassiumAndMagnesiumFormat, Model.SoilAnalyses.Magnesium) + Resource.lblMg + magnesiumSuffix),
                             ActionName = "SoilNutrientValue",
                             ControllerName = "Field"
                         });
@@ -376,15 +381,12 @@
                     {
                         @if (Model.SoilAnalyses.Phosphorus != null)
                         {
-                            var phosphorusFormat = Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
-                            ? "{0:N1}"
-                            : "{0:N0}";
                             summaryRows.Add(new SummaryListRowViewModel
                             {
                                 Key = Resource.lblPhosphorusPerLitreOfSoil,
                                 Value = ((!Model.SoilAnalyses.Phosphorus.HasValue)
                                 ? Resource.lblNotSet
-                                : string.Format(phosphorusFormat, Model.SoilAnalyses.Phosphorus) + Resource.lblMg + phosphorusSuffix),
+                                : string.Format(phosphorusAndOrgMatterFormat, Model.SoilAnalyses.Phosphorus) + Resource.lblMg + phosphorusSuffix),
                                 ActionName = "SoilNutrientValue",
                                 ControllerName = "Field"
                             });
@@ -395,7 +397,7 @@
                             summaryRows.Add(new SummaryListRowViewModel
                             {
                                 Key = Resource.lblPotassiumPerLitreOfSoil,
-                                Value = ((!Model.SoilAnalyses.Potassium.HasValue) ? Resource.lblNotSet : string.Format("{0:N0}", Model.SoilAnalyses.Potassium) + Resource.lblMg + potassiumSuffix),
+                                Value = ((!Model.SoilAnalyses.Potassium.HasValue) ? Resource.lblNotSet : string.Format(potassiumAndMagnesiumFormat, Model.SoilAnalyses.Potassium) + Resource.lblMg + potassiumSuffix),
                                 ActionName = "SoilNutrientValue",
                                 ControllerName = "Field"
                             });
@@ -405,14 +407,11 @@
                             summaryRows.Add(new SummaryListRowViewModel
                             {
                                 Key = Resource.lblMagnesiumPerLitreOfSoil,
-                                Value = ((!Model.SoilAnalyses.Magnesium.HasValue) ? @Resource.lblNotSet : string.Format("{0:N0}", Model.SoilAnalyses.Magnesium) + Resource.lblMg + magnesiumSuffix),
+                                Value = ((!Model.SoilAnalyses.Magnesium.HasValue) ? @Resource.lblNotSet : string.Format(potassiumAndMagnesiumFormat, Model.SoilAnalyses.Magnesium) + Resource.lblMg + magnesiumSuffix),
                                 ActionName = "SoilNutrientValue",
                                 ControllerName = "Field"
                             });
                         }
-
-                            
-
                     }
 
                 }
@@ -554,7 +553,7 @@
                 summaryRows.Add(new SummaryListRowViewModel
                 {
                     Key = Resource.lblOrganicMatter,
-                    Value = ((!Model.SoilAnalyses.OrganicMatterPercentage.HasValue) ? Resource.lblNotEntered : (string.Format("{0}{1}", Model.SoilAnalyses.OrganicMatterPercentage.ToString(), Resource.lblPercentage))),
+                    Value = ((!Model.SoilAnalyses.OrganicMatterPercentage.HasValue) ? Resource.lblNotEntered : (string.Format(phosphorusAndOrgMatterFormat, Model.SoilAnalyses.OrganicMatterPercentage.ToString(), Resource.lblPercentage))),
                     ActionName = "SoilNutrientValue",
                     ControllerName = "Field"
                 });

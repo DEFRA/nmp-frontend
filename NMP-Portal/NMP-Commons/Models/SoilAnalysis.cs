@@ -22,16 +22,16 @@ public class SoilAnalysis
     [Display(ResourceType = typeof(Resource), Name = nameof(Resource.lblPhosphorusIndex))]
     public int? PhosphorusIndex { get; set; }
 
-    [Range(0, 9999, ErrorMessageResourceType = typeof(Resource), ErrorMessageResourceName = nameof(Resource.MsgEnterValidValueForNutrient))]
+    [Range(typeof(decimal), "0", "9999", ErrorMessageResourceType = typeof(Resource), ErrorMessageResourceName = nameof(Resource.MsgEnterValidValueForNutrient))]
     [Display(ResourceType = typeof(Resource), Name = nameof(Resource.lblPotassiumPerLitreOfSoil))]
-    public int? Potassium { get; set; }
+    public decimal? Potassium { get; set; }
         
     [Display(ResourceType = typeof(Resource), Name = nameof(Resource.lblPotassiumIndex))]
     public int? PotassiumIndex { get; set; }
     
-    [Range(0, 9999, ErrorMessageResourceType = typeof(Resource), ErrorMessageResourceName = nameof(Resource.MsgEnterValidValueForNutrient))]
+    [Range(typeof(decimal), "0", "9999", ErrorMessageResourceType = typeof(Resource), ErrorMessageResourceName = nameof(Resource.MsgEnterValidValueForNutrient))]
     [Display(ResourceType = typeof(Resource), Name = nameof(Resource.lblMagnesiumPerLitreOfSoil))]
-    public int? Magnesium { get; set; }
+    public decimal? Magnesium { get; set; }
 
   
     [Display(ResourceType = typeof(Resource), Name = nameof(Resource.lblMagnesiumIndex))]
@@ -48,7 +48,7 @@ public class SoilAnalysis
     public string? MagnesiumStatus { get; set; }
     public string? NitrogenResidueGroup { get; set; }
    
-    public int? OrganicMatterPercentage { get; set; }
+    public decimal? OrganicMatterPercentage { get; set; }
     public string? Comments { get; set; }
     public int? PreviousID { get; set; }
     public DateTime? CreatedOn { get; set; }

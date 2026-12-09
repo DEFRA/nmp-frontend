@@ -23337,6 +23337,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter an amount between {0} and {1} with 2 decimal places..
+        /// </summary>
+        public static string MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces {
+            get {
+                return ResourceManager.GetString("MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter at least one value before continuing.
         /// </summary>
         public static string MsgEnterAnAmountForAMinimumOfOneNutrientBeforeContinuing {

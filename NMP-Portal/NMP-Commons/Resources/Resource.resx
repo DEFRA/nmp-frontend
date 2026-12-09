@@ -8808,4 +8808,7 @@ following crop year 2</value>
   <data name="lblFarmNameHintForScotland" xml:space="preserve">
     <value>If you have multiple farms/holdings, include all the farmed area under this farm.</value>
   </data>
+  <data name="MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces" xml:space="preserve">
+    <value>Enter an amount between {0} and {1} with 2 decimal places.</value>
+  </data>
 </root>
