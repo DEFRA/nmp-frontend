@@ -1027,7 +1027,18 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                                     });
             if (cropPlanForFirstCropFilter.Count > 0)
             {
-                cropPlanForFirstCropFilter = cropPlanForFirstCropFilter.DistinctBy(x => x.FieldID).ToList();
+                
+                var fieldIdsToRemove = cropPlanForFirstCropFilter
+     .GroupBy(x => x.FieldID)
+     .Where(g => g.Count(x => x.CropGroupName != model.PreviousCropGroupName) == 2)
+     .Select(g => g.Key)
+     .ToList();
+
+                cropPlanForFirstCropFilter.RemoveAll(x => fieldIdsToRemove.Contains(x.FieldID));
+
+                cropPlanForFirstCropFilter = cropPlanForFirstCropFilter
+                    .DistinctBy(x => x.FieldID)
+                    .ToList();
             }
             foreach (var cropPlans in cropPlanForFirstCropFilter)
             {
@@ -1051,7 +1062,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
     private async Task<(List<SelectListItem>, List<int>)> AddItemInSelectedListAndSecondCropList(PlanViewModel model, List<SelectListItem> selectListItem, List<int> fieldsAllowedForSecondCrop, int cropPlanCount, Crop firstCrop, Crop? crop)
     {
-        if (((cropPlanCount == 2 || crop?.CropOrder == 1) && (cropPlanCount == 2 && firstCrop.CropOrder != 1)) && firstCrop != null || firstCrop.ID == crop?.ID)
+        if (((cropPlanCount == 2 || crop?.CropOrder == 1) && (cropPlanCount == 2 && firstCrop.CropOrder != 1))|| firstCrop.ID == crop?.ID)
         {
             List<int> secondCropList = await _cropLogic.FetchSecondCropListByFirstCropId(firstCrop.CropTypeID??0, model.FarmRB209CountryID ?? 3);
             if (secondCropList.Contains(model.CropTypeID ?? 0))
