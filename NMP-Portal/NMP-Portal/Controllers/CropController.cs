@@ -1024,12 +1024,17 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                                         Value = field.ID.ToString(),
                                         Text = field.Name
                                     });
-            foreach (var cropPlans in harvestYearPlanResponse)
+            if (cropPlanForFirstCropFilter.Count > 0)
+            {
+                cropPlanForFirstCropFilter = cropPlanForFirstCropFilter.DistinctBy(x => x.FieldID).ToList();
+            }
+            foreach (var cropPlans in cropPlanForFirstCropFilter)
             {
                 List<Crop> cropsResponse = await _cropLogic.FetchCropsByFieldId(cropPlans.FieldID);
                 int cropPlanCount = cropsResponse.Count(x => x.Year == model.Year && !x.Confirm);
                 Crop? firstCrop = cropsResponse.FirstOrDefault(x => x.Year == model.Year && x.CropOrder==1);
-                if (cropPlanCount==2 && firstCrop != null)
+                Crop? crop = cropsResponse.FirstOrDefault(x => x.Year == model.Year && x.CropGroupName !=model.PreviousCropGroupName);
+                if (((cropPlanCount==2||crop?.CropOrder==1) && (cropPlanCount == 2 && firstCrop?.CropOrder != 1) )&& firstCrop != null || firstCrop?.ID == crop?.ID)
                 {
                     List<int> secondCropList = await _cropLogic.FetchSecondCropListByFirstCropId(firstCrop.CropTypeID.Value, model.FarmRB209CountryID ?? 3);
                     if (secondCropList.Contains(model.CropTypeID ?? 0))
@@ -1043,7 +1048,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                         fieldsAllowedForSecondCrop.Add(firstCrop.FieldID.Value);
                     }
                 }
-                if(cropPlanCount==1)
+                else if((cropPlanCount==1||(cropPlanCount==2&&firstCrop?.CropOrder==1))&&firstCrop?.ID!=crop?.ID)
                 {
                     var field = await _fieldLogic.FetchFieldByFieldId(firstCrop.FieldID.Value);
                     selectListItem.Add(new SelectListItem
@@ -1053,14 +1058,12 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                     });
                 }
             }
-            //var fieldIdsToRemove = harvestYearPlanResponse
-            //    .Select(x => x.FieldID)
-            //    .ToList();
-            //cropPlanForFirstCropFilter.RemoveAll(field => fieldIdsToRemove.Contains(field.FieldID));
-            
         }
-        //(List<int> fieldsAllowedForSecondCrop, List<int> fieldRemoveList) = await FetchAllowedFieldsForSecondCrop(cropPlanForFirstCropFilter, model.Year ?? 0, model.CropTypeID ?? 0, model, !string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate), model.Crops, model.FarmRB209CountryID ?? 3);
-        //selectListItem = BindSelectItemList(fieldsAllowedForSecondCrop, fieldRemoveList, selectListItem, allFields);
+        if (selectListItem.Count > 0)
+        {
+            selectListItem = selectListItem.DistinctBy(x => x.Value).ToList();
+        }
+        
         return (selectListItem, fieldsAllowedForSecondCrop);
     }
     private async Task<(List<SelectListItem>, List<int>)> FilterSelectListItemForFieldForUpdate(PlanViewModel model, List<SelectListItem> selectListItem, List<HarvestYearPlanResponse> harvestYearPlanResponse, List<HarvestYearPlanResponse> cropPlanForFirstCropFilter, List<Field> allFields)
