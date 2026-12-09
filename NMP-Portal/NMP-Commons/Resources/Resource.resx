@@ -8779,7 +8779,7 @@ following crop year 2</value>
     <value>Winter oilseed rape</value>
   </data>
   <data name="lblWhichCountryIsYourFarmIn" xml:space="preserve">
-    <value>Which country is your Farm in?</value>
+    <value>Which country is your farm in?</value>
   </data>
   <data name="lblWhichNitrateVulnerableZonesAreTheFieldsAtFieldNameInNotSet" xml:space="preserve">
     <value>Which Nitrate Vulnerable Zones (NVZ) are the fields at {0} in not set?</value>
