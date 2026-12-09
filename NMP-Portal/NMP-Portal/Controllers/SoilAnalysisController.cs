@@ -799,17 +799,17 @@ namespace NMP.Portal.Controllers
             }
         }
 
-        private void DecimalPointValidationForSoilNutrinetValues(SoilAnalysisViewModel model, string key, decimal value)
+        private void DecimalPointValidationForSoilNutrinetValues(SoilAnalysisViewModel model, string nutrientKey, decimal nutrientValue)
         {
             if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
-                            && (ModelState.ContainsKey(key) && Math.Round(value, 1) != value))
+                            && (ModelState.ContainsKey(nutrientKey) && Math.Round(nutrientValue, 1) != nutrientValue))
             {
-                ModelState.AddModelError(key, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces, 0, 9999));
+                ModelState.AddModelError(nutrientKey, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces, 0, 9999));
             }
-            else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(key) &&
-                    value % 1 != 0)
+            else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(nutrientKey) &&
+                    nutrientValue % 1 != 0)
             {
-                ModelState.AddModelError(key, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithNoDecimalPlaces, 0, 9999));
+                ModelState.AddModelError(nutrientKey, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithNoDecimalPlaces, 0, 9999));
             }
         }
         private void DecimalPointValidationForOrganicMatter(SoilAnalysisViewModel model)
@@ -832,10 +832,8 @@ namespace NMP.Portal.Controllers
 
         private void ValidateMagnesium()
         {
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid&& (ModelState.TryGetValue(_magnesiumKey, out var entry) && entry.Errors.Count > 0))
             {
-                if (ModelState.TryGetValue(_magnesiumKey, out var entry) && entry.Errors.Count > 0)
-                {
                     var errorMessage = entry.Errors[0].ErrorMessage;
 
                     if (errorMessage == string.Format(Resource.lblEnterNumericValue, entry.AttemptedValue, Resource.lblMagnesiumPerLitreOfSoil))
@@ -843,7 +841,6 @@ namespace NMP.Portal.Controllers
                         entry.Errors.Clear();
                         entry.Errors.Add(Resource.MsgEnterValidValueForNutrient);
                     }
-                }
             }
         }
 
@@ -868,10 +865,8 @@ namespace NMP.Portal.Controllers
 
         private void ValidatePotassium()
         {
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid&& (ModelState.TryGetValue(_potassiumKey, out var entry) && entry.Errors.Count > 0))
             {
-                if (ModelState.TryGetValue(_potassiumKey, out var entry) && entry.Errors.Count > 0)
-                {
                     var errorMessage = entry.Errors[0].ErrorMessage;
 
                     if (errorMessage == string.Format(Resource.lblEnterNumericValue, entry.AttemptedValue, Resource.lblPotassiumPerLitreOfSoil))
@@ -881,7 +876,7 @@ namespace NMP.Portal.Controllers
                     }
                 }
             }
-        }
+        
 
         private void ValidateModelErrorForSoilNutrientValueIndex(SoilAnalysisViewModel model)
         {
