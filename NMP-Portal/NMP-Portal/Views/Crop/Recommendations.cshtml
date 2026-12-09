@@ -170,25 +170,28 @@
                                     @if (ViewBag.CountryId == (int)NMP.Commons.Enums.FarmCountry.England)
                                     {
                                         bool isCereal = (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterWheat ||
-                                             crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterBarley ||
-                                             crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringBarley ||
-                                             crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOats ||
-                                             crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringOats);
+                                        crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterBarley ||
+                                        crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringBarley ||
+                                        crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOats ||
+                                        crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringOats);
                                         bool isOilseedRapeCrop = crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape;
-                                        <h2 class="govuk-heading-s">
-                                            @Resource.lblAboutYourNitrogenRecommendation
-                                        </h2>
-
-                                        <p class="govuk-body-m margin-bottom-forty">
-                                            @if (isCereal)
-                                            {
-                                                @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForCerealCrop, crop.CropTypeName.ToLower()))
-                                            }
-                                            else if (isOilseedRapeCrop)
-                                            {
-                                                @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForWinterOilseedRape, crop.CropTypeName.ToLower()))
-                                            }
-                                        </p>
+                                        
+                                        @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.WinterWheat || crop.CropInfo1 != (int)NMP.Commons.Enums.CropInfoOne.Milling)
+                                        {
+                                            <h2 class="govuk-heading-s">
+                                                @Resource.lblAboutYourNitrogenRecommendation
+                                            </h2>
+                                            <p class="govuk-body-m margin-bottom-forty">
+                                                @if (isCereal)
+                                                {
+                                                    @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForCerealCrop, crop.CropTypeName.ToLower()))
+                                                }
+                                                else if (isOilseedRapeCrop)
+                                                {
+                                                    @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForWinterOilseedRape, crop.CropTypeName.ToLower()))
+                                                }
+                                            </p>
+                                        }
                                     }
                                     @if (Model.RecommendationComments != null && Model.RecommendationComments.Count > 0)
                                     {
@@ -616,31 +619,31 @@
                                                 }
                                                 @if (crop.SnsAnalysisData.PercentageOfOrganicMatter != null && crop.SnsAnalysisData.PercentageOfOrganicMatter > 0)
                                                 {
-                                                    <tr class="govuk-table__row">
-                                                        <td class="govuk-table__cell">
-                                                            @Resource.lblPercentageOfOrganicMatter
-                                                        </td>
-                                                        <td class="govuk-table__cell">
-                                                            @string.Concat(crop.SnsAnalysisData.PercentageOfOrganicMatter % 1 == 0
-                                                                                                ? ((int)crop.SnsAnalysisData.PercentageOfOrganicMatter).ToString()
-                                                                                                : crop.SnsAnalysisData.PercentageOfOrganicMatter.ToString(), Resource.lblPercentage)
-                                                        </td>
-                                                    </tr>
-                                                }
+                            <tr class="govuk-table__row">
+                                <td class="govuk-table__cell">
+                                    @Resource.lblPercentageOfOrganicMatter
+                                </td>
+                                <td class="govuk-table__cell">
+                                    @string.Concat(crop.SnsAnalysisData.PercentageOfOrganicMatter % 1 == 0
+                                                                        ? ((int)crop.SnsAnalysisData.PercentageOfOrganicMatter).ToString()
+                                                                        : crop.SnsAnalysisData.PercentageOfOrganicMatter.ToString(), Resource.lblPercentage)
+                                </td>
+                            </tr>
+                                                        }
 
                                                 @if (crop.SnsAnalysisData.AdjustmentValue != null && crop.SnsAnalysisData.AdjustmentValue > 0)
                                                 {
-                                                    <tr class="govuk-table__row">
-                                                        <td class="govuk-table__cell">
-                                                            @Resource.lblPercentageOfOrganicMatter
-                                                        </td>
-                                                        <td class="govuk-table__cell">
-                                                            @string.Concat(crop.SnsAnalysisData.AdjustmentValue % 1 == 0
-                                                                                                ? ((int)crop.SnsAnalysisData.AdjustmentValue).ToString()
-                                                                                                : crop.SnsAnalysisData.AdjustmentValue.ToString(), Resource.lblKgPerHectare)
-                                                        </td>
-                                                    </tr>
-                                                }
+                            <tr class="govuk-table__row">
+                                <td class="govuk-table__cell">
+                                    @Resource.lblPercentageOfOrganicMatter
+                                </td>
+                                <td class="govuk-table__cell">
+                                    @string.Concat(crop.SnsAnalysisData.AdjustmentValue % 1 == 0
+                                                                        ? ((int)crop.SnsAnalysisData.AdjustmentValue).ToString()
+                                                                        : crop.SnsAnalysisData.AdjustmentValue.ToString(), Resource.lblKgPerHectare)
+                                </td>
+                            </tr>
+                                                        }
 
                                                 <tr class="govuk-table__row">
                                                     <td class="govuk-table__cell">
