@@ -696,29 +696,25 @@
                                         managementTableIndex++;
                                     }
                                     <p class="govuk-body-s margin-bottom-forty">@(Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland ? Resource.lblGuidanceForScotland : string.Format(Resource.lblSourceRb209, Resource.lblAHDBNutrientManagementGuideForRecommendation))</p>
-                                    @if (Model.Country == (int)NMP.Commons.Enums.FarmCountry.England)
+                                    @if (Model.Country == (int)NMP.Commons.Enums.FarmCountry.England && (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.WinterWheat || crop.CropInfo1 != (int)NMP.Commons.Enums.CropInfoOne.Milling))
                                     {
-                                        @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.WinterWheat || crop.CropInfo1 != (int)NMP.Commons.Enums.CropInfoOne.Milling)
-                                        {
-                                            <h2 class="govuk-heading-s">
-                                                @Resource.lblAboutYourNitrogenRecommendation
-                                            </h2>
-                                            <p class="govuk-body-m margin-bottom-forty">
-                                                @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterWheat ||
-                                                            crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterBarley ||
-                                                            crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringBarley ||
-                                                            crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOats ||
-                                                            crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringOats)
-                                                {
-                                                    @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForCerealCrop, crop.CropTypeName.ToLower()))
-                                                }
-                                                else if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape)
-                                                {
-                                                    @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForWinterOilseedRape, crop.CropTypeName.ToLower()))
-                                                }
-                                            </p>
-                                        }
-
+                                        <h2 class="govuk-heading-s">
+                                            @Resource.lblAboutYourNitrogenRecommendation
+                                        </h2>
+                                        <p class="govuk-body-m margin-bottom-forty">
+                                            @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterWheat ||
+                                                        crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterBarley ||
+                                                        crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringBarley ||
+                                                        crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOats ||
+                                                        crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.SpringOats)
+                                            {
+                                                @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForCerealCrop, crop.CropTypeName.ToLower()))
+                                            }
+                                            else if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape)
+                                            {
+                                                @Html.Raw(string.Format(Resource.lblAboutYourNutrientRecommendationForWinterOilseedRape, crop.CropTypeName.ToLower()))
+                                            }
+                                        </p>
                                     }
                                 </div>
                             </div>
@@ -1494,11 +1490,11 @@
                         @if (cropManagementPeriods != null)
                         {
                             @foreach (var recommendation in cropManagementPeriods
-                                                                                                                            .Select(mp => mp.Recommendation)
-                                                                                                                            .Where(recommendation =>
-                                                                                                                                recommendation != null &&
-                                                                                                                                recommendation.RecommendationComments != null &&
-                                                                                                                                recommendation.RecommendationComments.Count > 0))
+                                                                                                                                                        .Select(mp => mp.Recommendation)
+                                                                                                                                                        .Where(recommendation =>
+                                                                                                                                                            recommendation != null &&
+                                                                                                                                                            recommendation.RecommendationComments != null &&
+                                                                                                                                                            recommendation.RecommendationComments.Count > 0))
                             {
                                 @if (recommendation != null && recommendation.RecommendationComments != null && recommendation.RecommendationComments.Count > 0)
                                 {
