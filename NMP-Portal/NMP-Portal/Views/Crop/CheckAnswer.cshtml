@@ -987,47 +987,50 @@
                             }
                             else
                             {
-                                string ggcQuestion = "";
-                                <govuk-summary-list-row class=@((!Model.GrassClassQuestion.HasValue) ? "govuk-error-message" : "")>
-                                    <govuk-summary-list-row-key>
-                                        @Resource.lblDoYouWantToEnterTheSameTargetYieldForTheseFields
-                                    </govuk-summary-list-row-key>
-                                    <govuk-summary-list-row-value>
+                                @if(Model.Crops.Count > 1)
+                                {
+                                    string ggcQuestion = "";
+                                    <govuk-summary-list-row class=@((!Model.GrassClassQuestion.HasValue) ? "govuk-error-message" : "")>
+                                        <govuk-summary-list-row-key>
+                                            @Resource.lblDoYouWantToEnterTheSameTargetYieldForTheseFields
+                                        </govuk-summary-list-row-key>
+                                        <govuk-summary-list-row-value>
 
-                                        @if (Model.GrassClassQuestion == null)
-                                        {
-                                            ggcQuestion = Resource.lblNotSet;
-                                        }
-                                        else
-                                        {
-                                            if (Model.GrassClassQuestion == 1)
+                                            @if (Model.GrassClassQuestion == null)
                                             {
-                                                ggcQuestion = Resource.lblYesEnterTheSameTargetYieldForTheseFields;
+                                                ggcQuestion = Resource.lblNotSet;
                                             }
                                             else
                                             {
-                                                ggcQuestion = Resource.lblNoEnterADifferentTargetYieldForEachFields;
+                                                if (Model.GrassClassQuestion == 1)
+                                                {
+                                                    ggcQuestion = Resource.lblYesEnterTheSameTargetYieldForTheseFields;
+                                                }
+                                                else
+                                                {
+                                                    ggcQuestion = Resource.lblNoEnterADifferentTargetYieldForEachFields;
+                                                }
                                             }
-                                        }
-                                        @ggcQuestion
-                                    </govuk-summary-list-row-value>
-                                    <govuk-summary-list-row-actions>
-                                        <govuk-summary-list-row-action asp-action="GrassClass"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForField, Model.FieldName, Model.Crops[0].Year)</span></govuk-summary-list-row-action>
-                                    </govuk-summary-list-row-actions>
-                                </govuk-summary-list-row>
-
+                                            @ggcQuestion
+                                        </govuk-summary-list-row-value>
+                                        <govuk-summary-list-row-actions>
+                                            <govuk-summary-list-row-action asp-action="GrassClass" asp-controller="Crop" asp-route-sessionId="@Model?.SessionId">@Resource.lblChange <span class="govuk-visually-hidden"> @string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForField, Model.FieldName, Model.Crops[0].Year)</span></govuk-summary-list-row-action>
+                                        </govuk-summary-list-row-actions>
+                                    </govuk-summary-list-row>
+                                }
+                                
                                 @foreach (var crop in Model.Crops)
                                 {
                                     <govuk-summary-list-row class=@((!crop.Yield.HasValue) ? "govuk-error-message" : "")>
                                         <govuk-summary-list-row-key>
-                                            @(Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields ? string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForFields, Model.Crops[0].Year) : string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldFor, crop.FieldName, crop.Year))
+                                            @(Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields && Model.Crops.Count > 1 ? string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForFields, Model.Crops[0].Year) : string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldFor, crop.FieldName, crop.Year))
                                         </govuk-summary-list-row-key>
                                         <govuk-summary-list-row-value>
                                             @(crop.Yield == null ? Resource.lblNotSet : (string.Concat(Convert.ToInt32(crop.Yield).ToString(), " ", Resource.lblTonnesPerHectare)))
                                         </govuk-summary-list-row-value>
                                         <govuk-summary-list-row-actions>
 
-                                            <govuk-summary-list-row-action asp-action="DryMatterYield"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@crop.EncryptedCounter">
+                                            <govuk-summary-list-row-action asp-action=@(Model.GrassClassQuestion == 1 ? "GrassClass" :"DryMatterYield" ) asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@(Model.Crops.Count>1 ? crop.EncryptedCounter : "")">
                                                 @Resource.lblChange
                                                 <span class="govuk-visually-hidden">
                                                     @(Model.GrassClassQuestion == (int)NMP.Commons.Enums.YieldQuestion.EnterASingleFigureForAllTheseFields ? string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldForFields, Model.Crops[0].Year) : string.Format(Resource.lblWhatIsTheTotalTargetDryMatterYieldFor, crop.FieldName, crop.Year))
