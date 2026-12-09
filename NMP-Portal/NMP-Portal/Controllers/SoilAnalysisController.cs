@@ -1390,7 +1390,7 @@ namespace NMP.Portal.Controllers
                 return await ReturnViewWithMethods(model);
             }
             SoilAnalysisViewModel? soilAnalysisViewModel = _soilAnalysisLogic.GetSoilAnalysisFromSession(model.SessionId);
-            if (soilAnalysisViewModel != null && soilAnalysisViewModel.PhosphorusMethodologyID == model.PhosphorusMethodologyID)
+            if (soilAnalysisViewModel != null && soilAnalysisViewModel.PhosphorusMethodologyID == model.PhosphorusMethodologyID && !model.IsSoilAnalysesMethodChange)
             {
                 model.IsSoilAnalysesMethodChange = false;
                 _soilAnalysisLogic.SetSoilAnalysisDataToSession(model);
@@ -1398,11 +1398,14 @@ namespace NMP.Portal.Controllers
             }
             else
             {
-                model.IsSoilAnalysesMethodChange = true;
-                model.SoilNutrientValueTypeName = null;
-                ClearNutrientValues(model);
-                model.SoilNutrientValueType = null;
-                _soilAnalysisLogic.SetSoilAnalysisDataToSession(model);
+                if(!model.IsSoilAnalysesMethodChange)
+                {
+                    model.IsSoilAnalysesMethodChange = true;
+                    model.SoilNutrientValueTypeName = null;
+                    ClearNutrientValues(model);
+                    model.SoilNutrientValueType = null;
+                    _soilAnalysisLogic.SetSoilAnalysisDataToSession(model);
+                }
             }
             return HandleSoilAnalysisRedirect(model, _soilNutrientValueTypeActionName);
         }
