@@ -148,7 +148,7 @@
                     <p class="govuk-body-s">
                         @if (Model.Country != (int)NMP.Commons.Enums.FarmCountry.Wales)
                         {
-                            @string.Format("{0} {1}", string.Format(Resource.lblLivestockContentTwoForNonDerogation, ViewBag.FarmLimit), string.Format(Resource.lblLivestockReportContentThreeForDerogationOrNonDerogation, ViewBag.FarmLimitForLandOutsideNVZ))
+                            @string.Format("{0} {1}", string.Format(Resource.lblLivestockContentTwoForNonDerogation, ViewBag.FarmLimit), Resource.lblLivestockReportContentThreeForDerogationOrNonDerogation)
                         }
                         else
                         {
@@ -170,7 +170,7 @@
                     <p class="govuk-body-s">
                         @if (Model.Country != (int)NMP.Commons.Enums.FarmCountry.Wales)
                         {
-                            @string.Format("{0} {1}", string.Format(Resource.lblLivestockContentTwoForNonDerogation, ViewBag.FarmLimit), ".")
+                            @string.Format("{0} {1}", string.Format(Resource.lblLivestockContentTwoForNonDerogation, ViewBag.FarmLimit), Resource.lblLivestockReportContentThreeForDerogationOrNonDerogation)
                         }
                         else
                         {
@@ -1094,7 +1094,8 @@ else
             @Resource.lblLivestockReportContentThirtyFive
         </h2>
         <p class="govuk-body-s">
-            @Resource.lblLivestockReportContentThirtySix
+            @(Model.FarmRB209CountryID != null && Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland ? Resource.lblLivestockReportContentThirtySixScotland : Resource.lblLivestockReportContentThirtySix)
+
         </p>
     </div>
 </div>

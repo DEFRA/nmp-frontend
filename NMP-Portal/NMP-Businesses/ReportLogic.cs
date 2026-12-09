@@ -278,40 +278,29 @@ public class ReportLogic(ILogger<ReportLogic> logger, IReportService reportServi
     }
     private async Task<int> GetScotlandYieldAdjustment(Crop crop, decimal? standardYield, List<ScotlandNMaxValue>? scotlandNMaxValue, int farmId)
     {
-        if (crop.Yield == null || standardYield == null)
+        if (crop.Yield == null || standardYield == null || crop.CropTypeID == null)
             return 0;
 
+        decimal yield = crop.Yield.Value;
 
-        decimal yield = 0;
-        List<FarmAverageYields>? farmAverageYieldList = null;
-        if (scotlandNMaxValue != null && scotlandNMaxValue.Count > 0 && scotlandNMaxValue.Any(x => x.CropTypeID == crop.CropTypeID))
+        if (scotlandNMaxValue?.Any(x => x.CropTypeID == crop.CropTypeID) == true)
         {
-            (farmAverageYieldList, _) = await _farmLogic.FetchFarmAverageYieldByFarmIdAndHarvestYear(farmId, crop.Year);
-            if (farmAverageYieldList != null && farmAverageYieldList.Any(x => x.CropTypeID == crop.CropTypeID))
-            {
-                yield = farmAverageYieldList
-               .FirstOrDefault(x => x.CropTypeID == crop.CropTypeID)?
-               .AverageYield ?? 0;
+            var (farmAverageYieldList, _) = await _farmLogic.FetchFarmAverageYieldByFarmIdAndHarvestYear(farmId, crop.Year);
 
-                if (yield <= standardYield)
-                    return 0;
+            var farmAverageYield = farmAverageYieldList?
+                .FirstOrDefault(x => x.CropTypeID == crop.CropTypeID);
+
+            if (farmAverageYield != null)
+            {
+                yield = farmAverageYield.AverageYield ?? 0;
             }
         }
-        else
-        {
-            if (crop.Yield <= standardYield)
-                return 0;
-            yield = crop.Yield.Value;
-        }
+
+        if (yield <= standardYield.Value)
+            return 0;
 
         decimal baseVal = standardYield.Value;
-
         int cropType = crop.CropTypeID.Value;
-
-        if (crop.Yield <= standardYield)
-        {
-            return 0;
-        }
 
         return cropType switch
         {

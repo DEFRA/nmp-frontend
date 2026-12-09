@@ -7942,6 +7942,11 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             {
                 int? cropTypeGroupId = GetFirstCropTypeIdForYieldAdjustment(Convert.ToInt32(cropTypeId));
                 string cropGroupName = GetGroupName(Convert.ToInt32(cropTypeId), model.Country.Value);
+                // Autumn and spring winter oilseed rape are shown as one crop on the yield pages
+                if (cropGroupName == Resource.lblWinterOilseedRapeSpring)
+                {
+                    cropGroupName = Resource.lblWinterOilseedRape;
+                }
                 if (!string.IsNullOrWhiteSpace(cropGroupName) && cropTypeGroupId != null)
                 {
                     model.FarmAverageYields.Add(new FarmAverageYieldsViewModel
@@ -8060,6 +8065,10 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
         }
         model.FarmAverageYields?.RemoveAll(x => x.CropTypeID == -(int)NMP.Commons.Enums.CropTypes.WinterOilseedRape);
+        model.FarmAverageYields?
+            .Where(x => x.CropGroupName == Resource.lblWinterOilseedRapeSpring)
+            .ToList()
+            .ForEach(x => x.CropGroupName = Resource.lblWinterOilseedRape);
         return model.FarmAverageYields;
 
     }
