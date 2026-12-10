@@ -11803,15 +11803,6 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to tool launches for cross-border farms.
-        /// </summary>
-        public static string lblNMPTLiveForGeneralUse1 {
-            get {
-                return ResourceManager.GetString("lblNMPTLiveForGeneralUse1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No.
         /// </summary>
         public static string lblNo {
@@ -11943,15 +11934,6 @@ namespace NMP.Commons.Resources {
         public static string lblNonCompliance {
             get {
                 return ResourceManager.GetString("lblNonCompliance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Non-Compliance.
-        /// </summary>
-        public static string lblNonCompliance1 {
-            get {
-                return ResourceManager.GetString("lblNonCompliance1", resourceCulture);
             }
         }
         

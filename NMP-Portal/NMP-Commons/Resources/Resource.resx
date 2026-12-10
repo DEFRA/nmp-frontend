@@ -3498,9 +3498,6 @@ cubic metres per hectare  not set</value>
   <data name="lblNMPTLiveForGeneralUse" xml:space="preserve">
     <value>tool launches for cross–border farms</value>
   </data>
-  <data name="lblNMPTLiveForGeneralUse1" xml:space="preserve">
-    <value>tool launches for cross-border farms</value>
-  </data>
   <data name="lblServiceReleaseSchedule" xml:space="preserve">
     <value>Release schedule</value>
   </data>
@@ -5375,9 +5372,6 @@ cubic metres per hectare  not set</value>
   </data>
   <data name="lblNonCompliance" xml:space="preserve">
     <value>Non–Compliance</value>
-  </data>
-  <data name="lblNonCompliance1" xml:space="preserve">
-    <value>Non-Compliance</value>
   </data>
   <data name="lblLivestockReportContentFifteen" xml:space="preserve">
     <value>The information you entered does not indicate compliance. You must plan so that you do not exceed the limit.</value>
