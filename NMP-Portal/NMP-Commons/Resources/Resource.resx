@@ -8820,4 +8820,10 @@ following crop year 2</value>
   <data name="MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces" xml:space="preserve">
     <value>Enter an amount between {0} and {1} with 2 decimal places.</value>
   </data>
+  <data name="MsgValidationForFieldArea" xml:space="preserve">
+    <value>Area spread must be lower than or equal to the field's organic material spreading area.</value>
+  </data>
+  <data name="MsgValidationForFieldAreaWithFieldName" xml:space="preserve">
+    <value>Area spread must be lower than or equal to {0}'s organic material spreading area.</value>
+  </data>
 </root>

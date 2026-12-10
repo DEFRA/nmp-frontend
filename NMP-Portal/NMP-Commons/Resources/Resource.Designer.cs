@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -25691,6 +25691,24 @@ namespace NMP.Commons.Resources {
         public static string MsgValidateSoilMineralNitrogenMinMax {
             get {
                 return ResourceManager.GetString("MsgValidateSoilMineralNitrogenMinMax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area spread must be lower than or equal to the field&apos;s organic material spreading area..
+        /// </summary>
+        public static string MsgValidationForFieldArea {
+            get {
+                return ResourceManager.GetString("MsgValidationForFieldArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area spread must be lower than or equal to {0}&apos;s organic material spreading area..
+        /// </summary>
+        public static string MsgValidationForFieldAreaWithFieldName {
+            get {
+                return ResourceManager.GetString("MsgValidationForFieldAreaWithFieldName", resourceCulture);
             }
         }
         
