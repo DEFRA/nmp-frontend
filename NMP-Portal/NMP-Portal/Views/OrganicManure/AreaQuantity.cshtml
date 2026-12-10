@@ -25,7 +25,7 @@
                     <govuk-error-summary-item>@TempData["AreaAndQuantityError"]</govuk-error-summary-item>
                 </govuk-error-summary>
             }
-
+         
             @await Html.PartialAsync("~/Views/OrganicManure/_OrganicManureWizardHiddenFields.cshtml", Model)
             @await Html.PartialAsync("~/Views/OrganicManure/_ApplicationRateWarningPartial.cshtml", Model)
             

@@ -133,7 +133,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cross-Site Request Forgery token used for CRSF protection.
+        ///   Looks up a localized string similar to Cross–Site Request Forgery token used for CRSF protection.
         /// </summary>
         public static string ContentCrossSiteRequestForgeryToken {
             get {
@@ -170,7 +170,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to email &lt;a href=&quot;mailto:helpdesk@rsk-bsl.co.uk&quot;&gt;helpdesk@rsk-bsl.co.uk&lt;/a&gt;, or
+        ///   Looks up a localized string similar to email &lt;a href=&quot;mailto:helpdesk@rsk-bsl.co.uk&quot;&gt;helpdesk@rsk–bsl.co.uk&lt;/a&gt;, or
         ///.
         /// </summary>
         public static string ContentGettingHelp2 {
@@ -342,7 +342,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Do you want to use existing farm and field details from NMPT-GB?.
+        ///   Looks up a localized string similar to Do you want to use existing farm and field details from NMPT–GB?.
         /// </summary>
         public static string CopyExistingFarmAndFieldDetailsContent1 {
             get {
@@ -351,7 +351,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can start with rainfall, field and soil details from an existing farm and one of its fields saved in NMPT-GB. You can change any of these details just for this estimate..
+        ///   Looks up a localized string similar to You can start with rainfall, field and soil details from an existing farm and one of its fields saved in NMPT–GB. You can change any of these details just for this estimate..
         /// </summary>
         public static string CopyExistingFarmAndFieldDetailsContent2 {
             get {
@@ -828,7 +828,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This tool was developed by the Department for Environment, Food and Rural Affairs (Defra), the Scottish Government (SG), the Agricultural and Horticultural Development Board (AHDB), ADAS, RSK-BSL and SAC (‘Defra and partners’). Nutrient recommendations are derived from the AHDB Nutrient Management Application Programming Interface (API) and are based on recommendations in the FAS SRUC Technical Notes..
+        ///   Looks up a localized string similar to This tool was developed by the Department for Environment, Food and Rural Affairs (Defra), the Scottish Government (SG), the Agricultural and Horticultural Development Board (AHDB), ADAS, RSK–BSL and SAC (‘Defra and partners’). Nutrient recommendations are derived from the AHDB Nutrient Management Application Programming Interface (API) and are based on recommendations in the FAS SRUC Technical Notes..
         /// </summary>
         public static string lblAboutRecommendationForScotlandContent1 {
             get {
@@ -837,7 +837,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This tool was developed by the Department for Environment, Food and Rural Affairs (Defra), the Scottish Government (SG), the Agricultural and Horticultural Development Board (AHDB), ADAS, RSK-BSL and SAC (‘Defra and partners’)..
+        ///   Looks up a localized string similar to This tool was developed by the Department for Environment, Food and Rural Affairs (Defra), the Scottish Government (SG), the Agricultural and Horticultural Development Board (AHDB), ADAS, RSK–BSL and SAC (‘Defra and partners’)..
         /// </summary>
         public static string lblAboutRecommendationForScotlandContent1New {
             get {
@@ -900,7 +900,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Users are responsible for the accuracy of their own data and the application of guidance provided. This tool, including the information contained in or omitted from it, should not be relied upon as the sole source of nutrient management guidance. Always consider local conditions and take appropriate measures to mitigate run-off and nutrient leaching. Where necessary consult a FACTS Qualified Adviser before making nutrient management decisions..
+        ///   Looks up a localized string similar to Users are responsible for the accuracy of their own data and the application of guidance provided. This tool, including the information contained in or omitted from it, should not be relied upon as the sole source of nutrient management guidance. Always consider local conditions and take appropriate measures to mitigate run–off and nutrient leaching. Where necessary consult a FACTS Qualified Adviser before making nutrient management decisions..
         /// </summary>
         public static string lblAboutRecommendationGuidenceAdviceContent3 {
             get {
@@ -909,7 +909,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to NMPT-GB (‘this tool’) was developed by Department for Environment, Food &amp; Rural Affairs (Defra), ADAS and RSK Business Solutions (‘Defra and partners’). Nutrient recommendations are derived from RB209 Application Programming Interface (API); the Nutrient Management Guide (RB209) is the intellectual property of the Agriculture and Horticulture Development Board (AHDB)..
+        ///   Looks up a localized string similar to NMPT–GB (‘this tool’) was developed by Department for Environment, Food &amp; Rural Affairs (Defra), ADAS and RSK Business Solutions (‘Defra and partners’). Nutrient recommendations are derived from RB209 Application Programming Interface (API); the Nutrient Management Guide (RB209) is the intellectual property of the Agriculture and Horticulture Development Board (AHDB)..
         /// </summary>
         public static string lblAboutRecommendationGuidenceAdviceContentForEnglandAndWales1 {
             get {
@@ -918,7 +918,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to NMPT-GB (‘this tool’) was developed by Department for Environment, Food &amp;amp; Rural Affairs (Defra), ADAS and RSK Business Solutions (‘Defra and partners’)..
+        ///   Looks up a localized string similar to NMPT–GB (‘this tool’) was developed by Department for Environment, Food &amp;amp; Rural Affairs (Defra), ADAS and RSK Business Solutions (‘Defra and partners’)..
         /// </summary>
         public static string lblAboutRecommendationGuidenceAdviceContentForEnglandAndWales1New {
             get {
@@ -954,7 +954,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to About the Nutrient Management Planning Tool GB (NMPT-GB).
+        ///   Looks up a localized string similar to About the Nutrient Management Planning Tool GB (NMPT–GB).
         /// </summary>
         public static string lblAboutTheNutrientManagementPlanningToolGB {
             get {
@@ -981,7 +981,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to field information: size, cropped area and manure non-spreading area.
+        ///   Looks up a localized string similar to field information: size, cropped area and manure non–spreading area.
         /// </summary>
         public static string lblAboutTheNutrientManagementPlanningToolGBLine3 {
             get {
@@ -1080,7 +1080,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This accessibility statement applies to this tool, the Nutrient Management Planning Tool GB (NMPT-GB)..
+        ///   Looks up a localized string similar to This accessibility statement applies to this tool, the Nutrient Management Planning Tool GB (NMPT–GB)..
         /// </summary>
         public static string lblAccessibilityStatementLine1 {
             get {
@@ -2205,7 +2205,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ammonium-N​.
+        ///   Looks up a localized string similar to Ammonium–N​.
         /// </summary>
         public static string lblAmmoniumHypenN {
             get {
@@ -2223,7 +2223,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ammonium-N.
+        ///   Looks up a localized string similar to ammonium–N.
         /// </summary>
         public static string lblAmmoniumNForErrorMsg {
             get {
@@ -6032,7 +6032,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Estimate the nutrient supply from and potential financial value of organic materials using MANNER-NPK..
+        ///   Looks up a localized string similar to Estimate the nutrient supply from and potential financial value of organic materials using MANNER–NPK..
         /// </summary>
         public static string lblEstimateTheNutrientSupplyAndPotentialFinancialValue {
             get {
@@ -6284,7 +6284,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The N-max limit is  based on standard yield values for these crops:.
+        ///   Looks up a localized string similar to The N–max limit is  based on standard yield values for these crops:.
         /// </summary>
         public static string lblFarmAverageYieldAdjustmentContentOne {
             get {
@@ -6320,7 +6320,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can adjust the N-max limit for these crops by entering a farm average yield, if you have one..
+        ///   Looks up a localized string similar to You can adjust the N–max limit for these crops by entering a farm average yield, if you have one..
         /// </summary>
         public static string lblFarmAverageYieldAdjustmentContentTwo {
             get {
@@ -7248,7 +7248,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For earth-banked lagoons, you must keep a minimum of 75cm of freeboard..
+        ///   Looks up a localized string similar to For earth–banked lagoons, you must keep a minimum of 75cm of freeboard..
         /// </summary>
         public static string lblForEarthBankedLagoonsYouMustKeep {
             get {
@@ -7311,7 +7311,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For non-grazing livestock manure.
+        ///   Looks up a localized string similar to For non–grazing livestock manure.
         /// </summary>
         public static string lblForNonGrazingLivestockManure {
             get {
@@ -7734,7 +7734,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER–NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblGuidanceForScotland {
             get {
@@ -7878,7 +7878,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can email the helpdesk at &lt;a  href=&quot;mailto:helpdesk@rsk-bsl.co.uk&quot;&gt;helpdesk@rsk-bsl.co.uk&lt;/a&gt; or call 0845 646 2469 if you have any questions about the recommendations or reports provided by NMPT-GB..
+        ///   Looks up a localized string similar to You can email the helpdesk at &lt;a  href=&quot;mailto:helpdesk@rsk-bsl.co.uk&quot;&gt;helpdesk@rsk–bsl.co.uk&lt;/a&gt; or call 0845 646 2469 if you have any questions about the recommendations or reports provided by NMPT–GB..
         /// </summary>
         public static string lblHelp_with_the_service_recommendations_line1 {
             get {
@@ -8517,7 +8517,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -.
+        ///   Looks up a localized string similar to –.
         /// </summary>
         public static string lblHyphen {
             get {
@@ -8571,7 +8571,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to If you want to plan applications of organic materials with applications of fertiliser nutrients as part of a nutrient management plan, you should use NMPT-GB..
+        ///   Looks up a localized string similar to If you want to plan applications of organic materials with applications of fertiliser nutrients as part of a nutrient management plan, you should use NMPT–GB..
         /// </summary>
         public static string lblIfYouWantToPlanApplicationsOfOrganicMaterialsWithApplications {
             get {
@@ -8742,7 +8742,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Including N-max, livestock manure nitrogen (N) farm limit, and existing manure storage capacity reports.
+        ///   Looks up a localized string similar to Including N–max, livestock manure nitrogen (N) farm limit, and existing manure storage capacity reports.
         /// </summary>
         public static string lblIncludesNmaxLivestockManureNitrogen {
             get {
@@ -8751,7 +8751,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Including N-max, livestock manure nitrogen (N) farm limit, and organic manure storage reports.
+        ///   Looks up a localized string similar to Including N–max, livestock manure nitrogen (N) farm limit, and organic manure storage reports.
         /// </summary>
         public static string lblIncludingNMaxHint {
             get {
@@ -9030,7 +9030,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Is the soil a potash-releasing clay?.
+        ///   Looks up a localized string similar to Is the soil a potash–releasing clay?.
         /// </summary>
         public static string lblIsSoilPostashReleasingClay {
             get {
@@ -9913,7 +9913,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Home-produced livestock manures.
+        ///   Looks up a localized string similar to Home–produced livestock manures.
         /// </summary>
         public static string lblLivestockReportContentEleven {
             get {
@@ -9967,7 +9967,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Non-grazing livestock total phosphate (P2O5).
+        ///   Looks up a localized string similar to Non–grazing livestock total phosphate (P2O5).
         /// </summary>
         public static string lblLivestockReportContentFourtyOne {
             get {
@@ -10030,7 +10030,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Home-produced manures from any cattle, sheep, deer, goats, or horses, regardless of whether the animals are housed or not..
+        ///   Looks up a localized string similar to Home–produced manures from any cattle, sheep, deer, goats, or horses, regardless of whether the animals are housed or not..
         /// </summary>
         public static string lblLivestockReportContentSixteen {
             get {
@@ -10057,7 +10057,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Non-grazing livestock manure total nitrogen (N) and phosphate (P2O5) production.
+        ///   Looks up a localized string similar to Non–grazing livestock manure total nitrogen (N) and phosphate (P2O5) production.
         /// </summary>
         public static string lblLivestockReportContentThirty {
             get {
@@ -10093,7 +10093,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Non-grazing livestock total nitrogen (N).
+        ///   Looks up a localized string similar to Non–grazing livestock total nitrogen (N).
         /// </summary>
         public static string lblLivestockReportContentThirtyNine {
             get {
@@ -10174,7 +10174,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Non-grazing livestock manure total nitrogen (N).
+        ///   Looks up a localized string similar to Non–grazing livestock manure total nitrogen (N).
         /// </summary>
         public static string lblLivestockReportContenttwenty {
             get {
@@ -10183,7 +10183,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Home-produced manures from any pigs, poultry, or veal calves, regardless of whether the animals are housed or not..
+        ///   Looks up a localized string similar to Home–produced manures from any pigs, poultry, or veal calves, regardless of whether the animals are housed or not..
         /// </summary>
         public static string lblLivestockReportContentTwentyEight {
             get {
@@ -10210,7 +10210,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Home-produced manures from any cattle (excluding veal calves), sheep, deer, goats, or horses, regardless of whether the animals are housed or not..
+        ///   Looks up a localized string similar to Home–produced manures from any cattle (excluding veal calves), sheep, deer, goats, or horses, regardless of whether the animals are housed or not..
         /// </summary>
         public static string lblLivestockReportContentTwentyNine {
             get {
@@ -10219,7 +10219,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Home-produced manures from any pigs or poultry, regardless of whether the animals are housed or not..
+        ///   Looks up a localized string similar to Home–produced manures from any pigs or poultry, regardless of whether the animals are housed or not..
         /// </summary>
         public static string lblLivestockReportContentTwentyOne {
             get {
@@ -10264,7 +10264,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This assessment is based on the derogated NVZ livestock manure nitrogen (N) farm limit of {0}kg of nitrogen (N) per hectare for grazing livestock, {1}kg of nitrogen (N) per hectare for non-grazing livestock.
+        ///   Looks up a localized string similar to This assessment is based on the derogated NVZ livestock manure nitrogen (N) farm limit of {0}kg of nitrogen (N) per hectare for grazing livestock, {1}kg of nitrogen (N) per hectare for non–grazing livestock.
         /// </summary>
         public static string lblLivestockReportContentTwoForDerogation {
             get {
@@ -10291,7 +10291,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Lost ammonia-N.
+        ///   Looks up a localized string similar to Lost ammonia–N.
         /// </summary>
         public static string lblLostAmmoniaN {
             get {
@@ -10300,7 +10300,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Lost denitrified-N.
+        ///   Looks up a localized string similar to Lost denitrified–N.
         /// </summary>
         public static string lblLostDenitrifiedN {
             get {
@@ -10309,7 +10309,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Lost nitrate-N.
+        ///   Looks up a localized string similar to Lost nitrate–N.
         /// </summary>
         public static string lblLostNitrateN {
             get {
@@ -10489,7 +10489,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MANNER-NPK (&apos;this tool&apos;) was developed by Department for Environment, Food &amp; Rural Affairs (Defra), ADAS and RSK Business Solutions (&apos;Defra and partners&apos;)..
+        ///   Looks up a localized string similar to MANNER–NPK (&apos;this tool&apos;) was developed by Department for Environment, Food &amp; Rural Affairs (Defra), ADAS and RSK Business Solutions (&apos;Defra and partners&apos;)..
         /// </summary>
         public static string lblMannerAboutRecommendationContentOne {
             get {
@@ -10624,7 +10624,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This tool will provide you with an estimate of crop available nutrient supply from applications of organic materials to a single field. If you want to plan applications of organic materials with applications of fertiliser nutrients as part of a nutrient management plan, you should use NMPT-GB..
+        ///   Looks up a localized string similar to This tool will provide you with an estimate of crop available nutrient supply from applications of organic materials to a single field. If you want to plan applications of organic materials with applications of fertiliser nutrients as part of a nutrient management plan, you should use NMPT–GB..
         /// </summary>
         public static string lblMannerEstimateAboutPageContent20 {
             get {
@@ -10696,7 +10696,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MANNER-NPK (Manure Nitrogen Evaluation Routine) estimates the nutrient supply from applications of organic materials..
+        ///   Looks up a localized string similar to MANNER–NPK (Manure Nitrogen Evaluation Routine) estimates the nutrient supply from applications of organic materials..
         /// </summary>
         public static string lblMannerEstimateContent2 {
             get {
@@ -10741,7 +10741,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to (Manner-NPK).
+        ///   Looks up a localized string similar to (Manner–NPK).
         /// </summary>
         public static string lblMannerNPK {
             get {
@@ -10750,7 +10750,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MANNER-NPK.
+        ///   Looks up a localized string similar to MANNER–NPK.
         /// </summary>
         public static string lblMannerNpkForHomePage {
             get {
@@ -10759,7 +10759,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MANNER-NPK results.
+        ///   Looks up a localized string similar to MANNER–NPK results.
         /// </summary>
         public static string lblMannerNPKResults {
             get {
@@ -10858,7 +10858,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manure non-spreading area (optional).
+        ///   Looks up a localized string similar to Manure non–spreading area (optional).
         /// </summary>
         public static string lblManureNonSpreadingArea {
             get {
@@ -10867,7 +10867,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manure non-spreading area.
+        ///   Looks up a localized string similar to Manure non–spreading area.
         /// </summary>
         public static string lblManureNonSpreadingAreaForCheckAnswere {
             get {
@@ -11326,7 +11326,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to If you wish to take your farm data and plans from the testing version to the live version, please email our team at &lt;a href=&quot;mailto:helpdesk@rsk-bsl.co.uk&quot;&gt;helpdesk@rsk-bsl.co.uk&lt;/a&gt;..
+        ///   Looks up a localized string similar to If you wish to take your farm data and plans from the testing version to the live version, please email our team at &lt;a href=&quot;mailto:helpdesk@rsk-bsl.co.uk&quot;&gt;helpdesk@rsk–bsl.co.uk&lt;/a&gt;..
         /// </summary>
         public static string lblMovingDataToLive_line1 {
             get {
@@ -11416,7 +11416,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Next year - {0}.
+        ///   Looks up a localized string similar to Next year – {0}.
         /// </summary>
         public static string lblNextYearForReport {
             get {
@@ -11452,7 +11452,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nitrate-N.
+        ///   Looks up a localized string similar to Nitrate–N.
         /// </summary>
         public static string lblNitrate {
             get {
@@ -11461,7 +11461,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to nitrate-N.
+        ///   Looks up a localized string similar to nitrate–N.
         /// </summary>
         public static string lblNitrateForErrorMsg {
             get {
@@ -11470,7 +11470,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nitrate-N​.
+        ///   Looks up a localized string similar to Nitrate–N​.
         /// </summary>
         public static string lblNitrateHypenN {
             get {
@@ -11695,7 +11695,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to N-max.
+        ///   Looks up a localized string similar to N–max.
         /// </summary>
         public static string lblNMax {
             get {
@@ -11704,7 +11704,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to N-max compliant.
+        ///   Looks up a localized string similar to N–max compliant.
         /// </summary>
         public static string lblNmaxCompliant {
             get {
@@ -11740,7 +11740,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to N-max report for {0}.
+        ///   Looks up a localized string similar to N–max report for {0}.
         /// </summary>
         public static string lblNMaxLimitsForFarm {
             get {
@@ -11749,7 +11749,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to N-max limits {0}.
+        ///   Looks up a localized string similar to N–max limits {0}.
         /// </summary>
         public static string lblNMaxLimitsForYear {
             get {
@@ -11758,7 +11758,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This application may take you over the N-max limit for this crop.
+        ///   Looks up a localized string similar to This application may take you over the N–max limit for this crop.
         /// </summary>
         public static string lblNMaxLimitTitle {
             get {
@@ -11767,7 +11767,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to N-max report.
+        ///   Looks up a localized string similar to N–max report.
         /// </summary>
         public static string lblNMaxReport {
             get {
@@ -11785,7 +11785,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to To comply with the {0} limit for each crop type the total nitrogen (N) applied in fertiliser and crop-available nitrogen from organic manures must not be greater than the adjusted {1} limit..
+        ///   Looks up a localized string similar to To comply with the {0} limit for each crop type the total nitrogen (N) applied in fertiliser and crop–available nitrogen from organic manures must not be greater than the adjusted {1} limit..
         /// </summary>
         public static string lblNMaxReportSummaryContent {
             get {
@@ -11794,7 +11794,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to tool launches for cross-border farms.
+        ///   Looks up a localized string similar to tool launches for cross–border farms.
         /// </summary>
         public static string lblNMPTLiveForGeneralUse {
             get {
@@ -11911,7 +11911,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Non-accessible content.
+        ///   Looks up a localized string similar to Non–accessible content.
         /// </summary>
         public static string lblNonAccessibleContent {
             get {
@@ -11920,7 +11920,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Non-Compliance.
+        ///   Looks up a localized string similar to Non–Compliance.
         /// </summary>
         public static string lblNonCompliance {
             get {
@@ -12181,7 +12181,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nutrient management planning (NMPT-GB).
+        ///   Looks up a localized string similar to Nutrient management planning (NMPT–GB).
         /// </summary>
         public static string lblNutrientManagementPlanningNMPT {
             get {
@@ -12244,7 +12244,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Current nutrient recommendations are based on the most up-to-date soil analysis entered..
+        ///   Looks up a localized string similar to Current nutrient recommendations are based on the most up–to–date soil analysis entered..
         /// </summary>
         public static string lblNutrientRecommendationsWillBeBasedOnTheLatest {
             get {
@@ -12298,7 +12298,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nutrient supply estimates from organic materials (MANNER-NPK).
+        ///   Looks up a localized string similar to Nutrient supply estimates from organic materials (MANNER–NPK).
         /// </summary>
         public static string lblNutrientSupplyEstimatesFromOrganicMaterials {
             get {
@@ -12307,7 +12307,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nutrient supply estimates (MANNER-NPK).
+        ///   Looks up a localized string similar to Nutrient supply estimates (MANNER–NPK).
         /// </summary>
         public static string lblNutrientSupplyEstimatesMannerNpk {
             get {
@@ -12424,7 +12424,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to NVZ compliance, warning messages and N-max calculations suitable for Scottish regulations.
+        ///   Looks up a localized string similar to NVZ compliance, warning messages and N–max calculations suitable for Scottish regulations.
         /// </summary>
         public static string lblNVZComplianceWarningMessages {
             get {
@@ -12973,7 +12973,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} - NMPTGB - GOV.UK.
+        ///   Looks up a localized string similar to {0} – NMPTGB – GOV.UK.
         /// </summary>
         public static string lblPageTitleTemplate {
             get {
@@ -14314,7 +14314,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Recommendations {0} - {1}.
+        ///   Looks up a localized string similar to Recommendations {0} – {1}.
         /// </summary>
         public static string lblRecommendationsForGrass {
             get {
@@ -14323,7 +14323,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Recommendations 1 - {0}.
+        ///   Looks up a localized string similar to Recommendations 1 – {0}.
         /// </summary>
         public static string lblRecommendationsOneWithGrass {
             get {
@@ -14404,7 +14404,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can use the recommendations and outputs from NMPT-GB to demonstrate compliance with environmental regulations. This tool will warn you if you enter field or nutrient management information that will breach rules relating to inorganic fertilisers, organic manures or other materials containing nitrogen..
+        ///   Looks up a localized string similar to You can use the recommendations and outputs from NMPT–GB to demonstrate compliance with environmental regulations. This tool will warn you if you enter field or nutrient management information that will breach rules relating to inorganic fertilisers, organic manures or other materials containing nitrogen..
         /// </summary>
         public static string lblRegulations_line1 {
             get {
@@ -14503,7 +14503,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to N-max report.
+        ///   Looks up a localized string similar to N–max report.
         /// </summary>
         public static string lblReleaseScheduleContentSeventeen {
             get {
@@ -14521,7 +14521,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sept 2026 &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Standalone MANNER-NPK calculator.
+        ///   Looks up a localized string similar to Sept 2026 &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Standalone MANNER–NPK calculator.
         /// </summary>
         public static string lblReleaseScheduleContentTen {
             get {
@@ -14557,7 +14557,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Standalone MANNER-NPK calculator.
+        ///   Looks up a localized string similar to Standalone MANNER–NPK calculator.
         /// </summary>
         public static string lblReleaseScheduleContentTwentyOne {
             get {
@@ -14755,7 +14755,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} - {1} - Updated {2}.
+        ///   Looks up a localized string similar to {0} – {1} – Updated {2}.
         /// </summary>
         public static string lblRemoveEstimationNames {
             get {
@@ -14782,7 +14782,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} - Updated {1}.
+        ///   Looks up a localized string similar to {0} – Updated {1}.
         /// </summary>
         public static string lblRemoveMannerFarm {
             get {
@@ -14944,7 +14944,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please report this error to &lt;a href=&quot;mailto:helpdesk@rsk-bsl.co.uk&quot;&gt;helpdesk@rsk-bsl.co.uk&lt;/a&gt; include what you were trying to do and the status code : {0}.
+        ///   Looks up a localized string similar to Please report this error to &lt;a href=&quot;mailto:helpdesk@rsk-bsl.co.uk&quot;&gt;helpdesk@rsk–bsl.co.uk&lt;/a&gt; include what you were trying to do and the status code : {0}.
         /// </summary>
         public static string lblReportError {
             get {
@@ -15097,7 +15097,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Scotland - &lt;a target=&quot;_blank&quot; href=&quot;https://www.fas.scot/technical-notes/#fertiliser&quot;&gt;Scotland Rural College (SRUC) Technical Notes&lt;/a&gt;. (opens in a new window), part of the Scottish Government&apos;s Farm Advisory Service.
+        ///   Looks up a localized string similar to Scotland – &lt;a target=&quot;_blank&quot; href=&quot;https://www.fas.scot/technical-notes/#fertiliser&quot;&gt;Scotland Rural College (SRUC) Technical Notes&lt;/a&gt;. (opens in a new window), part of the Scottish Government&apos;s Farm Advisory Service.
         /// </summary>
         public static string lblScotlandRecommendationTool {
             get {
@@ -15682,7 +15682,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You will be asked to enter the data from your analysis as you progress through NMPT-GB, in order to create your nutrient management plan..
+        ///   Looks up a localized string similar to You will be asked to enter the data from your analysis as you progress through NMPT–GB, in order to create your nutrient management plan..
         /// </summary>
         public static string lblSoil_Analysis_line3 {
             get {
@@ -16267,7 +16267,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is from the {0}. Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the {0}. Nutrient supply from manures is calculated using MANNER–NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblSourceRb209 {
             get {
@@ -16276,7 +16276,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is from the AHDB Nutrient Management Guide (RB209). Nutrient supply from manures is calculated using MANNER-NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the AHDB Nutrient Management Guide (RB209). Nutrient supply from manures is calculated using MANNER–NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblSourceRB209ForEngland {
             get {
@@ -16690,7 +16690,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Summer or autumn sown (July to mid-October).
+        ///   Looks up a localized string similar to Summer or autumn sown (July to mid–October).
         /// </summary>
         public static string lblSummerOrAutumnSown {
             get {
@@ -17042,7 +17042,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to There is no non-grazing
+        ///   Looks up a localized string similar to There is no non–grazing
         ///livestock manure..
         /// </summary>
         public static string lblThereAreNoNonGrazingOfLivestockManure {
@@ -17142,7 +17142,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select one option. These are the {0} from MANNER-NPK..
+        ///   Looks up a localized string similar to Select one option. These are the {0} from MANNER–NPK..
         /// </summary>
         public static string lblTheseOptionsComeFromMannerNpk {
             get {
@@ -17196,7 +17196,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The tool uses the MANNER-NPK model to estimate the crop available nutrient supply from applications of organic materials. You can use the MANNER-NPK tool if you only want to review the crop available nutrient supply from applications of organic materials..
+        ///   Looks up a localized string similar to The tool uses the MANNER–NPK model to estimate the crop available nutrient supply from applications of organic materials. You can use the MANNER–NPK tool if you only want to review the crop available nutrient supply from applications of organic materials..
         /// </summary>
         public static string lblTheToolUsesTheMannerNpkModelToEstimateTheCropAvailable {
             get {
@@ -18789,7 +18789,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This is a free tool, provided by Defra, to help farmers, land managers and advisers plan and manage nutrient applications. It provides guidance only - there is no legal requirement to use it..
+        ///   Looks up a localized string similar to This is a free tool, provided by Defra, to help farmers, land managers and advisers plan and manage nutrient applications. It provides guidance only – there is no legal requirement to use it..
         /// </summary>
         public static string lblUseThisServiceToPlan {
             get {
@@ -18969,7 +18969,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to These values are taken from the MANNER-NPK..
+        ///   Looks up a localized string similar to These values are taken from the MANNER–NPK..
         /// </summary>
         public static string lblValuesAreSourcedFromManner {
             get {
@@ -21616,7 +21616,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can change this later. If you choose to enter a yield value, it will be used for record-keeping purposes only..
+        ///   Looks up a localized string similar to You can change this later. If you choose to enter a yield value, it will be used for record–keeping purposes only..
         /// </summary>
         public static string lblYouCanChangeThisLaterIfYouChooseToEnter {
             get {
@@ -22309,7 +22309,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Nitrate Vulnerable Zone (NVZ) rules state that the closed period for {0} planted on non-organic farms {1} on {2} soil is {3}..
+        ///   Looks up a localized string similar to The Nitrate Vulnerable Zone (NVZ) rules state that the closed period for {0} planted on non–organic farms {1} on {2} soil is {3}..
         /// </summary>
         public static string MsgApplicationDateEnteredIsInsideClosedPeriodDetail {
             get {
@@ -22327,7 +22327,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Water Resources (Control of Agricultural Pollution)  Regulations 2021 (Wales) state that the closed period for {0} planted on non-organic farms {1} on {2} soil is {3}..
+        ///   Looks up a localized string similar to The Water Resources (Control of Agricultural Pollution)  Regulations 2021 (Wales) state that the closed period for {0} planted on non–organic farms {1} on {2} soil is {3}..
         /// </summary>
         public static string MsgApplicationDateEnteredIsInsideClosedPeriodDetailWales {
             get {
@@ -22345,7 +22345,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter an Application Date between 01-Aug-{0} and 31-July-{1}..
+        ///   Looks up a localized string similar to Enter an Application Date between 01–Aug–{0} and 31–July–{1}..
         /// </summary>
         public static string MsgApplicationDateHarvestYearValidation {
             get {
@@ -22725,7 +22725,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Closed spreading period - application after 31 October.
+        ///   Looks up a localized string similar to Closed spreading period – application after 31 October.
         /// </summary>
         public static string MsgClosedSpreadingPeriodApplicationAfter31October {
             get {
@@ -22788,7 +22788,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This application may take you over the maximum nitrogen rate limit (N-max) for this crop.
+        ///   Looks up a localized string similar to This application may take you over the maximum nitrogen rate limit (N–max) for this crop.
         /// </summary>
         public static string MsgCropNmaxLimitWarningHeadingEngland {
             get {
@@ -22815,7 +22815,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Nitrate Vulnerable Zone (NVZ) rules state that the amount of crop-available nitrogen (N) from inorganic fertilisers and organic manures that you apply to this crop, averaged across your whole farm, must not exceed {0}kg of N per hectare..
+        ///   Looks up a localized string similar to The Nitrate Vulnerable Zone (NVZ) rules state that the amount of crop–available nitrogen (N) from inorganic fertilisers and organic manures that you apply to this crop, averaged across your whole farm, must not exceed {0}kg of N per hectare..
         /// </summary>
         public static string MsgCropNmaxLimitWarningPara1England {
             get {
@@ -22833,7 +22833,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to It is an offence to breach the NVZ rules, and you should consider reducing the amount of crop-available nitrogen (N) from inorganic fertilisers and organic manures that you apply..
+        ///   Looks up a localized string similar to It is an offence to breach the NVZ rules, and you should consider reducing the amount of crop–available nitrogen (N) from inorganic fertilisers and organic manures that you apply..
         /// </summary>
         public static string MsgCropNmaxLimitWarningPara2England {
             get {
@@ -23382,7 +23382,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter an quantity between 1 and 9,99,999 as an integer value only..
+        ///   Looks up a localized string similar to Enter an quantity between 1 and 999,999 as an integer value only..
         /// </summary>
         public static string MsgEnterAnQuantityBetweenValue {
             get {
@@ -23472,7 +23472,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter a valid numeric crop height before continuing (0-30 cm).
+        ///   Looks up a localized string similar to Enter a valid numeric crop height before continuing (0–30 cm).
         /// </summary>
         public static string MSGEnterAValidCropHeight {
             get {
@@ -23481,7 +23481,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter a valid numeric GAI value before continuing (0-3).
+        ///   Looks up a localized string similar to Enter a valid numeric GAI value before continuing (0–3).
         /// </summary>
         public static string MsgEnterAValidNumericGAIvalue {
             get {
@@ -24237,7 +24237,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The combined cropped area and manure non-spreading area cannot be larger than the total field area.
+        ///   Looks up a localized string similar to The combined cropped area and manure non–spreading area cannot be larger than the total field area.
         /// </summary>
         public static string MsgIfCroppedAreaAndNonSpreadingArea {
             get {
@@ -24561,7 +24561,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The manure non-spreading area cannot be larger than the total field area.
+        ///   Looks up a localized string similar to The manure non–spreading area cannot be larger than the total field area.
         /// </summary>
         public static string MsgManureNonSpreadingAreaIsGreaterThanTotalArea {
             get {
@@ -24570,7 +24570,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manure non - spreading area should not have more than 2 decimal places.
+        ///   Looks up a localized string similar to Manure non – spreading area should not have more than 2 decimal places.
         /// </summary>
         public static string MsgManureNonSpreadingAreaNotMoreThanTwoDecimal {
             get {
@@ -24651,7 +24651,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The NVZ Action Programme requires that the average nitrogen (N) application rate (from manufactured nitrogen fertiliser and crop-available nitrogen (N) from livestock manures) across the whole farm area of a specified crop type does not exceed the N-max limit for that crop type..
+        ///   Looks up a localized string similar to The NVZ Action Programme requires that the average nitrogen (N) application rate (from manufactured nitrogen fertiliser and crop–available nitrogen (N) from livestock manures) across the whole farm area of a specified crop type does not exceed the N–max limit for that crop type..
         /// </summary>
         public static string MsgNMaxLimit {
             get {
@@ -24714,7 +24714,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Nitrate Vulnerable Zone (NVZ) rules state that the total amount of nitrogen from all green and green/food compost you apply in any 4-year period on any single hectare of orchard land must not exceed 1000kg..
+        ///   Looks up a localized string similar to The Nitrate Vulnerable Zone (NVZ) rules state that the total amount of nitrogen from all green and green/food compost you apply in any 4–year period on any single hectare of orchard land must not exceed 1000kg..
         /// </summary>
         public static string MsgNmaxWarningPara1GreaterThan1000England {
             get {
@@ -25398,7 +25398,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Potash-releasing clay not set.
+        ///   Looks up a localized string similar to Potash–releasing clay not set.
         /// </summary>
         public static string MsgSoilReleasingClayNotSet {
             get {
@@ -25560,7 +25560,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This application may take you over the maximum nitrogen rate limit (N-max) for this crop.
+        ///   Looks up a localized string similar to This application may take you over the maximum nitrogen rate limit (N–max) for this crop.
         /// </summary>
         public static string MsgThisApplicationMayTakeYouOverTheMaximumNitrogenRate {
             get {
@@ -25664,6 +25664,24 @@ namespace NMP.Commons.Resources {
         public static string MsgValidateSoilMineralNitrogenMinMax {
             get {
                 return ResourceManager.GetString("MsgValidateSoilMineralNitrogenMinMax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area spread must be lower than or equal to the field&apos;s organic material spreading area..
+        /// </summary>
+        public static string MsgValidationForFieldArea {
+            get {
+                return ResourceManager.GetString("MsgValidationForFieldArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area spread must be lower than or equal to {0}&apos;s organic material spreading area..
+        /// </summary>
+        public static string MsgValidationForFieldAreaWithFieldName {
+            get {
+                return ResourceManager.GetString("MsgValidationForFieldAreaWithFieldName", resourceCulture);
             }
         }
         
