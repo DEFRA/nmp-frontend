@@ -89,6 +89,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     private const string _isPermanentSward = "IsPermanentSward";
     private const string _dryMatterYieldActionName = "DryMatterYield";
     private const string _previousCroppingSessionKey = "PreviousCroppingData";
+    private const string _cropGroupErrorKey = "CropGroupError";
 
     private void BindNMPTFarmIdAndNameForNavigation(PlanViewModel? model)
     {
@@ -381,7 +382,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         catch (Exception ex)
         {
             _logger.LogError(ex, "Crop Controller: Exception in CropGroups() post action : {Message} : {StackTrace}", ex.Message, ex.StackTrace);
-            TempData["CropGroupError"] = ex.Message;
+            TempData[_cropGroupErrorKey] = ex.Message;
             return View(model);
         }
 
@@ -442,6 +443,12 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             {
                 return RedirectToAction(_cropGroupName, new { sessionId = model.SessionId });
             }
+            (IActionResult? result, _, _, _) = await BindCropDataForRedirect(model, _cropGroupsActionName);
+            if (result != null)
+            {
+                return result;
+            }
+
             return RedirectToAction(_cropFields, new { sessionId = model.SessionId });
         }
         model = ResetGrassProperties(model);
@@ -461,7 +468,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 selectListItem = selectListItem.Where(x => !harvestFieldIds.Contains(x.Value) || fieldsAllowedForSecondCrop.Contains(int.Parse(x.Value))).ToList();
                 if (selectListItem.Count == 0)
                 {
-                    TempData["CropGroupError"] = Resource.lblNoFieldsAreAvailable;
+                    TempData[_cropGroupErrorKey] = Resource.lblNoFieldsAreAvailable;
                     ViewBag.FieldOptions = harvestYearPlanResponse.Where(x => x.CropGroupName == model.PreviousCropGroupName).Select(x => x.FieldID).ToList();
                     success = false;
 
@@ -546,7 +553,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         catch (Exception ex)
         {
             _logger.LogError(ex, "Crop Controller: Exception in CropTypes() action : {Message} : {StackTrace}", ex.Message, ex.StackTrace);
-            TempData["CropGroupError"] = ex.Message;
+            TempData[_cropGroupErrorKey] = ex.Message;
             return RedirectToAction(_cropGroupsActionName, new { sessionId = sessionId });
         }
     }
@@ -569,44 +576,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 return View(model);
             }
 
-            int farmID = Convert.ToInt32(_farmDataProtector.Unprotect(model.EncryptedFarmId));
-            List<Field> allFields = await _fieldLogic.FetchFieldsByFarmId(farmID);
-            List<Field> fieldList = new List<Field>(allFields);
-            Error? error = null;
-            (List<HarvestYearPlanResponse> harvestYearPlanResponse, error) = await _cropLogic.FetchHarvestYearPlansByFarmId(model.Year ?? 0, farmID);
-
-            List<HarvestYearPlanResponse> cropPlanForFirstCropFilter = harvestYearPlanResponse;
-            //filter list if update
-            (fieldList, harvestYearPlanResponse) = await BindFieldList(fieldList, model, harvestYearPlanResponse);
-
-            List<SelectListItem> selectListItem = fieldList.Select(f => new SelectListItem
-            {
-                Value = f.ID.ToString(),
-                Text = f.Name
-            }).ToList();
-
-            PlanViewModel? cropData = _cropLogic.GetCropFromSession(model.SessionId);
-            _cropLogic.SetCropToSession(model);
-            List<int> fieldsAllowedForSecondCrop = new List<int>();
-
-
-            if (!string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate))
-            {
-                (selectListItem, fieldsAllowedForSecondCrop) = await FilterSelectListItemForFieldForUpdate(model, selectListItem, harvestYearPlanResponse, cropPlanForFirstCropFilter, allFields);
-            }
-            else
-            {
-                (selectListItem, fieldsAllowedForSecondCrop) = await FilterSelectListItemForFieldForInsert(model, selectListItem, harvestYearPlanResponse, cropPlanForFirstCropFilter);
-            }
-
-
-            model = BindCropOrder(model, cropData, harvestYearPlanResponse, selectListItem, fieldsAllowedForSecondCrop);
-            _cropLogic.SetCropToSession(model);
-            (selectListItem, model, var result) = await ValidateSecondCrop(model, harvestYearPlanResponse, fieldsAllowedForSecondCrop, selectListItem);
-
+            (IActionResult? result, PlanViewModel? cropData, List<HarvestYearPlanResponse> harvestYearPlanResponse, List<int> fieldsAllowedForSecondCrop) = await BindCropDataForRedirect(model, _cropTypes);
             if (result != null)
             {
-                return RedirectToAction(_cropTypes, new { sessionId = model.SessionId });
+                return result;
             }
 
             return await RedirectForCropType(model, cropData, harvestYearPlanResponse, fieldsAllowedForSecondCrop);
@@ -619,6 +592,45 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         }
     }
 
+    private async Task<(IActionResult?, PlanViewModel?, List<HarvestYearPlanResponse>, List<int>)> BindCropDataForRedirect(PlanViewModel model, string actionName)
+    {
+        int farmID = Convert.ToInt32(_farmDataProtector.Unprotect(model.EncryptedFarmId));
+        List<Field> allFields = await _fieldLogic.FetchFieldsByFarmId(farmID);
+        List<Field> fieldList = new List<Field>(allFields);
+        Error? error = null;
+        (List<HarvestYearPlanResponse> harvestYearPlanResponse, error) = await _cropLogic.FetchHarvestYearPlansByFarmId(model.Year ?? 0, farmID);
+
+        List<HarvestYearPlanResponse> cropPlanForFirstCropFilter = harvestYearPlanResponse;
+        //filter list if update
+        (fieldList, harvestYearPlanResponse) = await BindFieldList(fieldList, model, harvestYearPlanResponse);
+
+        List<SelectListItem> selectListItem = fieldList.Select(f => new SelectListItem
+        {
+            Value = f.ID.ToString(),
+            Text = f.Name
+        }).ToList();
+
+        PlanViewModel? cropData = _cropLogic.GetCropFromSession(model.SessionId);
+        _cropLogic.SetCropToSession(model);
+        List<int> fieldsAllowedForSecondCrop = new List<int>();
+
+
+        if (!string.IsNullOrWhiteSpace(model.EncryptedIsCropUpdate))
+        {
+            (selectListItem, fieldsAllowedForSecondCrop) = await BindFieldListForUpdate(model, selectListItem, cropPlanForFirstCropFilter, allFields);
+        }
+        else
+        {
+            (selectListItem, fieldsAllowedForSecondCrop) = await FilterSelectListItemForFieldForInsert(model, selectListItem, harvestYearPlanResponse, cropPlanForFirstCropFilter);
+        }
+
+
+        model = BindCropOrder(model, cropData, harvestYearPlanResponse, selectListItem, fieldsAllowedForSecondCrop);
+        _cropLogic.SetCropToSession(model);
+        (selectListItem, model, IActionResult? result) = await ValidateSecondCrop(model, harvestYearPlanResponse, fieldsAllowedForSecondCrop, selectListItem, actionName);
+
+        return (result, cropData, harvestYearPlanResponse, fieldsAllowedForSecondCrop);
+    }
     private async Task<(List<SelectListItem>, List<int>)> FilterSelectListItemForFieldForInsert(PlanViewModel model, List<SelectListItem> selectListItem, List<HarvestYearPlanResponse> harvestYearPlanResponse, List<HarvestYearPlanResponse> cropPlanForFirstCropFilter)
     {
         //Fetch fields allowed for second crop based on first crop
@@ -664,19 +676,19 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             ModelState.AddModelError("OtherCropName", string.Format(Resource.lblEnterTheCropName, Resource.lblCropType.ToLower()));
         }
     }
-    private async Task<(List<SelectListItem>, PlanViewModel, IActionResult?)> ValidateSecondCrop(PlanViewModel model, List<HarvestYearPlanResponse> harvestYearPlanResponse, List<int> fieldsAllowedForSecondCrop, List<SelectListItem> selectListItem)
+    private async Task<(List<SelectListItem>, PlanViewModel, IActionResult?)> ValidateSecondCrop(PlanViewModel model, List<HarvestYearPlanResponse> harvestYearPlanResponse, List<int> fieldsAllowedForSecondCrop, List<SelectListItem> selectListItem, string actionName)
     {
         if (model.CropTypeID != null)
         {
-            (selectListItem, model, var result) = await FetchNoFieldsAreAvailable(model, harvestYearPlanResponse, fieldsAllowedForSecondCrop, selectListItem);
+            (selectListItem, model, var result) = await FetchNoFieldsAreAvailable(model, harvestYearPlanResponse, fieldsAllowedForSecondCrop, selectListItem, actionName);
             if (result != null)
             {
-                return (selectListItem, model, RedirectToAction(_cropTypes, new { sessionId = model.SessionId }));
+                return (selectListItem, model, result);
             }
         }
         return (selectListItem, model, null);
     }
-    private async Task<(List<SelectListItem>, PlanViewModel, IActionResult?)> FetchNoFieldsAreAvailable(PlanViewModel model, List<HarvestYearPlanResponse> harvestYearPlanResponse, List<int> fieldsAllowedForSecondCrop, List<SelectListItem> selectListItem)
+    private async Task<(List<SelectListItem>, PlanViewModel, IActionResult?)> FetchNoFieldsAreAvailable(PlanViewModel model, List<HarvestYearPlanResponse> harvestYearPlanResponse, List<int> fieldsAllowedForSecondCrop, List<SelectListItem> selectListItem, string actionName)
     {
         model.CropType = await _fieldLogic.FetchCropTypeById(model.CropTypeID.Value);
         _cropLogic.SetCropToSession(model);
@@ -695,9 +707,16 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                     model.CropType = null;
                     _cropLogic.SetCropToSession(model);
                 }
-                TempData[_cropTypeTempErrorName] = Resource.lblNoFieldsAreAvailable;
+                if (actionName.Equals(_cropTypes))
+                {
+                    TempData[_cropTypeTempErrorName] = Resource.lblNoFieldsAreAvailable;
+                }
+                else
+                {
+                    TempData[_cropGroupErrorKey] = Resource.lblNoFieldsAreAvailable;
+                }
                 ViewBag.FieldOptions = harvestYearPlanResponse.Where(x => x.CropGroupName == model.PreviousCropGroupName).Select(x => x.FieldID).ToList();
-                return (selectListItem, model, RedirectToAction(_cropTypes, new { sessionId = model.SessionId }));
+                return (selectListItem, model, RedirectToAction(actionName, new { sessionId = model.SessionId }));
             }
         }
         return (selectListItem, model, null);
@@ -714,7 +733,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             else
             {
                 model = await BindCropData(model, fieldsAllowedForSecondCrop);
-                for (int i = 0; i < model.Crops.Count; i++)
+                for (int i = 0; i < model.Crops?.Count; i++)
                 {
                     model.Crops[i].CropTypeID = model.CropTypeID.Value;
                     model.Crops[i].CropInfo1 = null;
@@ -900,7 +919,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 {
                     selectListItem.RemoveAll(item => !model.FieldList.Contains(item.Value));
                 }
-                (selectListItem, fieldsAllowedForSecondCrop) = await FilterSelectListItemForFieldForUpdate(model, selectListItem, harvestYearPlanResponse, cropPlanForFirstCropFilter, allFields);
+                (selectListItem, fieldsAllowedForSecondCrop) = await BindFieldListForUpdate(model, selectListItem, cropPlanForFirstCropFilter, allFields);
             }
             else
             {
@@ -954,7 +973,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                     selectListItem.RemoveAll(item => !model.FieldList.Contains(item.Value));
                 }
 
-                (selectListItem, fieldsAllowedForSecondCrop) = await FilterSelectListItemForFieldForUpdate(model, selectListItem, harvestYearPlanResponseForFilter, cropPlanForFirstCropFilter, allFields);
+                (selectListItem, fieldsAllowedForSecondCrop) = await BindFieldListForUpdate(model, selectListItem, cropPlanForFirstCropFilter, allFields);
             }
             else
             {
@@ -973,7 +992,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             bool success = BuildCropList(model, allFields, harvestYearPlanResponseForFilter, fieldsAllowedForSecondCrop, selectListItem);
             if (!success)
             {
-                return RedirectToAction("FarmList", "Farm", new {sessionId=model.SessionId});
+                return RedirectToAction("FarmList", "Farm", new { sessionId = model.SessionId });
             }
             (model, var redirect, bool matchFound) = BindSowingOrYieldProperty(model, planViewModel);
             if (redirect != null)
@@ -990,6 +1009,84 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             return View(model);
         }
     }
+    private async Task<(List<SelectListItem>, List<int>)> BindFieldListForUpdate(PlanViewModel model, List<SelectListItem> selectListItem, List<HarvestYearPlanResponse> cropPlanForFirstCropFilter, List<Field> allFields)
+    {
+        List<int> fieldsAllowedForSecondCrop = new List<int>();
+        List<Field> allFieldList = new List<Field>(allFields);
+        if (allFieldList.Count > 0 && string.IsNullOrWhiteSpace(model.EncryptedFieldId))
+        {
+            selectListItem.Clear();
+            allFieldList.RemoveAll(field => cropPlanForFirstCropFilter
+                     .Any(x => x.FieldID == field.ID));
+            selectListItem.AddRange(from field in allFieldList
+                                    where !selectListItem.Any(x => x.Value == field.ID.ToString())
+                                    select new SelectListItem
+                                    {
+                                        Value = field.ID.ToString(),
+                                        Text = field.Name
+                                    });
+            if (cropPlanForFirstCropFilter.Count > 0)
+            {
+                
+                var fieldIdsToRemove = cropPlanForFirstCropFilter
+     .GroupBy(x => x.FieldID)
+     .Where(g => g.Count(x => x.CropGroupName != model.PreviousCropGroupName) == 2)
+     .Select(g => g.Key)
+     .ToList();
+
+                cropPlanForFirstCropFilter.RemoveAll(x => fieldIdsToRemove.Contains(x.FieldID));
+
+                cropPlanForFirstCropFilter = cropPlanForFirstCropFilter
+                    .DistinctBy(x => x.FieldID)
+                    .ToList();
+            }
+            foreach (var cropPlans in cropPlanForFirstCropFilter)
+            {
+                List<Crop> cropsResponse = await _cropLogic.FetchCropsByFieldId(cropPlans.FieldID);
+                int cropPlanCount = cropsResponse.Count(x => x.Year == model.Year && !x.Confirm);
+                Crop? firstCrop = cropsResponse.FirstOrDefault(x => x.Year == model.Year && x.CropOrder == 1);
+                Crop? crop = cropsResponse.FirstOrDefault(x => x.Year == model.Year && x.CropGroupName != model.PreviousCropGroupName);
+                if (firstCrop != null)
+                {
+                    (selectListItem, fieldsAllowedForSecondCrop) = await AddItemInSelectedListAndSecondCropList(model, selectListItem, fieldsAllowedForSecondCrop, cropPlanCount, firstCrop, crop);
+                }
+            }
+        }
+        if (selectListItem.Count > 0)
+        {
+            selectListItem = selectListItem.DistinctBy(x => x.Value).ToList();
+        }
+
+        return (selectListItem, fieldsAllowedForSecondCrop);
+    }
+
+    private async Task<(List<SelectListItem>, List<int>)> AddItemInSelectedListAndSecondCropList(PlanViewModel model, List<SelectListItem> selectListItem, List<int> fieldsAllowedForSecondCrop, int cropPlanCount, Crop firstCrop, Crop? crop)
+    {
+        if (((cropPlanCount == 2 || crop?.CropOrder == 1) && (cropPlanCount == 2 && firstCrop.CropOrder != 1))|| firstCrop.ID == crop?.ID)
+        {
+            List<int> secondCropList = await _cropLogic.FetchSecondCropListByFirstCropId(firstCrop.CropTypeID??0, model.FarmRB209CountryID ?? 3);
+            if (secondCropList.Contains(model.CropTypeID ?? 0))
+            {
+                var field = await _fieldLogic.FetchFieldByFieldId(firstCrop.FieldID ?? 0);
+                selectListItem.Add(new SelectListItem
+                {
+                    Value = field.ID.ToString(),
+                    Text = field.Name
+                });
+                fieldsAllowedForSecondCrop.Add(firstCrop.FieldID??0);
+            }
+        }
+        else if ((cropPlanCount == 1 || (cropPlanCount == 2 && firstCrop.CropOrder == 1)) && firstCrop.ID != crop?.ID)
+        {
+            var field = await _fieldLogic.FetchFieldByFieldId(firstCrop.FieldID ?? 0);
+            selectListItem.Add(new SelectListItem
+            {
+                Value = field.ID.ToString(),
+                Text = field.Name
+            });
+        }
+        return (selectListItem, fieldsAllowedForSecondCrop);
+    }
 
     private async Task<(List<SelectListItem>, List<int>)> FilterSelectListItemForFieldForUpdate(PlanViewModel model, List<SelectListItem> selectListItem, List<HarvestYearPlanResponse> harvestYearPlanResponse, List<HarvestYearPlanResponse> cropPlanForFirstCropFilter, List<Field> allFields)
     {
@@ -1000,8 +1097,6 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             var fieldIdsToRemove = harvestYearPlanResponse
                 .Select(x => x.FieldID)
                 .ToList();
-
-
             allFieldList.RemoveAll(field => cropPlanForFirstCropFilter
                      .Any(x => x.FieldID == field.ID));
             cropPlanForFirstCropFilter.RemoveAll(field => fieldIdsToRemove.Contains(field.FieldID));
@@ -1081,7 +1176,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             else
             {
                 _logger.LogError("Crop Controller : Session not found in CropFields() post action");
-                return (model,RedirectToDashboard(), matchFound);
+                return (model, RedirectToDashboard(), matchFound);
             }
         }
 
@@ -2107,8 +2202,8 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
     private async Task<(bool flowControl, IActionResult value)> CheckPreviousGrassManagementRedirect(PlanViewModel model)
     {
-        Error? error = null;         
-        (List<GrassInPrevOrArableInNextYearResponse>?  gassInPrevOrArableInNextYearList, error) = await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
+        Error? error = null;
+        (List<GrassInPrevOrArableInNextYearResponse>? gassInPrevOrArableInNextYearList, error) = await _cropLogic.CheckIsGrassInPrevOrArableInNextYearAsync(model.Crops, model.Year ?? 0);
         if (string.IsNullOrWhiteSpace(error?.Message) && gassInPrevOrArableInNextYearList != null)
         {
             (bool flowControl, (bool flowControl, IActionResult value) value) = CheckRedirection(model, gassInPrevOrArableInNextYearList);
@@ -4253,7 +4348,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         }
         return View(model);
     }
-    private  void RemoveFieldJourneySession(Guid? sessionId)
+    private void RemoveFieldJourneySession(Guid? sessionId)
     {
         string cacheKey = sessionId + " " + "FieldDataBeforeUpdate";
         _farmLogic.RemoveNmptSession(cacheKey);
@@ -4470,7 +4565,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         RemoveFertiliserManureFromSession(sessionId);
         _cropLogic.RemoveCropSession(sessionId);
         _cropLogic.RemoveCropDataBeforeUpdateFromSession(sessionId);
-        RemovePreviousCroppingFromSession(sessionId);        
+        RemovePreviousCroppingFromSession(sessionId);
     }
     private async Task<(bool flowControl, IActionResult? value, RecommendationViewModel, string)> BindAllRecommendationData(string q, string? s, RecommendationViewModel model, Error? error, List<RecommendationHeader> recommendations, string firstCropName)
     {
@@ -4521,7 +4616,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                     .Split(',', StringSplitOptions.RemoveEmptyEntries)
                     .Select(s => s.Trim())
                     .ToList();
-                matchingCrop.DefoliationSequenceName = CommonHelpers.ShorthandDefoliationSequence(defoliationList); 
+                matchingCrop.DefoliationSequenceName = CommonHelpers.ShorthandDefoliationSequence(defoliationList);
             }
             matchingCrop.CurrentSward = (crop.Establishment == (int)NMP.Commons.Enums.Season.Autumn || crop.Establishment == (int)NMP.Commons.Enums.Season.Spring) ? Resource.lblNewSwards : Resource.lblExistingSwards;
 
@@ -4694,7 +4789,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         {
             List<Crop> cropsResponse = await _cropLogic.FetchCropsByFieldId(firstCropPlans.FieldID);
             int cropPlanCount = cropsResponse.Count(x => x.Year == harvestYear && !x.Confirm);
-            if (cropPlanCount == 1 || (model.FieldList != null && !model.FieldList.Contains(firstCropPlans.FieldID.ToString())))
+            if (cropPlanCount == 1 || model.FieldList == null || (model.FieldList != null && !model.FieldList.Contains(firstCropPlans.FieldID.ToString())))
             {
                 List<int> secondCropList = await _cropLogic.FetchSecondCropListByFirstCropId(firstCropPlans.CropTypeID, rb209CountryId ?? 3);
                 if (secondCropList.Contains(cropTypeId))
@@ -4911,7 +5006,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             }
             return RedirectToAction(_currentSwardActionName, new { sessionId = model.SessionId });
         }
-        if(model.CropTypeID==(int)NMP.Commons.Enums.CropTypes.UncroppedOrFallow)
+        if (model.CropTypeID == (int)NMP.Commons.Enums.CropTypes.UncroppedOrFallow)
         {
             return RedirectToAction(_cropInfoOne, new { sessionId = model.SessionId });
         }

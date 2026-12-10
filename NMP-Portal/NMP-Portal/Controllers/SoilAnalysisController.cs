@@ -44,6 +44,8 @@ namespace NMP.Portal.Controllers
         private const string _phosphorusKey = "Phosphorus";
         private const string _soilAnalysisDataBeforeUpdateKey = "SoilAnalysisDataBeforeUpdate";
         private const string _organicMatterPercentageKey = "OrganicMatterPercentage";
+        private const string _potassiumKey = "Potassium";
+        private const string _magnesiumKey = "Magnesium";
         private void BindNMPTFarmIdAndNameForNavigation(SoilAnalysisViewModel? model)
         {
 
@@ -51,7 +53,7 @@ namespace NMP.Portal.Controllers
             ViewBag.NMPTFarmName = model?.FarmName;
             ViewBag.SessionId = model?.SessionId;
         }
-       
+
 
         private void ValidateSoilAnalysisIndexValues(SoilAnalysisViewModel model)
         {
@@ -211,7 +213,7 @@ namespace NMP.Portal.Controllers
 
                     _soilAnalysisLogic.SetSoilAnalysisDataToSession(model);
                 }
-               
+
                 BindNMPTFarmIdAndNameForNavigation(model);
 
                 BindDataForCheckAnswer(i, l, model);
@@ -752,6 +754,7 @@ namespace NMP.Portal.Controllers
                     modelState.Errors.Add(Resource.MsgOrganicMatterPercentage);
                 }
             }
+            DecimalPointValidationForOrganicMatter(model);
         }
 
         private void ValidateModelErrorForSoilNutrientValueMilligram(SoilAnalysisViewModel model)
@@ -763,9 +766,9 @@ namespace NMP.Portal.Controllers
             if (model.Phosphorus != null)
             {
                 if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
-                && (ModelState.ContainsKey(_phosphorusKey) && Math.Round(model.Phosphorus.Value, 1) != model.Phosphorus))
+                && (ModelState.ContainsKey(_phosphorusKey) && Math.Round(model.Phosphorus.Value, 2) != model.Phosphorus.Value))
                 {
-                    ModelState.AddModelError(_phosphorusKey, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces, 0, 999));
+                    ModelState.AddModelError(_phosphorusKey, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces, 0, 999));
                 }
                 else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(_phosphorusKey) &&
         model.Phosphorus.HasValue &&
@@ -774,6 +777,8 @@ namespace NMP.Portal.Controllers
                     ModelState.AddModelError(_phosphorusKey, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithNoDecimalPlaces, 0, 999));
                 }
             }
+            ValidatePotassiumAndMagnesium(model);
+
             if (ModelState.IsValid && model.PH == null && model.Potassium == null &&
                 model.Phosphorus == null && model.Magnesium == null)
             {
@@ -782,14 +787,53 @@ namespace NMP.Portal.Controllers
             }
         }
 
+        private void ValidatePotassiumAndMagnesium(SoilAnalysisViewModel model)
+        {
+            if (model.Potassium.HasValue)
+            {
+                DecimalPointValidationForSoilNutrinetValues(model, _potassiumKey, model.Potassium.Value);
+            }
+            if (model.Magnesium.HasValue)
+            {
+                DecimalPointValidationForSoilNutrinetValues(model, _magnesiumKey, model.Magnesium.Value);
+            }
+        }
+
+        private void DecimalPointValidationForSoilNutrinetValues(SoilAnalysisViewModel model, string nutrientKey, decimal nutrientValue)
+        {
+            if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                            && (ModelState.ContainsKey(nutrientKey) && Math.Round(nutrientValue, 1) != nutrientValue))
+            {
+                ModelState.AddModelError(nutrientKey, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces, 0, 9999));
+            }
+            else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(nutrientKey) &&
+                    nutrientValue % 1 != 0)
+            {
+                ModelState.AddModelError(nutrientKey, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithNoDecimalPlaces, 0, 9999));
+            }
+        }
+        private void DecimalPointValidationForOrganicMatter(SoilAnalysisViewModel model)
+        {
+            string key = "OrganicMatterPercentage";
+            if (model.OrganicMatterPercentage.HasValue)
+            {
+                if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                                && (ModelState.ContainsKey(key) && Math.Round(model.OrganicMatterPercentage.Value, 2) != model.OrganicMatterPercentage.Value))
+                {
+                    ModelState.AddModelError(key, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces, 0, 100));
+                }
+                else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(key) &&
+                        model.OrganicMatterPercentage.Value % 1 != 0)
+                {
+                    ModelState.AddModelError(key, Resource.MsgOrganicMatterPercentage);
+                }
+            }
+        }
+
         private void ValidateMagnesium()
         {
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid&& (ModelState.TryGetValue(_magnesiumKey, out var entry) && entry.Errors.Count > 0))
             {
-                var magnesiumkey = "Magnesium";
-
-                if (ModelState.TryGetValue(magnesiumkey, out var entry) && entry.Errors.Count > 0)
-                {
                     var errorMessage = entry.Errors[0].ErrorMessage;
 
                     if (errorMessage == string.Format(Resource.lblEnterNumericValue, entry.AttemptedValue, Resource.lblMagnesiumPerLitreOfSoil))
@@ -797,7 +841,6 @@ namespace NMP.Portal.Controllers
                         entry.Errors.Clear();
                         entry.Errors.Add(Resource.MsgEnterValidValueForNutrient);
                     }
-                }
             }
         }
 
@@ -822,12 +865,8 @@ namespace NMP.Portal.Controllers
 
         private void ValidatePotassium()
         {
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid&& (ModelState.TryGetValue(_potassiumKey, out var entry) && entry.Errors.Count > 0))
             {
-                var potassiumkey = "Potassium";
-
-                if (ModelState.TryGetValue(potassiumkey, out var entry) && entry.Errors.Count > 0)
-                {
                     var errorMessage = entry.Errors[0].ErrorMessage;
 
                     if (errorMessage == string.Format(Resource.lblEnterNumericValue, entry.AttemptedValue, Resource.lblPotassiumPerLitreOfSoil))
@@ -837,7 +876,7 @@ namespace NMP.Portal.Controllers
                     }
                 }
             }
-        }
+        
 
         private void ValidateModelErrorForSoilNutrientValueIndex(SoilAnalysisViewModel model)
         {
@@ -1107,7 +1146,7 @@ namespace NMP.Portal.Controllers
                     }
                 }
                 _soilAnalysisLogic.RemoveSoilAnalysisBeforeUpdateFromSession(model.SessionId);
-               _soilAnalysisLogic.RemoveSoilAnalysisDataFromSession(model.SessionId);
+                _soilAnalysisLogic.RemoveSoilAnalysisDataFromSession(model.SessionId);
                 return RedirectToAction(_fieldSoilAnalysisDetailAction, _fieldController, new { farmId = model.EncryptedFarmId, fieldId = model.EncryptedFieldId, q = success, r = _fieldDataProtector.Protect(Resource.lblSoilAnalysis), s = (model.isSoilAnalysisAdded != null && model.isSoilAnalysisAdded.Value) ? _soilAnalysisDataProtector.Protect(Resource.lblAdd) : _soilAnalysisDataProtector.Protect(Resource.lblUpdate) });
             }
             catch (Exception ex)
@@ -1181,7 +1220,7 @@ namespace NMP.Portal.Controllers
             BindNMPTFarmIdAndNameForNavigation(model);
 
             _soilAnalysisLogic.SetSoilAnalysisDataToSession(model);
-            return RedirectToAction("SulphurDeficient", new {sessionId=model.SessionId });
+            return RedirectToAction("SulphurDeficient", new { sessionId = model.SessionId });
         }
 
         [HttpGet]
@@ -1312,7 +1351,7 @@ namespace NMP.Portal.Controllers
                 }
                 else
                 {
-                   _soilAnalysisLogic.RemoveSoilAnalysisBeforeUpdateFromSession(model.SessionId);
+                    _soilAnalysisLogic.RemoveSoilAnalysisBeforeUpdateFromSession(model.SessionId);
                     _soilAnalysisLogic.RemoveSoilAnalysisDataFromSession(model.SessionId);
                     return RedirectToAction(_fieldSoilAnalysisDetailAction, _fieldController, new { farmId = model.EncryptedFarmId, fieldId = model.EncryptedFieldId });
                 }
@@ -1372,7 +1411,7 @@ namespace NMP.Portal.Controllers
             if (error != null && !string.IsNullOrWhiteSpace(error.Message))
             {
                 TempData["SoilDateError"] = error.Message;
-                return RedirectToAction("SoilDate", new {sessionId=sessionId});
+                return RedirectToAction("SoilDate", new { sessionId = sessionId });
             }
             return View(model);
         }
@@ -1390,7 +1429,7 @@ namespace NMP.Portal.Controllers
                 return await ReturnViewWithMethods(model);
             }
             SoilAnalysisViewModel? soilAnalysisViewModel = _soilAnalysisLogic.GetSoilAnalysisFromSession(model.SessionId);
-            if (soilAnalysisViewModel != null && soilAnalysisViewModel.PhosphorusMethodologyID == model.PhosphorusMethodologyID)
+            if (soilAnalysisViewModel != null && soilAnalysisViewModel.PhosphorusMethodologyID == model.PhosphorusMethodologyID && !model.IsSoilAnalysesMethodChange)
             {
                 model.IsSoilAnalysesMethodChange = false;
                 _soilAnalysisLogic.SetSoilAnalysisDataToSession(model);
@@ -1398,11 +1437,14 @@ namespace NMP.Portal.Controllers
             }
             else
             {
-                model.IsSoilAnalysesMethodChange = true;
-                model.SoilNutrientValueTypeName = null;
-                ClearNutrientValues(model);
-                model.SoilNutrientValueType = null;
-                _soilAnalysisLogic.SetSoilAnalysisDataToSession(model);
+                if(!model.IsSoilAnalysesMethodChange)
+                {
+                    model.IsSoilAnalysesMethodChange = true;
+                    model.SoilNutrientValueTypeName = null;
+                    ClearNutrientValues(model);
+                    model.SoilNutrientValueType = null;
+                    _soilAnalysisLogic.SetSoilAnalysisDataToSession(model);
+                }
             }
             return HandleSoilAnalysisRedirect(model, _soilNutrientValueTypeActionName);
         }

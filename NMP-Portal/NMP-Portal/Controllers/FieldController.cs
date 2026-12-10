@@ -13,6 +13,7 @@ using NMP.Commons.Resources;
 using NMP.Commons.ServiceResponses;
 using NMP.Commons.ViewModels;
 using NMP.Portal.Helpers;
+using NuGet.Packaging.Signing;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Net;
@@ -64,6 +65,9 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
     private const string _fieldRemoveKey = "FieldRemove";
     private const string _fieldKey = "Field";
     private const string _organicMatterPercentageKey = "SoilAnalyses.OrganicMatterPercentage";
+    
+    private const string _potassiumKey = "SoilAnalyses.Potassium";
+    private const string _magnesiumKey = "SoilAnalyses.Magnesium";
     public async Task<IActionResult> Index()
     {
         _logger.LogTrace("Field Controller : Index() action called");
@@ -288,7 +292,7 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
             (FieldResponse? fieldResponse, error) = await _fieldLogic.FetchFieldSoilAnalysisAndSnsById(model.ID.Value);
 
             if (fieldResponse != null && error == null)
-            {
+            {                
                 model.NationalGridReference = fieldResponse.Field.NationalGridReference;
                 model.OtherReference = fieldResponse.Field.OtherReference;
                 model.TotalArea = fieldResponse.Field.TotalArea;
@@ -1055,6 +1059,35 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
         return RedirectToAction("SoilNutrientValue", new { sessionId = model.SessionId });
     }
 
+    private void DecimalPointValidationForSoilNutrientValues(FieldViewModel model, string key, decimal value)
+    {
+        if (key.Equals(_potassiumKey) || key.Equals(_magnesiumKey))
+        {
+            if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                            && (ModelState.ContainsKey(key) && Math.Round(value, 1) != value))
+            {
+                ModelState.AddModelError(key, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces, 0, 9999));
+            }
+            else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(key) &&
+                    value % 1 != 0)
+            {
+                ModelState.AddModelError(key, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithNoDecimalPlaces, 0, 9999));
+            }
+        }
+        else if(key.Equals(_organicMatterPercentageKey)&& model.SoilAnalyses.OrganicMatterPercentage.HasValue)
+        {
+                if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                                && (ModelState.ContainsKey(key) && Math.Round(model.SoilAnalyses.OrganicMatterPercentage.Value, 2) != model.SoilAnalyses.OrganicMatterPercentage.Value))
+                {
+                    ModelState.AddModelError(key, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces, 0, 100));
+                }
+                else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(key) &&
+                        model.SoilAnalyses.OrganicMatterPercentage.Value % 1 != 0)
+                {
+                    ModelState.AddModelError(key, string.Format(Resource.MsgOrganicMatterPercentage));
+                }
+        }
+    }
 
 
     [HttpGet]
@@ -1313,9 +1346,9 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
         if (model.SoilAnalyses != null && model.SoilAnalyses.Phosphorus != null)
         {
             if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
-                   && (ModelState.ContainsKey(_soilAnalysesPhosphorusValue) && Math.Round(model.SoilAnalyses.Phosphorus.Value, 1) != model.SoilAnalyses.Phosphorus))
+                   && (ModelState.ContainsKey(_soilAnalysesPhosphorusValue) && Math.Round(model.SoilAnalyses.Phosphorus.Value, 2) != model.SoilAnalyses.Phosphorus))
             {
-                ModelState.AddModelError(_soilAnalysesPhosphorusValue, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces, 0, 999));
+                ModelState.AddModelError(_soilAnalysesPhosphorusValue, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces, 0, 999));
             }
             else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(_soilAnalysesPhosphorusValue) &&
         model.SoilAnalyses.Phosphorus.HasValue &&
@@ -1330,7 +1363,28 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
             ViewData["IsPostRequest"] = true;
             ModelState.AddModelError("FocusFirstEmptyField", Resource.MsgForPhPhosphorusPotassiumMagnesium);
         }
+        ValidatePotassiumMagnesiumAndOrgMatter(model);
     }
+
+    private void ValidatePotassiumMagnesiumAndOrgMatter(FieldViewModel model)
+    {
+        if (model.SoilAnalyses != null)
+        {
+            if (model.SoilAnalyses.Potassium.HasValue)
+            {
+                DecimalPointValidationForSoilNutrientValues(model, _soilAnalysesPotassiumValue, model.SoilAnalyses.Potassium.Value);
+            }
+            if (model.SoilAnalyses.Magnesium.HasValue)
+            {
+                DecimalPointValidationForSoilNutrientValues(model, _soilAnalysesMagnesiumValue, model.SoilAnalyses.Magnesium.Value);
+            }
+            if (model.SoilAnalyses.OrganicMatterPercentage.HasValue)
+            {
+                DecimalPointValidationForSoilNutrientValues(model, _organicMatterPercentageKey, model.SoilAnalyses.OrganicMatterPercentage.Value);
+            }
+        }
+    }
+
     private void ValidateSoilNutrientIndex(FieldViewModel model)
     {
         ValidatePotassiumIndex(model);

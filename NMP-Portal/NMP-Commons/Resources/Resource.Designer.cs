@@ -20752,7 +20752,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Which country is your Farm in?.
+        ///   Looks up a localized string similar to Which country is your farm in?.
         /// </summary>
         public static string lblWhichCountryIsYourFarmIn {
             get {
@@ -23333,6 +23333,15 @@ namespace NMP.Commons.Resources {
         public static string MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces {
             get {
                 return ResourceManager.GetString("MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter an amount between {0} and {1} with 2 decimal places..
+        /// </summary>
+        public static string MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces {
+            get {
+                return ResourceManager.GetString("MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces", resourceCulture);
             }
         }
         
