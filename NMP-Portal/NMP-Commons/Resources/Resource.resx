@@ -6164,9 +6164,6 @@ livestock manure.</value>
   <data name="lblNonAccessibleContent" xml:space="preserve">
     <value>Non–accessible content</value>
   </data>
-  <data name="lblNonAccessibleContent1" xml:space="preserve">
-    <value>Non-accessible content</value>
-  </data>
   <data name="lblPreparationOfThisAccessibilityStatement" xml:space="preserve">
     <value>Preparation of this accessibility statement</value>
   </data>

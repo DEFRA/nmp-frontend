@@ -11920,15 +11920,6 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Non-accessible content.
-        /// </summary>
-        public static string lblNonAccessibleContent1 {
-            get {
-                return ResourceManager.GetString("lblNonAccessibleContent1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Non–Compliance.
         /// </summary>
         public static string lblNonCompliance {
