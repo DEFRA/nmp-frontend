@@ -101,8 +101,8 @@ namespace NMP.Portal.Controllers
             _logger.LogTrace($"Organic Manure Controller : Index() action called");
             return View();
         }
-         public IActionResult RedirectToDashboard()
-    {
+        public IActionResult RedirectToDashboard()
+        {
             return RedirectToAction("Index", "Dashboard", new { area = "" });
         }
         public IActionResult CreateManureCancel(string q, string r, Guid? sessionId)
@@ -3201,7 +3201,7 @@ managementPeriod.CropID.HasValue
         {
             _logger.LogTrace($"Organic Manure Controller : AreaQuantity() post action called");
 
-            ValidateAreaQuantity(model);
+          await  ValidateAreaQuantity(model);
             BindNMPTFarmIdAndNameForNavigation(model);
             if (!ModelState.IsValid)
             {
@@ -3324,7 +3324,7 @@ managementPeriod.CropID.HasValue
             _logger.LogTrace($"Organic Manure Controller : IncorporationMethod() action called");
             OrganicManureViewModel? model = _organicManureLogic.GetOrganicManureFromSession(sessionId);
             Error? error = null;
-            
+
             if (model == null)
             {
                 return RedirectToDashboard();
@@ -3838,7 +3838,7 @@ managementPeriod.CropID.HasValue
                 return (BuildApplicationMethodOrIncorporationRedirect(model, error.Message), string.Empty);
             }
 
-            string halfPostCode = Functions.ExtractFirstHalfPostcode(farm.ClimateDataPostCode);      
+            string halfPostCode = Functions.ExtractFirstHalfPostcode(farm.ClimateDataPostCode);
             return (null, halfPostCode);
         }
 
@@ -5631,7 +5631,7 @@ managementPeriod.CropID.HasValue
         public async Task<IActionResult> SoilDrainageEndDate(OrganicManureViewModel model)
         {
             _logger.LogTrace($"Organic Manure Controller : SoilDrainageEndDate() post action called");
-            
+
 
             AddErrorIfNull(model.SoilDrainageEndDate, _soilDrainageEndDateKey, Resource.MsgEnterADateBeforeContinuing);
             ValidateSoilDrainageEndDate();
@@ -5671,7 +5671,7 @@ managementPeriod.CropID.HasValue
         {
             if (!ModelState.IsValid)
             {
-                
+
                 DateError(_soilDrainageEndDateKey);
 
 
@@ -10661,7 +10661,7 @@ managementPeriod.CropID.HasValue
         }
 
 
-        private void ValidateAreaQuantity(OrganicManureViewModel model)
+        private async Task ValidateAreaQuantity(OrganicManureViewModel model)
         {
             ValidateRequired(model);
 
@@ -10672,9 +10672,25 @@ managementPeriod.CropID.HasValue
             ValidateQuantityRules(model);
 
             CalculateApplicationRate(model);
+            if (model.FieldList?.Count > 0)
+            {
+               await ValidationForFieldArea(model);
+            }
         }
 
+        private async Task ValidationForFieldArea(OrganicManureViewModel model)
+        {
+            foreach (var fieldId in model.FieldList)
+            {
+                var field = await _fieldLogic.FetchFieldByFieldId(Convert.ToInt32(fieldId));
 
+                if (model.Area > field?.ManureNonSpreadingArea)
+                {
+                    ModelState.AddModelError(_areaKey,model.FieldList.Count==1?string.Format(Resource.MsgValidationForFieldAreaWithFieldName,field.Name): Resource.MsgValidationForFieldArea);                    
+                    break;
+                }
+            }
+        }
         private void ValidateRequired(OrganicManureViewModel model)
         {
             if (model.Area == null)
