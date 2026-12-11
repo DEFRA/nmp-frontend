@@ -643,7 +643,7 @@
     <value>Enter a pH before continuing</value>
   </data>
   <data name="MsgEnterAPH" xml:space="preserve">
-    <value>Enter a pH between 0 and 9.9, to a maximum of 1 decimal place</value>
+    <value>Enter a pH between 0 and 9.9, to a maximum of 1 decimal place.</value>
   </data>
   <data name="MsgEnterADateAfter" xml:space="preserve">
     <value>Enter a date after DD/MM/YYYY</value>

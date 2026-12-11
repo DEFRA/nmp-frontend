@@ -23409,7 +23409,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter a pH between 0 and 9.9, to a maximum of 1 decimal place.
+        ///   Looks up a localized string similar to Enter a pH between 0 and 9.9, to a maximum of 1 decimal place..
         /// </summary>
         public static string MsgEnterAPH {
             get {
