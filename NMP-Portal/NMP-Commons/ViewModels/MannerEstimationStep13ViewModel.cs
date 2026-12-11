@@ -26,6 +26,7 @@ namespace NMP.Commons.ViewModels
         public int? ApplicationNo { get; set; }
         public bool IsCropTypeChange { get; set; } = false;
         public bool IsSowingDateAction { get; set; } = false;
+        public bool IsSingleCropTypeInList { get; set; } = false;
 
     }
 }

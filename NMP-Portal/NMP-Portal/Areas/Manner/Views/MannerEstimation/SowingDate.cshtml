@@ -5,6 +5,10 @@
 
     ViewData["Title"] = $"{pageHeading} {Resource.lblHyphen} {Resource.lblMannerEstimate}";
     var backAction = (!string.IsNullOrWhiteSpace(Model.EncryptedMannerEstimateId)&&!Model.IsCropTypeChange) ? "MannerEstimationResult" : "CropType";
+    if (backAction == "CropType" && Model.IsSingleCropTypeInList)
+    {
+        backAction = "CropGroup";
+    }
 }
 
 @section BeforeContent {

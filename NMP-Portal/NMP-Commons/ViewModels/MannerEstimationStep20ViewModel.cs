@@ -15,5 +15,6 @@ namespace NMP.Commons.ViewModels
         public string EncryptedMannerEstimateId { get; set; } = string.Empty;
         public string? EncryptedSoilOrCropTypeChangeCounter { get; set; }
         public int? ApplicationNo { get; set; }
+        public bool IsSingleCropTypeInList { get; set; } = false;
     }
 }

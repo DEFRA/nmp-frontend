@@ -18,5 +18,6 @@ namespace NMP.Commons.ViewModels
         public int? CountryId { get; set; }
         public bool? IsFarmOrganic { get; set; }
         public bool? IsWithinNVZ { get; set; }
+        public bool IsSingleCropTypeInList { get; set; } = false;
     }
 }

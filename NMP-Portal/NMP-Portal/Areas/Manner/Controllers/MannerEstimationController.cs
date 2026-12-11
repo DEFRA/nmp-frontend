@@ -738,6 +738,8 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in CropGroup() action");
                 return RedirectToDashboard();
             }
+            mannerEstimationViewModel.IsSingleCropTypeInList = false;
+            _mannerEstimationLogic.SetMannerEstimationToSession(mannerEstimationViewModel);
             return (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedMannerEstimationId) && !mannerEstimationViewModel.IsCropGroupChange) ? RedirectToAction(_updateFieldOrCropDataActionName, new { sid = sessionId }) : RedirectToAction("CropType", new { sid = sessionId });
         }
 
@@ -756,9 +758,45 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in CropType() action");
                 return RedirectToDashboard();
             }
-            ViewBag.CropTypeList = await _fieldLogic.FetchCropTypes(model.CropGroupId ?? 0, model.FarmRB209CountryId);
+            List<CropTypeResponse> cropTypeList = await _fieldLogic.FetchCropTypes(model.CropGroupId ?? 0, model.FarmRB209CountryId);
+            if (cropTypeList.Count == 1)
+            {
+                model.CropTypeId = cropTypeList.FirstOrDefault().CropTypeId;
+                model.CropGroupName = await _fieldLogic.FetchCropGroupById(model.CropGroupId ?? 0);
+                model.CropTypeName = await _fieldLogic.FetchCropTypeById(model.CropTypeId ?? 0);
+                model = await _mannerEstimationLogic.SetMannerEstimationStep9(model);
+                return RedirectIfOneCropType(sid, model);
+            }
+            ViewBag.CropTypeList = cropTypeList.ToList();
             BindMannerFarmNameAndIdOnNavigation(sid);
             return View(model);
+        }
+
+        private IActionResult RedirectIfOneCropType(string? sid, MannerEstimationStep9ViewModel? model)
+        {
+            if (model == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in CropType() action");
+                return RedirectToDashboard();
+            }
+            MannerEstimationViewModel? mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
+            if (mannerEstimationViewModel == null)
+            {
+                _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in CropType() action");
+                return RedirectToDashboard();
+            }
+            mannerEstimationViewModel.IsSingleCropTypeInList = true;
+            _mannerEstimationLogic.SetMannerEstimationToSession(mannerEstimationViewModel);
+            if (model.CropTypeId != null && Enum.IsDefined(typeof(NMP.Commons.Enums.EarlyOrLateSownCropTypes), model.CropTypeId))
+            {
+                return RedirectToAction("SowingDate", new { sid = sid });
+            }
+            if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter))
+            {
+                return RedirectToAction(_applicationDateKey, new { sid = sid });
+            }
+
+            return (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedMannerEstimationId)) ? RedirectToAction(_updateFieldOrCropDataActionName, new { sid = sid }) : RedirectToAction(_manureGroupKey, new { sid = sid });
         }
 
         [HttpPost("CropType/{sessionId?}")]
@@ -800,7 +838,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in CropType() action");
                 return RedirectToDashboard();
             }
-            if (model.CropTypeId != null && Enum.IsDefined(typeof(NMP.Commons.Enums.EarlyOrLateSownCropTypes), model.CropTypeId) && model.IsCropTypeChange)
+            if (model.CropTypeId != null && Enum.IsDefined(typeof(NMP.Commons.Enums.EarlyOrLateSownCropTypes), model.CropTypeId))
             {
                 return RedirectToAction("SowingDate", new { sid = sessionId });
             }
@@ -1737,7 +1775,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             }
             foreach (var farm in farmList)
             {
-                (_, var fields) = await _fieldLogic.FetchFieldByFarmId(farm.ID??0, true.ToString());
+                (_, var fields) = await _fieldLogic.FetchFieldByFarmId(farm.ID ?? 0, true.ToString());
 
                 if (fields != null && fields.Any())
                 {
@@ -6307,6 +6345,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                     ViewBag.TotalValue = nitrogenValue + p2O5Value + potashValue;
                     ViewBag.FarmName = mannerFarm?.Name;
                     ViewBag.PostCode = mannerFarm?.Postcode;
+                    ViewBag.EstimateName = mannerEstimationResultResponse?.MannerEstimation?.Name;
                     ViewBag.CountryId = mannerFarm?.CountryID;
                     Country? country = await _mannerLogic.FetchCountryById(mannerFarm?.CountryID ?? 0);
                     if (country != null)
