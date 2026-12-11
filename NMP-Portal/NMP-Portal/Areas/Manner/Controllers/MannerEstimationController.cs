@@ -761,7 +761,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             List<CropTypeResponse> cropTypeList = await _fieldLogic.FetchCropTypes(model.CropGroupId ?? 0, model.FarmRB209CountryId);
             if (cropTypeList.Count == 1)
             {
-                model.CropTypeId = cropTypeList.First().CropTypeId;
+                model.CropTypeId = cropTypeList[0].CropTypeId;
                 model.CropGroupName = await _fieldLogic.FetchCropGroupById(model.CropGroupId ?? 0);
                 model.CropTypeName = await _fieldLogic.FetchCropTypeById(model.CropTypeId ?? 0);
                 model = await _mannerEstimationLogic.SetMannerEstimationStep9(model);
