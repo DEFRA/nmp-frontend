@@ -7,7 +7,7 @@
     string title = Resource.lblMannerEstimate;
     string heading = !string.IsNullOrWhiteSpace(Model.EncryptedSoilOrCropTypeChangeCounter) ? string.Format(Resource.lblWHenAreYouApplyingManureOnThisFieldForApplicationNumber, Model.ManureTypeName, Model.FieldName, Model.ApplicationNo) : string.Format(Resource.lblWhenAreYouApplyingManureOnThisField, Model.ManureTypeName, Model.FieldName);
 
-    ViewData["Title"] = $"{heading} {Resource.lblHyphen} {title}";
+    ViewData["Title"] = $"{heading} {Resource.lblHyphen} {title}";   
 }
 
 @section BeforeContent {
@@ -18,6 +18,10 @@
             if (Model.IsSowingDateAction)
             {
                 <govuk-back-link asp-action="SowingDate" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId">@Resource.lblBack</govuk-back-link>
+            }
+            else if (Model.IsSingleCropTypeInList)
+            {
+                <govuk-back-link asp-action="CropGroup" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId">@Resource.lblBack</govuk-back-link>
             }
             else
             {

@@ -2691,6 +2691,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Autumn crop nitrogen (N) uptake (per hectare).
+        /// </summary>
+        public static string lblAutumnCropNitrogenUptakePerHectare {
+            get {
+                return ResourceManager.GetString("lblAutumnCropNitrogenUptakePerHectare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} kg per hectare.
         /// </summary>
         public static string lblAutumnKgPerHectare {
@@ -4142,15 +4151,6 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop available nitrogen (N).
-        /// </summary>
-        public static string lblCropAvailableNitrogenNitrogen {
-            get {
-                return ResourceManager.GetString("lblCropAvailableNitrogenNitrogen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Crop available phosphate (P2O5).
         /// </summary>
         public static string lblCropAvailablePhosphate {
@@ -4174,6 +4174,15 @@ namespace NMP.Commons.Resources {
         public static string lblCropAvailableSulphur {
             get {
                 return ResourceManager.GetString("lblCropAvailableSulphur", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to current year.
+        /// </summary>
+        public static string lblCropCurrentYear {
+            get {
+                return ResourceManager.GetString("lblCropCurrentYear", resourceCulture);
             }
         }
         
@@ -11416,6 +11425,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to next grass crop – .
+        /// </summary>
+        public static string lblNextGrass {
+            get {
+                return ResourceManager.GetString("lblNextGrass", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Next year – {0}.
         /// </summary>
         public static string lblNextYearForReport {
@@ -12753,6 +12771,15 @@ namespace NMP.Commons.Resources {
         public static string lblOrganicMaterial {
             get {
                 return ResourceManager.GetString("lblOrganicMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Organic material analysis.
+        /// </summary>
+        public static string lblOrganicMaterialAnalysis {
+            get {
+                return ResourceManager.GetString("lblOrganicMaterialAnalysis", resourceCulture);
             }
         }
         

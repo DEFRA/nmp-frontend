@@ -8271,9 +8271,6 @@ following crop year 2</value>
   <data name="lblOrganicMaterialValue" xml:space="preserve">
     <value>Organic material value</value>
   </data>
-  <data name="lblCropAvailableNitrogenNitrogen" xml:space="preserve">
-    <value>Crop available nitrogen (N)</value>
-  </data>
   <data name="lblBackToResults" xml:space="preserve">
     <value>Back to results</value>
   </data>
@@ -8816,5 +8813,17 @@ following crop year 2</value>
   </data>
   <data name="MsgValidationForFieldAreaWithFieldName" xml:space="preserve">
     <value>Area spread must be lower than or equal to {0}'s organic material spreading area.</value>
+  </data>
+  <data name="lblAutumnCropNitrogenUptakePerHectare" xml:space="preserve">
+    <value>Autumn crop nitrogen (N) uptake (per hectare)</value>
+  </data>
+  <data name="lblOrganicMaterialAnalysis" xml:space="preserve">
+    <value>Organic material analysis</value>
+  </data>
+  <data name="lblNextGrass" xml:space="preserve">
+    <value>next grass crop – </value>
+  </data>
+  <data name="lblCropCurrentYear" xml:space="preserve">
+    <value>current year</value>
   </data>
 </root>

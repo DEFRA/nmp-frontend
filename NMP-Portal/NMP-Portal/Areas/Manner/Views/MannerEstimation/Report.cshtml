@@ -26,7 +26,8 @@
 
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-full nmax_header">
-            <span class="farm_name_span govuk-caption-l">@ViewBag.FarmName</span>
+            <span class="farm_name_span govuk-caption-l">
+                @string.Format("{0} – {1}", ViewBag.FarmName, ViewBag.EstimateName)</span>
             <h1 class="govuk-heading-l margin-bottom-twenty">@Resource.lblEstimateOfNutrientSupplyFromOrganicMaterial</h1>
 
             <ul class="govuk-list govuk-list--spaced margin-bottom-none">
@@ -99,8 +100,8 @@
                             <td class="govuk-table__cell">
                                     @{
                                         var manureUnit = application.IsManureTypeLiquid
-                                        ? Resource.lblMeterCubePerHa
-                                        : Resource.lblTonPerHa;
+                                        ? Resource.lblCubicMeters
+                                        : Resource.lbltonnes;
 
                                         var applicationRate = application.ApplicationRate != 0
                                         ? string.Format("{0:N0} {1}", application.ApplicationRate, manureUnit)
@@ -131,9 +132,9 @@
                             {
                                 <th scope="col" class="govuk-table__header">@Resource.lblApplication</th>
                             }
-                            <th scope="col" class="govuk-table__header">@Resource.lblAutumnCropNitrogenNUptake</th>
+                            <th scope="col" class="govuk-table__header">@Resource.lblAutumnCropNitrogenUptakePerHectare</th>
                             <th scope="col" class="govuk-table__header">@Resource.lblEndOfSoilDrainage</th>
-                            <th scope="col" class="govuk-table__header">@Resource.lblRainfallPostApplication</th>
+                            <th scope="col" class="govuk-table__header">@Resource.lblEffectiveRainfallAfterApplication</th>
                             <th scope="col" class="govuk-table__header">@Resource.lblWindSpeedAtApplications</th>
                             <th scope="col" class="govuk-table__header">@Resource.lblRainWithin6HoursOfApplication</th>
                             <th scope="col" class="govuk-table__header">@Resource.lblTopsoilMoisture</th>
@@ -151,7 +152,18 @@
                                 {
                                     <td class="govuk-table__cell">@conditionCount</td>
                                 }
-                                <td class="govuk-table__cell">@(condition.AutumnCropNitrogenUptake != 0 ? string.Format("{0:N0}{1}", condition.AutumnCropNitrogenUptake, Resource.lblkg) : "0")</td>
+                        @{
+                                    string autumnUpdtake=  string.Format("{0:N0}", condition.AutumnCropNitrogenUptake);
+                                    int applicationMonth = condition?.ApplicationDate != null ? condition.ApplicationDate.Value.Month : 0;
+                                }
+                                @if (applicationMonth >= 8 && applicationMonth <= 10)
+                                {
+                                <td class="govuk-table__cell">@(condition.AutumnCropNitrogenUptake != 0 ? string.Format(Resource.lblAutumnCropNitrogenPerHectare, autumnUpdtake) : "0")</td>
+                                }
+                                else
+                                {
+                                    <td class="govuk-table__cell">@Resource.lblHyphen</td>
+                                }
                                 <td class="govuk-table__cell">@condition.SoilDrainageEndDate.Value.ToLocalTime().Date.ToString("dd/MM/yyyy", CultureInfo.GetCultureInfo("en-GB"))</td>
                                 <td class="govuk-table__cell">@(condition.TotalRainfall != 0 ? string.Format("{0:N0}{1}", condition.TotalRainfall, Resource.lblmm) : "0")</td>
                                 <td class="govuk-table__cell">@condition.Windspeed</td>
@@ -164,7 +176,7 @@
                 </table>
             </div>
 
-            <h3 class="govuk-heading-s table-title">@Resource.lblManureAnalysis</h3>
+            <h3 class="govuk-heading-s table-title">@Resource.lblOrganicMaterialAnalysis</h3>
             <p class="govuk-body govuk-!-font-size-16">@Resource.lblValuesArePerCubicMetre</p>
             <table class="govuk-table data-table margin-bottom-none">
                 <tbody class="govuk-table__body">
@@ -259,7 +271,7 @@
                             <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN <br>@Resource.lblCurrentCrop</th>
                             @if (Model.MannerFieldAndCropDetails.MannerEstimation.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
                             {
-                                <th scope="row" class="govuk-table__header">@Resource.lblNextCropGroupCurrentYear</th>
+                                <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN<br />@Resource.lblNextGrass<br />@Resource.lblCropCurrentYear</th>
                             }
                             <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN <br>@Resource.lblFollowingCropYear2</th>
                             <th scope="row" class="govuk-table__header">@Resource.lblNitrogenSupplyEfficiency</th>
@@ -429,7 +441,7 @@
                         {
                             <th scope="row" class="govuk-table__header">@Resource.lblApplication</th>
                         }
-                        <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenNitrogen </th>
+                        <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN </th>
                         <th scope="row" class="govuk-table__header">@Resource.lblTotalPhosphate</th>
                         <th scope="row" class="govuk-table__header">@Resource.lblTotalPotashK2O</th>
                         <th scope="row" class="govuk-table__header">@Resource.lblTotalValue</th>
