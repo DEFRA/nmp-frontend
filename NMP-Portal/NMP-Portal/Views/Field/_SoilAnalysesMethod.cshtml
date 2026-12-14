@@ -9,28 +9,29 @@
         <govuk-radios-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
             @Resource.lblWhichSoilAnalysisMethodWasUsed
         </govuk-radios-fieldset-legend>
-       
-         <govuk-radios-hint>
-            <govuk-details>
-                <govuk-details-summary>
-                    @Resource.lblAboutSoilAnalysisMethods
-                </govuk-details-summary>
-
-                <govuk-details-text class="explanations">
-                    @Resource.lblSoilAnalysisMethodHintRb209
-                    <br />
-                    <br />
-                    @Resource.lblSoilAnalysisMethodHintSac
-                </govuk-details-text>
-            </govuk-details>
-        </govuk-radios-hint> 
-
+        <govuk-radios-hint>
+            @Resource.LblHintForSoilAnalysisMethod
+        </govuk-radios-hint>
         @if (ViewBag.SoilMethologiesList != null)
         {
             @foreach (var item in ViewBag.SoilMethologiesList)
             {
                 <govuk-radios-item value="@item.Value">
                     @item.Text
+                    <govuk-radios-item-hint>
+                    @if (Convert.ToInt32(item.Value) == (int)NMP.Commons.Enums.PhosphorusMethodology.Rb209)
+                    {
+                        @Resource.lblSoilAnalysisMethodRb209Hint
+                    }
+                    else if (Convert.ToInt32(item.Value) == (int)NMP.Commons.Enums.PhosphorusMethodology.Sac)
+                    {
+                        @Resource.lblSoilAnalysisMethodSacHint
+                    }
+
+        </govuk-radios-item-hint> 
+
+       
+                
                 </govuk-radios-item>
 
             }
@@ -38,3 +39,15 @@
 
     </govuk-radios-fieldset>
 </govuk-radios>
+<govuk-details>
+    <govuk-details-summary>
+        @Resource.lblAboutSoilAnalysisMethods
+    </govuk-details-summary>
+
+    <govuk-details-text class="explanations">
+        @Resource.lblSoilAnalysisMethodHintRb209
+        <br />
+        <br />
+        @Resource.lblSoilAnalysisMethodHintSac
+    </govuk-details-text>
+</govuk-details>
