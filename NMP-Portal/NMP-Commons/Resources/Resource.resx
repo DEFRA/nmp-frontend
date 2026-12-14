@@ -643,7 +643,7 @@
     <value>Enter a pH before continuing</value>
   </data>
   <data name="MsgEnterAPH" xml:space="preserve">
-    <value>Enter a pH between 0 and 9.9, to 1 decimal place maximum</value>
+    <value>Enter a pH between 0 and 9.9, to a maximum of 1 decimal place.</value>
   </data>
   <data name="MsgEnterADateAfter" xml:space="preserve">
     <value>Enter a date after DD/MM/YYYY</value>
@@ -7241,7 +7241,7 @@ Regulations</value>
     <value>soil mineral nitrogen (N) at 0 to 30cm</value>
   </data>
   <data name="MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces" xml:space="preserve">
-    <value>Enter an amount between {0} and {1} with 1 decimal places.</value>
+    <value>Enter an amount between {0} and {1}, to a maximum of 1 decimal places.</value>
   </data>
   <data name="lblNumberOfShootsForError" xml:space="preserve">
     <value>NumberOfShoots</value>
@@ -8809,7 +8809,7 @@ following crop year 2</value>
     <value>If you have multiple farms/holdings, include all the farmed area under this farm.</value>
   </data>
   <data name="MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces" xml:space="preserve">
-    <value>Enter an amount between {0} and {1} with 2 decimal places.</value>
+    <value>Enter an amount between {0} and {1}, to a maximum of 2 decimal places.</value>
   </data>
   <data name="MsgValidationForFieldArea" xml:space="preserve">
     <value>Area spread must be lower than or equal to the field's organic material spreading area.</value>
