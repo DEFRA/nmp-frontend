@@ -4,7 +4,10 @@
 @{
     string heading = string.Format(Resource.lblHowWasTheGrassManaged, Model.Crops[Model.PreviousGrassCurrentCounter].FieldName);
     ViewData["Title"] = (Model != null && !string.IsNullOrEmpty(Model.EncryptedIsCropUpdate)) ? $"{heading} {Resource.lblHyphen} {Resource.lblUpdateField}" : $"{heading} {Resource.lblHyphen} {Resource.lblAddField}";
-
+    @if(Model.Crops[Model.PreviousGrassCurrentCounter].CropOrder==2)
+    {
+        heading = string.Format(Resource.lblPreviousGrassManagementQuestionForDoubleCrop, Model.Crops[Model.PreviousGrassCurrentCounter].FieldName);
+    }
 
     ViewBag.CurrentStep = (int)NMP.Commons.Enums.CropWizardSteps.PreviousGrassManagement;
 

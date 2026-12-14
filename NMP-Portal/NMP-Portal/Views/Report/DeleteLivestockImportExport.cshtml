@@ -9,7 +9,7 @@
     var yesRemove = Convert.ToBoolean((int)NMP.Commons.Enums.TrueFalse.True);
     var noRemove = Convert.ToBoolean((int)NMP.Commons.Enums.TrueFalse.False);
     ViewBag.CurrentStep = (int)NMP.Commons.Enums.ReportWizardSteps.DeleteLivestockImportExport;
-
+    string importExport = Model.ImportExport == (int)NMP.Commons.Enums.ImportExport.Import ? Resource.lblImport.ToLower() : Resource.lblExport.ToLower();
 }
 
 @if (TempData["DeleteLivestockImportExportError"] != null)
@@ -33,7 +33,7 @@
                     <govuk-fieldset-legend class="govuk-fieldset__legend--l">
                         @title
                 </govuk-fieldset-legend>
-                <p class="govuk-body">@Resource.lblDeletLivestockImportExportContentOne</p>
+                    <p class="govuk-body">@string.Format(Resource.lblDeletLivestockImportExportContentOne, importExport)</p>
                 <govuk-radios class="govuk-radios--inline" for="@Model.IsDeleteLivestockImportExport">
                     <govuk-radios-fieldset>
                         <govuk-radios-fieldset-legend>
