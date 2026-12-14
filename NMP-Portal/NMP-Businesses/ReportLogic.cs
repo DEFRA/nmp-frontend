@@ -281,20 +281,19 @@ public class ReportLogic(ILogger<ReportLogic> logger, IReportService reportServi
         if (crop.Yield == null || standardYield == null || crop.CropTypeID == null)
             return 0;
 
-        decimal yield = crop.Yield.Value;
+        // Yield adjustment applies only when the user has entered a farm average yield
+        if (scotlandNMaxValue?.Any(x => x.CropTypeID == crop.CropTypeID) != true)
+            return 0;
 
-        if (scotlandNMaxValue?.Any(x => x.CropTypeID == crop.CropTypeID) == true)
-        {
-            var (farmAverageYieldList, _) = await _farmLogic.FetchFarmAverageYieldByFarmIdAndHarvestYear(farmId, crop.Year);
+        var (farmAverageYieldList, _) = await _farmLogic.FetchFarmAverageYieldByFarmIdAndHarvestYear(farmId, crop.Year);
 
-            var farmAverageYield = farmAverageYieldList?
-                .FirstOrDefault(x => x.CropTypeID == crop.CropTypeID);
+        var farmAverageYield = farmAverageYieldList?
+            .FirstOrDefault(x => x.CropTypeID == crop.CropTypeID);
 
-            if (farmAverageYield != null)
-            {
-                yield = farmAverageYield.AverageYield ?? 0;
-            }
-        }
+        if (farmAverageYield?.AverageYield == null)
+            return 0;
+
+        decimal yield = farmAverageYield.AverageYield.Value;
 
         if (yield <= standardYield.Value)
             return 0;
