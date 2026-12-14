@@ -2593,7 +2593,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         (NutrientsLoadingFarmDetail? nutrientsLoadingFarmDetails, _) = await _reportLogic.FetchNutrientsLoadingFarmDetailsByFarmIdAndYearAsync(model.FarmId ?? 0, model.Year ?? 0);
-        if (nutrientsLoadingFarmDetails != null && nutrientsLoadingFarmDetails.IsAnyLivestockExport.HasValue && ((model.IsAnyLivestockExport.HasValue&&!model.IsAnyLivestockExport.Value)|| !model.IsAnyLivestockExport.HasValue))
+        if (nutrientsLoadingFarmDetails != null && nutrientsLoadingFarmDetails.IsAnyLivestockExport.HasValue &&!nutrientsLoadingFarmDetails.IsAnyLivestockExport.Value && ((model.IsAnyLivestockExport.HasValue&&!model.IsAnyLivestockExport.Value)|| !model.IsAnyLivestockExport.HasValue))
         {
             model.IsAnyLivestockExport = nutrientsLoadingFarmDetails.IsAnyLivestockExport;
         }

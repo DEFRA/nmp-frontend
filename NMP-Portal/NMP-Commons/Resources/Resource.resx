@@ -643,7 +643,7 @@
     <value>Enter a pH before continuing</value>
   </data>
   <data name="MsgEnterAPH" xml:space="preserve">
-    <value>Enter a pH between 0 and 9.9, to 1 decimal place maximum</value>
+    <value>Enter a pH between 0 and 9.9, to a maximum of 1 decimal place.</value>
   </data>
   <data name="MsgEnterADateAfter" xml:space="preserve">
     <value>Enter a date after DD/MM/YYYY</value>
@@ -4960,7 +4960,7 @@ cubic metres per hectare  not set</value>
     <value>Enter the name of the person or organisation you are {0} from</value>
   </data>
   <data name="lblAddAnImportOrExportForYear" xml:space="preserve">
-    <value>Add an import or export for {0}</value>
+    <value>Add an {0} for {1}</value>
   </data>
   <data name="lblName" xml:space="preserve">
     <value>Name</value>
@@ -5062,7 +5062,7 @@ cubic metres per hectare  not set</value>
     <value>Dry Matter content</value>
   </data>
   <data name="lblUpdateAnOrganicMaterialImportOrExport" xml:space="preserve">
-    <value>Update an organic material import or export</value>
+    <value>Update an organic material {0}</value>
   </data>
   <data name="lblRemoveThis" xml:space="preserve">
     <value>remove this {0}</value>
@@ -5113,7 +5113,7 @@ cubic metres per hectare  not set</value>
     <value>Monthly totals for this {0} type in {1}</value>
   </data>
   <data name="lblDeletLivestockImportExportContentOne" xml:space="preserve">
-    <value>This will remove all the data about this import. You will not be able to get it back.</value>
+    <value>This will remove all the data about this {0}. You will not be able to get it back.</value>
   </data>
   <data name="lblRemoveAnOrganicMaterial" xml:space="preserve">
     <value>Remove an organic material {0}</value>
@@ -7241,7 +7241,7 @@ Regulations</value>
     <value>soil mineral nitrogen (N) at 0 to 30cm</value>
   </data>
   <data name="MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces" xml:space="preserve">
-    <value>Enter an amount between {0} and {1} with 1 decimal places.</value>
+    <value>Enter an amount between {0} and {1}, to a maximum of 1 decimal places.</value>
   </data>
   <data name="lblNumberOfShootsForError" xml:space="preserve">
     <value>NumberOfShoots</value>
@@ -8785,7 +8785,7 @@ following crop year 2</value>
     <value>Which Nitrate Vulnerable Zones (NVZ) are the fields at {0} in not set?</value>
   </data>
   <data name="lblFASSRUCTechnicalNotes" xml:space="preserve">
-    <value>FAS SRUC Technical Notes (RB209)</value>
+    <value>FAS SRUC Technical Notes</value>
   </data>
   <data name="lblPscIndex1Hint" xml:space="preserve">
     <value>Low phosphate binding (includes peaty and humose soils)</value>
@@ -8809,12 +8809,30 @@ following crop year 2</value>
     <value>If you have multiple farms/holdings, include all the farmed area under this farm.</value>
   </data>
   <data name="MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces" xml:space="preserve">
-    <value>Enter an amount between {0} and {1} with 2 decimal places.</value>
+    <value>Enter an amount between {0} and {1}, to a maximum of 2 decimal places.</value>
   </data>
   <data name="MsgValidationForFieldArea" xml:space="preserve">
     <value>Area spread must be lower than or equal to the field's organic material spreading area.</value>
   </data>
   <data name="MsgValidationForFieldAreaWithFieldName" xml:space="preserve">
     <value>Area spread must be lower than or equal to {0}'s organic material spreading area.</value>
+  </data>
+  <data name="lblSoilAnalysisMethodRb209Hint" xml:space="preserve">
+    <value>Results are shown as an Index from 0 to 9, for example 'P Index 2'</value>
+  </data>
+  <data name="lblSoilAnalysisMethodSacHint" xml:space="preserve">
+    <value>Results are shown as an Status, for example 'Moderate Minus (M-)'</value>
+  </data>
+  <data name="lblImportOrExportOfLivestockManure" xml:space="preserve">
+    <value>{0} of livestock manure</value>
+  </data>
+  <data name="LblHintForSoilAnalysisMethod" xml:space="preserve">
+    <value>If you're not sure. check how the results are shown on your lab report</value>
+  </data>
+  <data name="lblPreviousGrassManagementQuestionForDoubleCrop" xml:space="preserve">
+    <value>The previous crop for {0} was grass. How was the grass managed?</value>
+  </data>
+  <data name="lblValuesArePerCubicMetreOrPerTonne" xml:space="preserve">
+    <value>Values are per cubic metre or per tonne</value>
   </data>
 </root>

@@ -1494,7 +1494,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add an import or export for {0}.
+        ///   Looks up a localized string similar to Add an {0} for {1}.
         /// </summary>
         public static string lblAddAnImportOrExportForYear {
             get {
@@ -4781,7 +4781,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This will remove all the data about this import. You will not be able to get it back..
+        ///   Looks up a localized string similar to This will remove all the data about this {0}. You will not be able to get it back..
         /// </summary>
         public static string lblDeletLivestockImportExportContentOne {
             get {
@@ -6852,7 +6852,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to FAS SRUC Technical Notes (RB209).
+        ///   Looks up a localized string similar to FAS SRUC Technical Notes.
         /// </summary>
         public static string lblFASSRUCTechnicalNotes {
             get {
@@ -8049,6 +8049,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to If you&apos;re not sure. check how the results are shown on your lab report.
+        /// </summary>
+        public static string LblHintForSoilAnalysisMethod {
+            get {
+                return ResourceManager.GetString("LblHintForSoilAnalysisMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to For example, AA/12345/12345. This can help you reference your fields and plans in reports within this tool. It is not shared with any other organisation..
         /// </summary>
         public static string lblHintOfLPIDNumber {
@@ -8612,6 +8621,15 @@ namespace NMP.Commons.Resources {
         public static string lblImporting {
             get {
                 return ResourceManager.GetString("lblImporting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of livestock manure.
+        /// </summary>
+        public static string lblImportOrExportOfLivestockManure {
+            get {
+                return ResourceManager.GetString("lblImportOrExportOfLivestockManure", resourceCulture);
             }
         }
         
@@ -13918,6 +13936,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The previous crop for {0} was grass. How was the grass managed?.
+        /// </summary>
+        public static string lblPreviousGrassManagementQuestionForDoubleCrop {
+            get {
+                return ResourceManager.GetString("lblPreviousGrassManagementQuestionForDoubleCrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Price of nutrient.
         /// </summary>
         public static string lblPriceOfNutrient {
@@ -15786,6 +15813,24 @@ namespace NMP.Commons.Resources {
         public static string lblSoilAnalysisMethodHintSac {
             get {
                 return ResourceManager.GetString("lblSoilAnalysisMethodHintSac", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Results are shown as an Index from 0 to 9, for example &apos;P Index 2&apos;.
+        /// </summary>
+        public static string lblSoilAnalysisMethodRb209Hint {
+            get {
+                return ResourceManager.GetString("lblSoilAnalysisMethodRb209Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Results are shown as an Status, for example &apos;Moderate Minus (M-)&apos;.
+        /// </summary>
+        public static string lblSoilAnalysisMethodSacHint {
+            get {
+                return ResourceManager.GetString("lblSoilAnalysisMethodSacHint", resourceCulture);
             }
         }
         
@@ -18357,7 +18402,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Update an organic material import or export.
+        ///   Looks up a localized string similar to Update an organic material {0}.
         /// </summary>
         public static string lblUpdateAnOrganicMaterialImportOrExport {
             get {
@@ -18947,6 +18992,15 @@ namespace NMP.Commons.Resources {
         public static string lblValuesArePerCubicMetre {
             get {
                 return ResourceManager.GetString("lblValuesArePerCubicMetre", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Values are per cubic metre or per tonne.
+        /// </summary>
+        public static string lblValuesArePerCubicMetreOrPerTonne {
+            get {
+                return ResourceManager.GetString("lblValuesArePerCubicMetreOrPerTonne", resourceCulture);
             }
         }
         
@@ -23328,7 +23382,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter an amount between {0} and {1} with 1 decimal places..
+        ///   Looks up a localized string similar to Enter an amount between {0} and {1}, to a maximum of 1 decimal places..
         /// </summary>
         public static string MsgEnterAnAmountBetweenXAndYWithOneDecimalPlaces {
             get {
@@ -23337,7 +23391,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter an amount between {0} and {1} with 2 decimal places..
+        ///   Looks up a localized string similar to Enter an amount between {0} and {1}, to a maximum of 2 decimal places..
         /// </summary>
         public static string MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces {
             get {
@@ -23409,7 +23463,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter a pH between 0 and 9.9, to 1 decimal place maximum.
+        ///   Looks up a localized string similar to Enter a pH between 0 and 9.9, to a maximum of 1 decimal place..
         /// </summary>
         public static string MsgEnterAPH {
             get {
