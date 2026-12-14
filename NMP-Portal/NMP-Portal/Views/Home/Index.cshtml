@@ -28,8 +28,14 @@
        @if (ViewBag.Error != null || ViewBag.ServiceError != null)
         {
             <govuk-error-summary>
-                <govuk-error-summary-item href="#">@ViewBag.Error</govuk-error-summary-item>
-                <govuk-error-summary-item href="#">@ViewBag.ServiceError</govuk-error-summary-item>
+                @if (ViewBag.Error != null)
+                {
+                    <govuk-error-summary-item href="#">@ViewBag.Error</govuk-error-summary-item>
+                }
+                @if (ViewBag.ServiceError != null)
+                {
+                    <govuk-error-summary-item href="#">@ViewBag.ServiceError</govuk-error-summary-item>
+                }
             </govuk-error-summary>
         }
         <h1 class="govuk-heading-xl">
