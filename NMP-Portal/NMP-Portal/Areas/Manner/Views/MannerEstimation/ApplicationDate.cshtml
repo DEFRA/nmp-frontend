@@ -19,6 +19,10 @@
             {
                 <govuk-back-link asp-action="SowingDate" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId">@Resource.lblBack</govuk-back-link>
             }
+            else if (Model.IsSingleCropTypeInList)
+            {
+                <govuk-back-link asp-action="CropGroup" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId">@Resource.lblBack</govuk-back-link>
+            }
             else
             {
                 <govuk-back-link asp-action="CropType" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId">@Resource.lblBack</govuk-back-link>
