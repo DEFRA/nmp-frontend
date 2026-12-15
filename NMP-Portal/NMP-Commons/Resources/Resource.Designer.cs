@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -25475,6 +25475,15 @@ namespace NMP.Commons.Resources {
         public static string MsgSoilDrainageEndDate1stJan30Apr {
             get {
                 return ResourceManager.GetString("MsgSoilDrainageEndDate1stJan30Apr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This field has multiple applications of organic materials. If you edit the end of soil drainage date for one application, you should make sure you edit it to the same value for the other applications..
+        /// </summary>
+        public static string MsgSoilDrainageEndDateForMultipleApplication {
+            get {
+                return ResourceManager.GetString("MsgSoilDrainageEndDateForMultipleApplication", resourceCulture);
             }
         }
         
