@@ -26,10 +26,11 @@
 
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-full nmax_header">
-            <span class="farm_name_span govuk-caption-l">@string.Format("{0} – {1}", ViewBag.FarmName, ViewBag.EstimateName)</span>
+            <span class="farm_name_span govuk-caption-l">@ViewBag.FarmName</span>
                 <h1 class="govuk-heading-l margin-bottom-twenty">@Resource.lblEstimateOfNutrientSupplyFromOrganicMaterial</h1>
             <ul class="govuk-list govuk-list--spaced margin-bottom-none">
                 <li>@($"{ViewBag.PostCode}, {ViewBag.CountryName}")</li>
+                <li>@($"{Resource.lblReference}: {ViewBag.EstimateName}")</li>
                 <li>@string.Format(Resource.lblReportCreatedOn, DateTime.Now.Date.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")))</li>
             </ul>
             <hr class="separator_thirty">
