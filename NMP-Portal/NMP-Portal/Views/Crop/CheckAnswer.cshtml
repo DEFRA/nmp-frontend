@@ -1130,7 +1130,10 @@
                                 continue;
                             }
                             var questionText = string.Format(Resource.lblHowWasTheGrassManaged, crop.FieldName);
-
+                            @if (crop.CropOrder == 2)
+                            {
+                                questionText = string.Format(Resource.lblPreviousGrassManagementQuestionForDoubleCrop, crop.FieldName);
+                            }
                             var previousGrassName = crop.PreviousGrass.HasValue
                             ? previousGrassManagementList
                             .Where(x => x.PreviousGrassId == crop.PreviousGrass.Value)

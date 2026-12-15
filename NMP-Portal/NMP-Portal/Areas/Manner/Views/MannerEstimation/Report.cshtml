@@ -99,8 +99,8 @@
                             <td class="govuk-table__cell">
                                     @{
                                         var manureUnit = application.IsManureTypeLiquid
-                                        ? Resource.lblMeterCubePerHa
-                                        : Resource.lblTonPerHa;
+                                        ? Resource.lblCubicMeters
+                                        : Resource.lbltonnes;
 
                                         var applicationRate = application.ApplicationRate != 0
                                         ? string.Format("{0:N0} {1}", application.ApplicationRate, manureUnit)
@@ -165,7 +165,7 @@
             </div>
 
             <h3 class="govuk-heading-s table-title">@Resource.lblManureAnalysis</h3>
-            <p class="govuk-body govuk-!-font-size-16">@Resource.lblValuesArePerCubicMetre</p>
+            <p class="govuk-body govuk-!-font-size-16">@Resource.lblValuesArePerCubicMetreOrPerTonne</p>
             <table class="govuk-table data-table margin-bottom-none">
                 <tbody class="govuk-table__body">
                     <tr class="govuk-table__row">
@@ -429,7 +429,7 @@
                         {
                             <th scope="row" class="govuk-table__header">@Resource.lblApplication</th>
                         }
-                        <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenNitrogen </th>
+                        <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN</th>
                         <th scope="row" class="govuk-table__header">@Resource.lblTotalPhosphate</th>
                         <th scope="row" class="govuk-table__header">@Resource.lblTotalPotashK2O</th>
                         <th scope="row" class="govuk-table__header">@Resource.lblTotalValue</th>

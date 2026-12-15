@@ -4,24 +4,20 @@
 @{
     string action = string.Empty;
     string heading = string.Empty;
+    string importExport = Model.ImportExport == (int)NMP.Commons.Enums.ImportExport.Import ? Resource.lblImport.ToLower() : Resource.lblExport.ToLower();
     if (!string.IsNullOrWhiteSpace(Model.EncryptedId))
     {
-        heading = Resource.lblUpdateAnOrganicMaterialImportOrExport;
+        heading = string.Format(Resource.lblUpdateAnOrganicMaterialImportOrExport, importExport);
         action = Resource.lblUpdate;
     }
     else
     {
         action = Char.ToUpper(Resource.lblAdd[0]) + Resource.lblAdd.Substring(1);
-        heading = string.Format(Resource.lblAddAnImportOrExportForYear,
-        Model.Year);
+        heading = string.Format(Resource.lblAddAnImportOrExportForYear,importExport,Model.Year);
     }
 
-    ViewData["Title"] = $"{heading} {Resource.lblHyphen} {action} {Resource.lblImportsExportsOfLivestockManure}";
-    string importExport = "";
-    if (Model.IsImport == null)
-    {
-        importExport = Enum.GetName(typeof(NMP.Commons.Enums.ImportExport), Model.ImportExport);
-    }
+    ViewData["Title"] = $"{heading} {Resource.lblHyphen} {action} {string.Format(Resource.lblImportOrExportOfLivestockManure,importExport)}";
+   
 
     string unit = "";
     if (Model.IsManureTypeLiquid != null)
@@ -128,21 +124,7 @@
                             }
                         
                     }
-                    @if (Model.IsImport == null &&  Model.IsManageImportExport)
-                    {
-                        <govuk-summary-list-row>
-                            <govuk-summary-list-row-key class=@((!Model.ImportExport.HasValue) ? "govuk-error-message" : "")>
-                                @Resource.lblDoYouWantToAddAnImportOrAnExportOfLivestockManure
-                            </govuk-summary-list-row-key>
-                            <govuk-summary-list-row-value>
-                                @importExport
-                            </govuk-summary-list-row-value>
-                            <govuk-summary-list-row-actions>
-                                <govuk-summary-list-row-action asp-action="ImportExportOption" asp-controller="Report" asp-route-sessionId="@Model.SessionId">@Resource.lblChange<span class="govuk-visually-hidden">@Resource.lblDoYouWantToAddAnImportOrAnExportOfLivestockManure</span></govuk-summary-list-row-action>
-                            </govuk-summary-list-row-actions>
-                        </govuk-summary-list-row>
-                    }
-
+                  
                     <govuk-summary-list-row>
                         <govuk-summary-list-row-key class=@((!Model.ManureTypeId.HasValue) ? "govuk-error-message" : "")>
                             @string.Format(Resource.lblWhatTypeOfLivestockManureAreYouImportingOrExporting,

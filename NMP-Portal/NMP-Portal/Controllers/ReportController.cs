@@ -2593,7 +2593,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
         }
         BindNMPTFarmIdAndNameForNavigation(model);
         (NutrientsLoadingFarmDetail? nutrientsLoadingFarmDetails, _) = await _reportLogic.FetchNutrientsLoadingFarmDetailsByFarmIdAndYearAsync(model.FarmId ?? 0, model.Year ?? 0);
-        if (nutrientsLoadingFarmDetails != null && nutrientsLoadingFarmDetails.IsAnyLivestockExport.HasValue && ((model.IsAnyLivestockExport.HasValue&&!model.IsAnyLivestockExport.Value)|| !model.IsAnyLivestockExport.HasValue))
+        if (nutrientsLoadingFarmDetails != null && nutrientsLoadingFarmDetails.IsAnyLivestockExport.HasValue &&!nutrientsLoadingFarmDetails.IsAnyLivestockExport.Value && ((model.IsAnyLivestockExport.HasValue&&!model.IsAnyLivestockExport.Value)|| !model.IsAnyLivestockExport.HasValue))
         {
             model.IsAnyLivestockExport = nutrientsLoadingFarmDetails.IsAnyLivestockExport;
         }
@@ -7019,7 +7019,6 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
                 if (!string.IsNullOrWhiteSpace(model.EncryptedId))
                 {
                     Error? error = null;
-                    //pooja
                     int id = Convert.ToInt32(_reportDataProtector.Unprotect(model.EncryptedId));
                     (_, error) = await _reportLogic.DeleteNutrientsLoadingManureByIdAsync(id);
                     if (!string.IsNullOrWhiteSpace(error?.Message))
@@ -7066,7 +7065,6 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
     private IActionResult RedirectDeleteLivestockImportExportWithSuccessMsg(ReportViewModel model, Error error, string successMsg, List<NutrientsLoadingManures> nutrientsLoadingManureList)
     {
-        //pooja
         if (string.IsNullOrWhiteSpace(error?.Message) && nutrientsLoadingManureList.Count > 0)
         {
             if (nutrientsLoadingManureList.Any(x => x.Year.HasValue && x.Year.Value == model.Year))
@@ -7091,14 +7089,14 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             }
             else
             {
-                return RedirectToAction(_livestockManureNitrogenReportChecklist, new { r = successMsg });
+                return RedirectToAction(_livestockManureNitrogenReportChecklist, new { r = successMsg, sessionId = model.SessionId });
             }
         }
         else if (model.IsCheckList)
         {
             model = ResetReportDataFromSession(false,model.SessionId);
             SetReportDataToSession(model);
-            return RedirectToAction(_livestockManureNitrogenReportChecklist, new { r = successMsg });
+            return RedirectToAction(_livestockManureNitrogenReportChecklist, new { r = successMsg,sessionId = model.SessionId });
         }
         else
         {
@@ -7110,6 +7108,7 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
                 id = model.EncryptedFarmId,
                 q = _farmDataProtector.Protect(Resource.lblTrue),
                 r = successMsg,
+                sessionId = model.SessionId
             });
         }
     }
@@ -7701,7 +7700,6 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             (List<NutrientsLoadingLiveStockViewModel> nutrientsLoadingLiveStockList, error) = await _reportLogic.FetchLivestockByFarmIdAndYear(model.FarmId.Value, model.Year.Value, IsScotland(model));
             if (string.IsNullOrWhiteSpace(error?.Message))
             {
-                //pooja
                 return SuccessRedirectForDeleteNLLivestock(model, nutrientsLoadingLiveStockList);
             }
             else
@@ -7714,7 +7712,6 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
 
     private IActionResult SuccessRedirectForDeleteNLLivestock(ReportViewModel model, List<NutrientsLoadingLiveStockViewModel> nutrientsLoadingLiveStockList)
     {
-        //pooja
         string successMsg = _reportDataProtector.Protect(string.Format(Resource.lblYouHaveRemovedJourneyName, model.LivestockGroupName));
         bool Issuccess = true;
         if (nutrientsLoadingLiveStockList.Count > 0)
@@ -7725,7 +7722,9 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
                 q = model.EncryptedFarmId,
                 y = model.EncryptedHarvestYear,
                 r = successMsg,
-                t = _reportDataProtector.Protect(Issuccess.ToString())
+                t = _reportDataProtector.Protect(Issuccess.ToString()),
+                sessionId = model.SessionId
+
             });
         }
         else
@@ -7735,7 +7734,8 @@ public class ReportController(ILogger<ReportController> logger, IDataProtectionP
             return RedirectToAction(_livestockManureNitrogenReportChecklist, _report, new
             {
                 q = _reportDataProtector.Protect(Issuccess.ToString()),
-                r = successMsg
+                r = successMsg,
+                sessionId = model.SessionId
             });
         }
     }

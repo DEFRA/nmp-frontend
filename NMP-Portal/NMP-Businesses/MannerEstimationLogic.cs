@@ -982,18 +982,6 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         {
             return null;
         }
-        if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
-        {
-            mannerEstimationViewModel.MannerEstimationStep26.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
-            mannerEstimationViewModel.MannerEstimationStep26.ApplicationMethodCount = mannerEstimationViewModel.MannerEstimationStep23.ApplicationMethodCount;
-            var counter = mannerEstimationViewModel.SoilOrCropTypeChangeCounter;
-            var application = mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication.FirstOrDefault(x => x.ApplicationNo == counter);
-            if (application != null)
-            {
-                mannerEstimationViewModel.MannerEstimationStep26.ArableGrassConversion = mannerEstimationViewModel.MannerEstimationStep9.ArableGrassConversion;
-                mannerEstimationViewModel.MannerEstimationStep26.ApplicationNo = application.ApplicationNo;
-            }
-        }
         mannerEstimationViewModel.MannerEstimationStep26.ManureTypeName = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeName;
         mannerEstimationViewModel.MannerEstimationStep26.ManureTypeId = mannerEstimationViewModel.MannerEstimationStep12.ManureTypeId;
 
@@ -1019,6 +1007,19 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         mannerEstimationViewModel.MannerEstimationStep26.ManureGroupId = mannerEstimationViewModel.MannerEstimationStep11.ManureGroupId;
         mannerEstimationViewModel.MannerEstimationStep26.DefaultNutrientValue = mannerEstimationViewModel.MannerEstimationStep24.DefaultNutrientValue;
         mannerEstimationViewModel.MannerEstimationStep26.ClosedPeriod = mannerEstimationViewModel.MannerEstimationStep13.ClosedPeriod;
+        if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
+        {
+            mannerEstimationViewModel.MannerEstimationStep26.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
+            mannerEstimationViewModel.MannerEstimationStep26.ApplicationMethodCount = mannerEstimationViewModel.MannerEstimationStep23.ApplicationMethodCount;
+            var counter = mannerEstimationViewModel.SoilOrCropTypeChangeCounter;
+            var application = mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication.FirstOrDefault(x => x.ApplicationNo == counter);
+            if (application != null)
+            {
+                mannerEstimationViewModel.MannerEstimationStep26.ArableGrassConversion = mannerEstimationViewModel.MannerEstimationStep9.ArableGrassConversion;
+                mannerEstimationViewModel.MannerEstimationStep26.ApplicationNo = application.ApplicationNo;
+                mannerEstimationViewModel.MannerEstimationStep26.EncryptedMannerApplicationsId = application.EncryptedApplicationId;
+            }
+        }
         return mannerEstimationViewModel.MannerEstimationStep26;
     }
     public async Task<MannerEstimationStep26ViewModel?> SetMannerEstimationStep26(MannerEstimationStep26ViewModel mannerEstimationStep26)
@@ -1075,18 +1076,7 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         {
             return null;
         }
-        if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
-        {
-            mannerEstimationViewModel.MannerEstimationStep27.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
-
-            var counter = mannerEstimationViewModel.SoilOrCropTypeChangeCounter;
-            var application = mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication.FirstOrDefault(x => x.ApplicationNo == counter);
-            if (application != null)
-            {
-                mannerEstimationViewModel.MannerEstimationStep27.ArableGrassConversion = mannerEstimationViewModel.MannerEstimationStep9.ArableGrassConversion;
-                mannerEstimationViewModel.MannerEstimationStep27.ApplicationNo = application.ApplicationNo;
-            }
-        }
+        
         mannerEstimationViewModel.MannerEstimationStep27.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep27.EncryptedMannerApplicationsId = mannerEstimationViewModel.EncryptedMannerEstimationApplicationId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep27.IsComingForAddNewApplication = mannerEstimationViewModel.IsComingForAddNewApplication;
@@ -1114,6 +1104,20 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         mannerEstimationViewModel.MannerEstimationStep27.ApplicationDate = mannerEstimationViewModel.MannerEstimationStep13.ApplicationDate;
         mannerEstimationViewModel.MannerEstimationStep27.ManureGroupId = mannerEstimationViewModel.MannerEstimationStep11.ManureGroupId;
         mannerEstimationViewModel.MannerEstimationStep27.ClosedPeriod = mannerEstimationViewModel.MannerEstimationStep13.ClosedPeriod;
+        if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
+        {
+            mannerEstimationViewModel.MannerEstimationStep27.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
+
+            var counter = mannerEstimationViewModel.SoilOrCropTypeChangeCounter;
+            var application = mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication.FirstOrDefault(x => x.ApplicationNo == counter);
+            if (application != null)
+            {
+                mannerEstimationViewModel.MannerEstimationStep27.ArableGrassConversion = mannerEstimationViewModel.MannerEstimationStep9.ArableGrassConversion;
+                mannerEstimationViewModel.MannerEstimationStep27.ApplicationNo = application.ApplicationNo;
+                mannerEstimationViewModel.MannerEstimationStep27.EncryptedMannerApplicationsId = application.EncryptedApplicationId;
+
+            }
+        }
         return mannerEstimationViewModel.MannerEstimationStep27;
     }
     public async Task<MannerEstimationStep27ViewModel?> SetMannerEstimationStep27(MannerEstimationStep27ViewModel mannerEstimationStep27)
@@ -1148,18 +1152,6 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         {
             return null;
         }
-        if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
-        {
-            mannerEstimationViewModel.MannerEstimationStep28.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
-
-            var counter = mannerEstimationViewModel.SoilOrCropTypeChangeCounter;
-            var application = mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication.FirstOrDefault(x => x.ApplicationNo == counter);
-            if (application != null)
-            {
-                mannerEstimationViewModel.MannerEstimationStep28.ArableGrassConversion = mannerEstimationViewModel.MannerEstimationStep9.ArableGrassConversion;
-                mannerEstimationViewModel.MannerEstimationStep28.ApplicationNo = application.ApplicationNo;
-            }
-        }
         mannerEstimationViewModel.MannerEstimationStep28.EncryptedMannerEstimateId = mannerEstimationViewModel.EncryptedMannerEstimationId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep28.EncryptedMannerApplicationsId = mannerEstimationViewModel.EncryptedMannerEstimationApplicationId ?? string.Empty;
         mannerEstimationViewModel.MannerEstimationStep28.IsComingForAddNewApplication = mannerEstimationViewModel.IsComingForAddNewApplication;
@@ -1182,6 +1174,19 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         mannerEstimationViewModel.MannerEstimationStep28.ApplicationDate = mannerEstimationViewModel.MannerEstimationStep13.ApplicationDate;
         mannerEstimationViewModel.MannerEstimationStep28.ManureGroupId = mannerEstimationViewModel.MannerEstimationStep11.ManureGroupId;
         mannerEstimationViewModel.MannerEstimationStep28.ClosedPeriod = mannerEstimationViewModel.MannerEstimationStep13.ClosedPeriod;
+        if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication != null)
+        {
+            mannerEstimationViewModel.MannerEstimationStep28.EncryptedSoilOrCropTypeChangeCounter = mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter;
+
+            var counter = mannerEstimationViewModel.SoilOrCropTypeChangeCounter;
+            var application = mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication.FirstOrDefault(x => x.ApplicationNo == counter);
+            if (application != null)
+            {
+                mannerEstimationViewModel.MannerEstimationStep28.ArableGrassConversion = mannerEstimationViewModel.MannerEstimationStep9.ArableGrassConversion;
+                mannerEstimationViewModel.MannerEstimationStep28.ApplicationNo = application.ApplicationNo;
+                mannerEstimationViewModel.MannerEstimationStep28.EncryptedMannerApplicationsId = application.EncryptedApplicationId;
+            }
+        }
         return mannerEstimationViewModel.MannerEstimationStep28;
     }
     public async Task<MannerEstimationStep28ViewModel?> SetMannerEstimationStep28(MannerEstimationStep28ViewModel mannerEstimationStep28)
