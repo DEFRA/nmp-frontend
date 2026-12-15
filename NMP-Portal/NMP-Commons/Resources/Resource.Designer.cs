@@ -15826,7 +15826,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to RB209 soil analysis uses a sodium bicarbonate soil extract (Olsen’s method) for phosphorus (P), and an ammonium nitrate soil extract for potassium (K) and magnesium (Mg), and is typically used by laboratories in England and Wales. RB209 soil analysis will express values as an index of 0 to 9..
+        ///   Looks up a localized string similar to RB209 soil analysis uses a sodium bicarbonate soil extract (Olsen’s method) for phosphorus (P), and an ammonium nitrate soil extract for potassium (K) and magnesium (Mg), and is typically used by laboratories in England and Wales. RB209 soil analysis will express values as an Index of 0 to 9..
         /// </summary>
         public static string lblSoilAnalysisMethodHintRb209 {
             get {
@@ -15835,7 +15835,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SAC soil analysis uses an ammonium acetate soil extract (Modified Morgan’s method) for phosphorus (P), potassium (K) and magnesium (Mg) and is typically used by laboratories in Scotland. SAC soil analysis will express values as a status, e.g. Moderate (M), High (H), Very High (VH)..
+        ///   Looks up a localized string similar to SAC soil analysis uses an ammonium acetate soil extract (Modified Morgan’s method) for phosphorus (P), potassium (K) and magnesium (Mg) and is typically used by laboratories in Scotland. SAC soil analysis will express values as a Status, e.g. Moderate Minus (M-), High (H), Very High (VH)..
         /// </summary>
         public static string lblSoilAnalysisMethodHintSac {
             get {
@@ -15844,7 +15844,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Results are shown as an Index from 0 to 9, for example &apos;P Index 2&apos;.
+        ///   Looks up a localized string similar to Results are shown as an Index from 0 to 9, for example ‘P Index 2’.
         /// </summary>
         public static string lblSoilAnalysisMethodRb209Hint {
             get {
@@ -15853,7 +15853,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Results are shown as an Status, for example &apos;Moderate Minus (M-)&apos;.
+        ///   Looks up a localized string similar to Results are shown as a Status, for example ‘Moderate Minus (M-)’.
         /// </summary>
         public static string lblSoilAnalysisMethodSacHint {
             get {
