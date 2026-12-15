@@ -8271,9 +8271,6 @@ following crop year 2</value>
   <data name="lblOrganicMaterialValue" xml:space="preserve">
     <value>Organic material value</value>
   </data>
-  <data name="lblCropAvailableNitrogenNitrogen" xml:space="preserve">
-    <value>Crop available nitrogen (N)</value>
-  </data>
   <data name="lblBackToResults" xml:space="preserve">
     <value>Back to results</value>
   </data>
@@ -8653,10 +8650,10 @@ following crop year 2</value>
     <value>Add last year's history to crop details for {0}.</value>
   </data>
   <data name="lblSoilAnalysisMethodHintRb209" xml:space="preserve">
-    <value>RB209 soil analysis uses a sodium bicarbonate soil extract (Olsen’s method) for phosphorus (P), and an ammonium nitrate soil extract for potassium (K) and magnesium (Mg), and is typically used by laboratories in England and Wales. RB209 soil analysis will express values as an index of 0 to 9.</value>
+    <value>RB209 soil analysis uses a sodium bicarbonate soil extract (Olsen’s method) for phosphorus (P), and an ammonium nitrate soil extract for potassium (K) and magnesium (Mg), and is typically used by laboratories in England and Wales. RB209 soil analysis will express values as an Index of 0 to 9.</value>
   </data>
   <data name="lblSoilAnalysisMethodHintSac" xml:space="preserve">
-    <value>SAC soil analysis uses an ammonium acetate soil extract (Modified Morgan’s method) for phosphorus (P), potassium (K) and magnesium (Mg) and is typically used by laboratories in Scotland. SAC soil analysis will express values as a status, e.g. Moderate (M), High (H), Very High (VH).</value>
+    <value>SAC soil analysis uses an ammonium acetate soil extract (Modified Morgan’s method) for phosphorus (P), potassium (K) and magnesium (Mg) and is typically used by laboratories in Scotland. SAC soil analysis will express values as a Status, e.g. Moderate Minus (M-), High (H), Very High (VH).</value>
   </data>
   <data name="MsgEnterFreshWeightYield" xml:space="preserve">
     <value>Enter fresh weight yield for {0}</value>
@@ -8818,10 +8815,10 @@ following crop year 2</value>
     <value>Area spread must be lower than or equal to {0}'s organic material spreading area.</value>
   </data>
   <data name="lblSoilAnalysisMethodRb209Hint" xml:space="preserve">
-    <value>Results are shown as an Index from 0 to 9, for example 'P Index 2'</value>
+    <value>Results are shown as an Index from 0 to 9, for example ‘P Index 2’</value>
   </data>
   <data name="lblSoilAnalysisMethodSacHint" xml:space="preserve">
-    <value>Results are shown as an Status, for example 'Moderate Minus (M-)'</value>
+    <value>Results are shown as a Status, for example ‘Moderate Minus (M-)’</value>
   </data>
   <data name="lblImportOrExportOfLivestockManure" xml:space="preserve">
     <value>{0} of livestock manure</value>
@@ -8834,5 +8831,8 @@ following crop year 2</value>
   </data>
   <data name="lblValuesArePerCubicMetreOrPerTonne" xml:space="preserve">
     <value>Values are per cubic metre or per tonne</value>
+  </data>
+  <data name="lblCropAvailableNitrogenNitrogen" xml:space="preserve">
+    <value>Crop available nitrogen (N)</value>
   </data>
 </root>
