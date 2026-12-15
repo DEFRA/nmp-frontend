@@ -4826,17 +4826,6 @@ namespace NMP.Portal.Areas.Manner.Controllers
             return View(model);
         }
 
-        private async Task SoilDrainageEndDateBinding(MannerEstimationStep32ViewModel? model)
-        {
-            if (model.SoilDrainageEndDate == null)
-            {
-                model.SoilDrainageEndDate = await FetchSoilDrainageEndDateOfOtherApplications();
-            }
-            if (model.SoilDrainageEndDate == null)
-            {
-                BindSoilDraingeDate(model);
-            }
-        }
 
         [HttpPost("ConditionsAffectingNutrients/{sessionId?}")]
         [ValidateAntiForgeryToken]
@@ -4912,6 +4901,18 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 return View(model);
             }
 
+        }
+
+        private async Task SoilDrainageEndDateBinding(MannerEstimationStep32ViewModel? model)
+        {
+            if (model.SoilDrainageEndDate == null)
+            {
+                model.SoilDrainageEndDate = await FetchSoilDrainageEndDateOfOtherApplications();
+            }
+            if (model.SoilDrainageEndDate == null)
+            {
+                BindSoilDraingeDate(model);
+            }
         }
         private async Task<(string sessionId, MannerEstimationViewModel? mannerEstimationViewModel)> BindDataWithNewSessionId(int mannerEstimateId)
         {
