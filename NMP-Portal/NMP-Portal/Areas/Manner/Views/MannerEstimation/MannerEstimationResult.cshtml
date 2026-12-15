@@ -561,7 +561,7 @@
                                 @mannerEstimation.SowingDate.ToLocalTime().ToString("dd MMMM yyyy")
                             </td>
                             <td class="govuk-table__cell">
-                                @if (mannerEstimation.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterWheat || mannerEstimation.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape)
+                                @if (Enum.IsDefined(typeof(NMP.Commons.Enums.EarlyOrLateSownCropTypes), mannerEstimation.CropTypeID))
                                 {
                                     <a class="govuk-link" asp-action="BindSoilOrCropTypeChangeData" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId" asp-route-actionName="@ViewBag.SowingDateAction" asp-route-q="@ViewBag.EncryptedEstimateId">
                                         @Resource.lblChange
