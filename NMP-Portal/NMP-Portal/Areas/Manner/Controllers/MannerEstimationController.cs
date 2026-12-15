@@ -7233,6 +7233,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             for (int i = 0; i < model.SoilTypeOrCropTypeChangeMannerEstimationApplication.Count; i++)
             {
                 model.SoilTypeOrCropTypeChangeMannerEstimationApplication[i].ApplicationNo = counter;
+                model.SoilTypeOrCropTypeChangeMannerEstimationApplication[i].EncryptedApplicationId = _mannerEstimationProtector.Protect(model.SoilTypeOrCropTypeChangeMannerEstimationApplication[i].ID.ToString());
 
                 counter++;
             }
