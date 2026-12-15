@@ -4743,14 +4743,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                     model.AutumnCropNitrogenUptake = await BuildAutumnCropNitrogenUptakeAsync(model);
                 }
                 //Soil drainage end date
-                if (model.SoilDrainageEndDate == null)
-                {
-                    model.SoilDrainageEndDate = await FetchSoilDrainageEndDateOfOtherApplications();
-                }
-                if (model.SoilDrainageEndDate == null)
-                {
-                    BindSoilDraingeDate(model);
-                }
+                await SoilDrainageEndDateBinding(model);
 
                 // Rainfall within 6 hours
                 RainTypeResponse rainType;
@@ -4832,6 +4825,19 @@ namespace NMP.Portal.Areas.Manner.Controllers
 
             return View(model);
         }
+
+        private async Task SoilDrainageEndDateBinding(MannerEstimationStep32ViewModel? model)
+        {
+            if (model.SoilDrainageEndDate == null)
+            {
+                model.SoilDrainageEndDate = await FetchSoilDrainageEndDateOfOtherApplications();
+            }
+            if (model.SoilDrainageEndDate == null)
+            {
+                BindSoilDraingeDate(model);
+            }
+        }
+
         [HttpPost("ConditionsAffectingNutrients/{sessionId?}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConditionsAffectingNutrients([FromRoute] string? sessionId, MannerEstimationStep32ViewModel model)
