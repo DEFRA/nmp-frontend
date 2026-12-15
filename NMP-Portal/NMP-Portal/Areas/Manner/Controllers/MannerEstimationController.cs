@@ -2333,7 +2333,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 {
                     mannerEstimationViewModel.IsSowingDateChange = true;
                 }
-                if (mannerEstimationViewModel != null && !string.IsNullOrWhiteSpace(mannerEstimationViewModel?.EncryptedMannerEstimationId)&&mannerEstimationViewModel.IsSowingDateChange)
+                if (mannerEstimationViewModel != null && !string.IsNullOrWhiteSpace(mannerEstimationViewModel?.EncryptedMannerEstimationId) && mannerEstimationViewModel.IsSowingDateChange && mannerEstimationViewModel.IsComingForSowingDateChange)
                 {
                     await _mannerEstimationLogic.SetMannerEstimationStep20(model);
                     return RedirectToAction(_conditionsAffectingNutrients, new { sid = sessionId });
@@ -3665,6 +3665,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             ViewBag.SubSoilAction = _mannerEstimationProtector.Protect(_subSoilKey);
             ViewBag.CropGroupAction = _mannerEstimationProtector.Protect(_cropGroupKey);
             ViewBag.CropTypeAction = _mannerEstimationProtector.Protect(_cropTypeKey);
+            ViewBag.SowingDateAction = _mannerEstimationProtector.Protect(_sowingDate);
 
 
 
@@ -7251,7 +7252,10 @@ namespace NMP.Portal.Areas.Manner.Controllers
             _mannerEstimationLogic.SetMannerEstimationToSession(model);
 
             await BindDataInModelIfSoilOrCropTypeChange(model);
-
+            if (actionForRedirect.Equals(_sowingDate))
+            {
+                model.IsComingForSowingDateChange = true;
+            }
             _mannerEstimationLogic.SetMannerEstimationToSession(model);
 
             return RedirectToAction(actionForRedirect, _mannerEstimationKey, new { sid = sid });

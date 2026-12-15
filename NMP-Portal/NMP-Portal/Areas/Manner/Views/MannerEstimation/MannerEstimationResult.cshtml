@@ -424,7 +424,7 @@
                             @mannerFarm.Name
                         </td>
                         <td class="govuk-table__cell">
-                            <a class="govuk-link" href="#">                                
+                            <a class="govuk-link" href="#">
                                 <span class="govuk-visually-hidden">@(Resource.lblFarmName)</span>
                             </a>
                         </td>
@@ -456,17 +456,17 @@
 
                     @if (mannerFarm.CountryID != (int)NMP.Commons.Enums.FarmCountry.Scotland)
                     {
-                    <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">@Resource.lblRegisteredOrganicProducerOnly</th>
-                        <td class="govuk-table__cell">
-                            @registeredOrganicProducer
-                        </td>
-                        <td class="govuk-table__cell">
-                            <a class="govuk-link" href="#">
-                                <span class="govuk-visually-hidden">@(Resource.lblRegisteredOrganicProducerOnly)</span>
-                            </a>
-                        </td>
-                    </tr>
+                        <tr class="govuk-table__row">
+                            <th scope="row" class="govuk-table__header">@Resource.lblRegisteredOrganicProducerOnly</th>
+                            <td class="govuk-table__cell">
+                                @registeredOrganicProducer
+                            </td>
+                            <td class="govuk-table__cell">
+                                <a class="govuk-link" href="#">
+                                    <span class="govuk-visually-hidden">@(Resource.lblRegisteredOrganicProducerOnly)</span>
+                                </a>
+                            </td>
+                        </tr>
                     }
                     
                     <tr class="govuk-table__row">
@@ -482,20 +482,20 @@
                         </td>
                     </tr>
 
-                     @if (mannerFarm.CountryID != (int)NMP.Commons.Enums.FarmCountry.Wales)
+                    @if (mannerFarm.CountryID != (int)NMP.Commons.Enums.FarmCountry.Wales)
                     {
-                    <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">@Resource.lblIsInsideANitrateVulnerableZone</th>
-                        <td class="govuk-table__cell">
-                            @isWithinNVZ
-                        </td>
-                        <td class="govuk-table__cell">
-                            <a class="govuk-link" asp-action="NVZField" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId" asp-route-q="@ViewBag.EncryptedEstimateId">
-                                @Resource.lblChange
-                                <span class="govuk-visually-hidden">@(Resource.lblIsInsideANitrateVulnerableZone)</span>
-                            </a>
-                        </td>
-                    </tr>
+                        <tr class="govuk-table__row">
+                            <th scope="row" class="govuk-table__header">@Resource.lblIsInsideANitrateVulnerableZone</th>
+                            <td class="govuk-table__cell">
+                                @isWithinNVZ
+                            </td>
+                            <td class="govuk-table__cell">
+                                <a class="govuk-link" asp-action="NVZField" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId" asp-route-q="@ViewBag.EncryptedEstimateId">
+                                    @Resource.lblChange
+                                    <span class="govuk-visually-hidden">@(Resource.lblIsInsideANitrateVulnerableZone)</span>
+                                </a>
+                            </td>
+                        </tr>
                     }
 
                     <tr class="govuk-table__row">
@@ -543,13 +543,13 @@
                             @mannerEstimation.CropTypeName
                         </td>
                         <td class="govuk-table__cell">
-                            @if (mannerEstimation.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass && mannerEstimation.CropTypeID!= (int)NMP.Commons.Enums.CropTypes.Other)
-                                    {
-                                        <a class="govuk-link" asp-action="BindSoilOrCropTypeChangeData" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId" asp-route-actionName="@ViewBag.CropTypeAction" asp-route-q="@ViewBag.EncryptedEstimateId">
-                                            @Resource.lblChange
-                                            <span class="govuk-visually-hidden">@(Resource.lblCropType)</span>
-                                        </a>
-                                    }
+                            @if (mannerEstimation.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass && mannerEstimation.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Other)
+                            {
+                                <a class="govuk-link" asp-action="BindSoilOrCropTypeChangeData" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId" asp-route-actionName="@ViewBag.CropTypeAction" asp-route-q="@ViewBag.EncryptedEstimateId">
+                                    @Resource.lblChange
+                                    <span class="govuk-visually-hidden">@(Resource.lblCropType)</span>
+                                </a>
+                            }
                         </td>
                     </tr>
 
@@ -561,10 +561,21 @@
                                 @mannerEstimation.SowingDate.ToLocalTime().ToString("dd MMMM yyyy")
                             </td>
                             <td class="govuk-table__cell">
-                                <a class="govuk-link" asp-action="SowingDate" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId" asp-route-q="@ViewBag.EncryptedEstimateId">
-                                    @Resource.lblChange
-                                    <span class="govuk-visually-hidden">@(Resource.lblPlantingDate)</span>
-                                </a>
+                                @if (mannerEstimation.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterWheat || mannerEstimation.CropTypeID == (int)NMP.Commons.Enums.CropTypes.WinterOilseedRape)
+                                {
+                                    <a class="govuk-link" asp-action="BindSoilOrCropTypeChangeData" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId" asp-route-actionName="@ViewBag.SowingDateAction" asp-route-q="@ViewBag.EncryptedEstimateId">
+                                        @Resource.lblChange
+                                        <span class="govuk-visually-hidden">@(Resource.lblPlantingDate)</span>
+                                    </a>
+                                
+                                }
+                                else
+                                {
+                                    <a class="govuk-link" asp-action="SowingDate" asp-controller="MannerEstimation" asp-route-sid="@ViewBag.SessionId" asp-route-q="@ViewBag.EncryptedEstimateId">
+                                        @Resource.lblChange
+                                        <span class="govuk-visually-hidden">@(Resource.lblPlantingDate)</span>
+                                    </a>
+                                }
                             </td>
                         </tr>
                     }
