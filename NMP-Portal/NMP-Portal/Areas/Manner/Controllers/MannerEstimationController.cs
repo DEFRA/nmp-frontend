@@ -2314,29 +2314,34 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 BindMannerFarmNameAndIdOnNavigation(sessionId);
                 if (model.SowingDate != null)
                 {
-                    ValidateCropSpecificRules(model);
-                    model = await _mannerEstimationLogic.SetMannerEstimationStep20(model);
+                    ValidateCropSpecificRules(model);                    
                 }
-                if (!ModelState.IsValid)
-                {
-                    model = _mannerEstimationLogic.GetMannerEstimationStep20();
-                    if (model == null)
-                    {
-                        _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SowingDate() action");
-                        return RedirectToDashboard();
-                    }
-                    return View(model);
-                }
-
-                model = await _mannerEstimationLogic.SetMannerEstimationStep20(model);
-                if (model == null)
+                MannerEstimationStep20ViewModel? mannerEstimationStep20ViewModel = _mannerEstimationLogic.GetMannerEstimationStep20();
+                if (mannerEstimationStep20ViewModel == null)
                 {
                     _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SowingDate() action");
                     return RedirectToDashboard();
                 }
-
+                if (!ModelState.IsValid)
+                {
+                    mannerEstimationStep20ViewModel.SowingDate = model.SowingDate;
+                    return View(mannerEstimationStep20ViewModel);
+                }
                 MannerEstimationViewModel? mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
-                if (mannerEstimationViewModel != null && !string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter))
+                if (mannerEstimationViewModel != null && mannerEstimationStep20ViewModel.SowingDate != model.SowingDate&&!mannerEstimationViewModel.IsCropTypeChange)
+                {
+                    mannerEstimationViewModel.IsSowingDateChange = true;
+                    _mannerEstimationLogic.SetMannerEstimationToSession(mannerEstimationViewModel);
+                }
+                if (mannerEstimationViewModel != null && !string.IsNullOrWhiteSpace(mannerEstimationViewModel?.EncryptedMannerEstimationId) && mannerEstimationViewModel.IsSowingDateChange && mannerEstimationViewModel.IsComingForSowingDateChange)
+                {
+                    await _mannerEstimationLogic.SetMannerEstimationStep20(model);
+                    return RedirectToAction(_conditionsAffectingNutrients, new { sid = sessionId });
+                }
+
+                await _mannerEstimationLogic.SetMannerEstimationStep20(model);
+
+                if (mannerEstimationViewModel != null && !string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && (mannerEstimationViewModel.IsCropGroupChange || mannerEstimationViewModel.IsCropTypeChange))
                 {
                     return RedirectToAction(_applicationDateKey, new { sid = sessionId });
                 }
@@ -3660,6 +3665,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
             ViewBag.SubSoilAction = _mannerEstimationProtector.Protect(_subSoilKey);
             ViewBag.CropGroupAction = _mannerEstimationProtector.Protect(_cropGroupKey);
             ViewBag.CropTypeAction = _mannerEstimationProtector.Protect(_cropTypeKey);
+            ViewBag.SowingDateAction = _mannerEstimationProtector.Protect(_sowingDate);
 
 
 
@@ -4966,8 +4972,14 @@ namespace NMP.Portal.Areas.Manner.Controllers
                     mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter = _mannerEstimationProtector.Protect(mannerEstimationViewModel.SoilOrCropTypeChangeCounter.ToString());
                     await BindDataInModelIfSoilOrCropTypeChange(mannerEstimationViewModel);
                     _mannerEstimationLogic.SetMannerEstimationToSession(mannerEstimationViewModel);
+                    if (mannerEstimationViewModel.IsSowingDateChange && mannerEstimationViewModel.IsComingForSowingDateChange)
+                    {
+                        return RedirectToAction(_conditionsAffectingNutrients, new { sid = sid });
+                    }
                 }
+
             }
+
             return RedirectToAction(_applicationDateKey, new { sid = sid });
         }
         [HttpGet("UpdateOnSoilTypeChange/{sid?}")]
@@ -5004,7 +5016,18 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 return RedirectToDashboard();
             }
             MannerEstimationStep26ViewModel? mannerEstimationStep26ViewModel = estimationViewModel.MannerEstimationStep26;
-
+            if (estimationViewModel.IsSowingDateChange && estimationViewModel.IsComingForSowingDateChange)
+            {
+                if (estimationViewModel.SoilOrCropTypeChangeCounter != 1)
+                {
+                    estimationViewModel.SoilOrCropTypeChangeCounter--;
+                    await BindDataInModelIfSoilOrCropTypeChange(estimationViewModel, false);
+                    _mannerEstimationLogic.SetMannerEstimationToSession(estimationViewModel);
+                }
+                estimationViewModel.EncryptedSoilOrCropTypeChangeCounter = _mannerEstimationProtector.Protect(estimationViewModel.SoilOrCropTypeChangeCounter.ToString());
+                _mannerEstimationLogic.SetMannerEstimationToSession(estimationViewModel);
+                return RedirectToAction(_conditionsAffectingNutrients, new { sid = sid });
+            }
             if (mannerEstimationStep26ViewModel.ApplicationRateMethod.HasValue && (mannerEstimationStep26ViewModel.ApplicationRateMethod.Value == (int)NMP.Commons.Enums.ApplicationRate.EnterAnApplicationRate))
             {
                 return RedirectToAction("ManualApplicationRate", new { sid = sid });
@@ -7298,7 +7321,10 @@ namespace NMP.Portal.Areas.Manner.Controllers
             _mannerEstimationLogic.SetMannerEstimationToSession(model);
 
             await BindDataInModelIfSoilOrCropTypeChange(model);
-
+            if (actionForRedirect.Equals(_sowingDate))
+            {
+                model.IsComingForSowingDateChange = true;
+            }
             _mannerEstimationLogic.SetMannerEstimationToSession(model);
 
             return RedirectToAction(actionForRedirect, _mannerEstimationKey, new { sid = sid });

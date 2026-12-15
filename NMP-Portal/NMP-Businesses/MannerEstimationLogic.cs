@@ -768,7 +768,11 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         }
         mannerEstimationViewModel.MannerEstimationStep20 = mannerEstimationStep20;
         mannerEstimationViewModel.MannerEstimationStep9.MannerCropTypeId = await BindMannerCropTypeId(mannerEstimationStep20, mannerEstimationViewModel.MannerEstimationStep9.CropTypeId.Value);
-
+        if(mannerEstimationViewModel.IsSowingDateChange&&mannerEstimationViewModel.IsComingForSowingDateChange)
+        {
+            mannerEstimationViewModel.MannerEstimationStep32.AutumnCropNitrogenUptake = null;
+          await  SetMannerEstimationStep32(mannerEstimationViewModel.MannerEstimationStep32);
+        }
         SetMannerEstimationToSession(mannerEstimationViewModel);
         return GetMannerEstimationStep20();
     }
@@ -1441,7 +1445,7 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         mannerEstimationViewModel.MannerEstimationStep32.ApplicationMethodCount = mannerEstimationViewModel.MannerEstimationStep23.ApplicationMethodCount;
         mannerEstimationViewModel.MannerEstimationStep32.IsManureTypeChange = mannerEstimationViewModel.MannerEstimationStep12.IsManureTypeChange;
         mannerEstimationViewModel.MannerEstimationStep32.CropTypeName = await _rb209Service.FetchCropTypeByIdAsync(mannerEstimationViewModel.MannerEstimationStep32.CropTypeId.Value);
-
+        mannerEstimationViewModel.MannerEstimationStep32.IsSowingDateChange = mannerEstimationViewModel.IsSowingDateChange && mannerEstimationViewModel.IsComingForSowingDateChange;        
         return mannerEstimationViewModel.MannerEstimationStep32;
     }
     public async Task<MannerEstimationStep32ViewModel?> SetMannerEstimationStep32(MannerEstimationStep32ViewModel mannerEstimationStep32)

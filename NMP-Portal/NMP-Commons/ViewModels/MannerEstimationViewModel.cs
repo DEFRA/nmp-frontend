@@ -124,6 +124,8 @@ namespace NMP.Commons.ViewModels
         public int? OldCropTypeId { get; set; }
         public bool IsCropGroupChange { get; set; } = false;
         public bool IsSingleCropTypeInList { get; set; } = false;
+        public bool IsSowingDateChange { get; set; } = false;
+        public bool IsComingForSowingDateChange { get; set; } = false;
     }
 }
 
