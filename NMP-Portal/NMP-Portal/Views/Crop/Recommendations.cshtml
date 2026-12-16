@@ -178,7 +178,7 @@
                                         
                                         @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.WinterWheat || crop.CropInfo1 != (int)NMP.Commons.Enums.CropInfoOne.Milling)
                                         {
-                                           <h2 class="govuk-heading-s">
+                                            <h2 class="govuk-heading-s">
                                                 @Resource.lblAboutYourNitrogenRecommendation
                                             </h2>
                                             <p class="govuk-body-m margin-bottom-forty">
@@ -488,22 +488,87 @@
                                                 <td class="govuk-table__cell">@((!string.IsNullOrWhiteSpace(crop.DefoliationSequenceName)) ? crop.DefoliationSequenceName : Resource.lblNotEntered)</td>
                                             </tr>
                                         }
-                                        @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass || (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.Grass))
+                                        @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.England && (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass || (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.Grass)))
                                         {
+                                                <tr class="govuk-table__row">
+                                                    <th class="govuk-table__cell" scope="row">
+                                                        @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass)
+                                                        {
+                                                            @Resource.lblEstimatedYield
+                                                        }
+                                                        else
+                                                        {
+                                                            @Resource.lblTotalAnnualTargetDryMatterYield
+                                                        }
+                                                    </th>
+                                                    <td class="govuk-table__cell">@(crop.Yield == null ? Resource.lblNotEntered : string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N1}", crop.Yield)))</td>
+                                                </tr>
+                                             
+                                           
+                                        }
+                                        else
+                                        {
+                                          var targetYield = crop.Yield;
+                                                    
+                                                    
                                             <tr class="govuk-table__row">
                                                 <th class="govuk-table__cell" scope="row">
                                                     @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass)
                                                     {
                                                         @Resource.lblEstimatedYield
                                                     }
-                                                    else
+                                                    else if (crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.GrassWithLowClover)
                                                     {
-                                                        @Resource.lblTotalAnnualTargetDryMatterYield
+                                                        @Resource.lblTotalDryMatterYield
+                                                    }
+                                                    else
+                                                    {                                                                
+                                                        @Resource.lblFreshWeightYield
                                                     }
                                                 </th>
-                                                <td class="govuk-table__cell">@(crop.Yield == null ? Resource.lblNotEntered : string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N1}", crop.Yield)))</td>
+                                                <td class="govuk-table__cell">
+                                                    @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && crop.SwardTypeID != (int)NMP.Commons.Enums.SwardType.GrassWithLowClover)
+                                                    {
+                                                        @foreach (var yieldPerDefoliation in ViewBag.FieldYield.FreshWeightYields)
+                                                        {
+                                                            string yieldText;
+
+                                                            if (yieldPerDefoliation.Yield == null && !yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment"))
+                                                            {
+                                                                yieldText = Resource.lblNotSet;
+                                                            }
+                                                            else if (yieldPerDefoliation.Yield == null)
+                                                            {
+                                                                yieldText = Resource.lblHyphen;
+                                                            }
+                                                            else
+                                                            {
+                                                                yieldText = yieldPerDefoliation.Yield + " " + Resource.lblTonnesPerHectare;
+                                                            }
+                                                            <span class="yield-row">
+                                                                <span class=@(yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment") ? "yield-label-establish" : "yield-label")>@(yieldPerDefoliation.Position + ". " + yieldPerDefoliation.DefoliationSequenceName)</span>
+                                                                <span class=@(yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment") ? "yield-value-establish" : "yield-value")>@yieldText</span>
+                                                                <br />
+                                                            </span>
+                                                        }
+                                                            
+                                                    }
+                                                    else
+                                                    {
+                                                        @(targetYield == null ? Resource.lblNotEntered : string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N1}", targetYield)))
+                                                    }
+                                                </td>
                                             </tr>
-                                        }
+                                            @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
+                                                    {
+                                                        <tr class="govuk-table__row">
+                                                            <th class="govuk-table__cell" scope="row">
+                                                                @Resource.lblSiteClass
+                                                            </th>
+                                                            <td class="govuk-table__cell">@ViewBag.GrassSiteClass</td>
+                                                        </tr>
+                                                    }
+                                                }
                                     </tbody>
                                 </table>
                             </div>
@@ -619,31 +684,31 @@
                                                 }
                                                 @if (crop.SnsAnalysisData.PercentageOfOrganicMatter != null && crop.SnsAnalysisData.PercentageOfOrganicMatter > 0)
                                                 {
-                            <tr class="govuk-table__row">
-                                <td class="govuk-table__cell">
-                                    @Resource.lblPercentageOfOrganicMatter
-                                </td>
-                                <td class="govuk-table__cell">
-                                    @string.Concat(crop.SnsAnalysisData.PercentageOfOrganicMatter % 1 == 0
-                                                                        ? ((int)crop.SnsAnalysisData.PercentageOfOrganicMatter).ToString()
-                                                                        : crop.SnsAnalysisData.PercentageOfOrganicMatter.ToString(), Resource.lblPercentage)
-                                </td>
-                            </tr>
-                                                        }
+                                                    <tr class="govuk-table__row">
+                                                        <td class="govuk-table__cell">
+                                                            @Resource.lblPercentageOfOrganicMatter
+                                                        </td>
+                                                        <td class="govuk-table__cell">
+                                                            @string.Concat(crop.SnsAnalysisData.PercentageOfOrganicMatter % 1 == 0
+                                                                                                ? ((int)crop.SnsAnalysisData.PercentageOfOrganicMatter).ToString()
+                                                                                                : crop.SnsAnalysisData.PercentageOfOrganicMatter.ToString(), Resource.lblPercentage)
+                                                        </td>
+                                                    </tr>
+                                                }
 
                                                 @if (crop.SnsAnalysisData.AdjustmentValue != null && crop.SnsAnalysisData.AdjustmentValue > 0)
                                                 {
-                            <tr class="govuk-table__row">
-                                <td class="govuk-table__cell">
-                                    @Resource.lblPercentageOfOrganicMatter
-                                </td>
-                                <td class="govuk-table__cell">
-                                    @string.Concat(crop.SnsAnalysisData.AdjustmentValue % 1 == 0
-                                                                        ? ((int)crop.SnsAnalysisData.AdjustmentValue).ToString()
-                                                                        : crop.SnsAnalysisData.AdjustmentValue.ToString(), Resource.lblKgPerHectare)
-                                </td>
-                            </tr>
-                                                        }
+                                                    <tr class="govuk-table__row">
+                                                        <td class="govuk-table__cell">
+                                                            @Resource.lblPercentageOfOrganicMatter
+                                                        </td>
+                                                        <td class="govuk-table__cell">
+                                                            @string.Concat(crop.SnsAnalysisData.AdjustmentValue % 1 == 0
+                                                                                                ? ((int)crop.SnsAnalysisData.AdjustmentValue).ToString()
+                                                                                                : crop.SnsAnalysisData.AdjustmentValue.ToString(), Resource.lblKgPerHectare)
+                                                        </td>
+                                                    </tr>
+                                                }
 
                                                 <tr class="govuk-table__row">
                                                     <td class="govuk-table__cell">

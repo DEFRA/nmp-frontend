@@ -8847,4 +8847,7 @@ following crop year 2</value>
   <data name="MsgSoilDrainageEndDateForMultipleApplication" xml:space="preserve">
     <value>This field has multiple applications of organic materials. If you edit the end of soil drainage date for one application, you should make sure you edit it to the same value for the other applications.</value>
   </data>
+  <data name="lblFreshWeightYield" xml:space="preserve">
+    <value>Fresh weight yields</value>
+  </data>
 </root>
