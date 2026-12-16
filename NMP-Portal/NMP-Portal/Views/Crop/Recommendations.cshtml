@@ -490,27 +490,35 @@
                                         }
                                         @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.England && (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass || (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.Grass)))
                                         {
-                                                <tr class="govuk-table__row">
-                                                    <th class="govuk-table__cell" scope="row">
-                                                        @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass)
-                                                        {
-                                                            @Resource.lblEstimatedYield
-                                                        }
-                                                        else
-                                                        {
-                                                            @Resource.lblTotalAnnualTargetDryMatterYield
-                                                        }
-                                                    </th>
-                                                    <td class="govuk-table__cell">@(crop.Yield == null ? Resource.lblNotEntered : string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N1}", crop.Yield)))</td>
-                                                </tr>
+                                            <tr class="govuk-table__row">
+                                                <th class="govuk-table__cell" scope="row">
+                                                    @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass)
+                                                    {
+                                                        @Resource.lblEstimatedYield
+                                                    }
+                                                    else
+                                                    {
+                                                        @Resource.lblTotalAnnualTargetDryMatterYield
+                                                    }
+                                                </th>
+                                                <td class="govuk-table__cell">@(crop.Yield == null ? Resource.lblNotEntered : string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N1}", crop.Yield)))</td>
+                                            </tr>
                                              
                                            
                                         }
                                         else
                                         {
-                                          var targetYield = crop.Yield;
-                                                    
-                                                    
+                                            @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
+                                            {
+                                                <tr class="govuk-table__row">
+                                                    <th class="govuk-table__cell" scope="row">
+                                                        @Resource.lblSiteClass
+                                                    </th>
+                                                    <td class="govuk-table__cell">@ViewBag.GrassSiteClass</td>
+                                                </tr>
+                                            }
+                                            var targetYield = crop.Yield;
+                                                   
                                             <tr class="govuk-table__row">
                                                 <th class="govuk-table__cell" scope="row">
                                                     @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass)
@@ -522,7 +530,7 @@
                                                         @Resource.lblTotalDryMatterYield
                                                     }
                                                     else
-                                                    {                                                                
+                                                    {
                                                         @Resource.lblFreshWeightYield
                                                     }
                                                 </th>
@@ -558,17 +566,8 @@
                                                         @(targetYield == null ? Resource.lblNotEntered : string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N1}", targetYield)))
                                                     }
                                                 </td>
-                                            </tr>
-                                            @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
-                                                    {
-                                                        <tr class="govuk-table__row">
-                                                            <th class="govuk-table__cell" scope="row">
-                                                                @Resource.lblSiteClass
-                                                            </th>
-                                                            <td class="govuk-table__cell">@ViewBag.GrassSiteClass</td>
-                                                        </tr>
-                                                    }
-                                                }
+                                            </tr>                                            
+                                        }
                                     </tbody>
                                 </table>
                             </div>

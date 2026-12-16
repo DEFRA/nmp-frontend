@@ -4626,7 +4626,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             (List<GrassSiteClassResponse>? grassSiteClasses, _) = await _cropLogic.FetchGrassSiteClass(fields);
             if (grassSiteClasses != null && grassSiteClasses.Count > 0)
             {
-                ViewBag.GrassSiteClass = grassSiteClasses.First()?.SiteClass;
+                ViewBag.GrassSiteClass = grassSiteClasses[0]?.SiteClass;
             }
             (List<ManagementPeriod> managementPeriodList, _) =
        await _cropLogic.FetchManagementperiodByCropId(crop.ID ?? 0, false);
