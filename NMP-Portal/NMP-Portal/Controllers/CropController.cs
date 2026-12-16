@@ -1026,7 +1026,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                                     });
             if (cropPlanForFirstCropFilter.Count > 0)
             {
-                
+
                 var fieldIdsToRemove = cropPlanForFirstCropFilter
      .GroupBy(x => x.FieldID)
      .Where(g => g.Count(x => x.CropGroupName != model.PreviousCropGroupName) == 2)
@@ -1061,9 +1061,9 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
     private async Task<(List<SelectListItem>, List<int>)> AddItemInSelectedListAndSecondCropList(PlanViewModel model, List<SelectListItem> selectListItem, List<int> fieldsAllowedForSecondCrop, int cropPlanCount, Crop firstCrop, Crop? crop)
     {
-        if (((cropPlanCount == 2 || crop?.CropOrder == 1) && (cropPlanCount == 2 && firstCrop.CropOrder != 1))|| firstCrop.ID == crop?.ID)
+        if (((cropPlanCount == 2 || crop?.CropOrder == 1) && (cropPlanCount == 2 && firstCrop.CropOrder != 1)) || firstCrop.ID == crop?.ID)
         {
-            List<int> secondCropList = await _cropLogic.FetchSecondCropListByFirstCropId(firstCrop.CropTypeID??0, model.FarmRB209CountryID ?? 3);
+            List<int> secondCropList = await _cropLogic.FetchSecondCropListByFirstCropId(firstCrop.CropTypeID ?? 0, model.FarmRB209CountryID ?? 3);
             if (secondCropList.Contains(model.CropTypeID ?? 0))
             {
                 var field = await _fieldLogic.FetchFieldByFieldId(firstCrop.FieldID ?? 0);
@@ -1072,7 +1072,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                     Value = field.ID.ToString(),
                     Text = field.Name
                 });
-                fieldsAllowedForSecondCrop.Add(firstCrop.FieldID??0);
+                fieldsAllowedForSecondCrop.Add(firstCrop.FieldID ?? 0);
             }
         }
         else if ((cropPlanCount == 1 || (cropPlanCount == 2 && firstCrop.CropOrder == 1)) && firstCrop.ID != crop?.ID)
@@ -4577,8 +4577,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             var crop = recommendation.Crops;
             CropViewModel? matchingCrop = model.Crops?.FirstOrDefault(c => c.ID == crop.ID);
             cropCounter++;
-            BindGrassDataForRecommendation(recommendation, crop, matchingCrop);
-
+            if (crop?.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && matchingCrop != null)
+            {
+                await BindGrassDataForRecommendation(model, recommendation, crop, matchingCrop);
+            }
             await BindViewBegForRecommendation(cropCounter, crop);
             string defolicationName = await _cropLogic.BindDefoliationNameForRecommendation(recommendation, crop);
 
@@ -4605,21 +4607,51 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         return (flowControl: true, value: null, model, firstCropName);
     }
 
-    private static void BindGrassDataForRecommendation(RecommendationHeader recommendation, CropViewModel? crop, CropViewModel? matchingCrop)
+    private async Task BindGrassDataForRecommendation(RecommendationViewModel model, RecommendationHeader recommendation, CropViewModel? crop, CropViewModel? matchingCrop)
     {
-        if (crop?.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && matchingCrop != null)
-        {
-            if (!string.IsNullOrWhiteSpace(recommendation.Crops.DefoliationSequenceName))
-            {
-                List<string> defoliationList = recommendation.Crops.DefoliationSequenceName
-                    .Split(',', StringSplitOptions.RemoveEmptyEntries)
-                    .Select(s => s.Trim())
-                    .ToList();
-                matchingCrop.DefoliationSequenceName = CommonHelpers.ShorthandDefoliationSequence(defoliationList);
-            }
-            matchingCrop.CurrentSward = (crop.Establishment == (int)NMP.Commons.Enums.Season.Autumn || crop.Establishment == (int)NMP.Commons.Enums.Season.Spring) ? Resource.lblNewSwards : Resource.lblExistingSwards;
 
+        if (!string.IsNullOrWhiteSpace(recommendation.Crops.DefoliationSequenceName))
+        {
+            List<string> defoliationList = recommendation.Crops.DefoliationSequenceName
+                .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => s.Trim())
+                .ToList();
+            matchingCrop.DefoliationSequenceName = CommonHelpers.ShorthandDefoliationSequence(defoliationList);
         }
+        matchingCrop.CurrentSward = (crop.Establishment == (int)NMP.Commons.Enums.Season.Autumn || crop.Establishment == (int)NMP.Commons.Enums.Season.Spring) ? Resource.lblNewSwards : Resource.lblExistingSwards;
+        List<int> fields = new List<int> { crop.FieldID ?? 0 };
+        if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland)
+        {
+            (List<GrassSiteClassResponse>? grassSiteClasses, _) = await _cropLogic.FetchGrassSiteClass(fields);
+            if (grassSiteClasses != null && grassSiteClasses.Count > 0)
+            {
+                ViewBag.GrassSiteClass = grassSiteClasses[0]?.SiteClass;
+            }
+            (List<ManagementPeriod> managementPeriodList, _) =
+       await _cropLogic.FetchManagementperiodByCropId(crop.ID ?? 0, false);
+            (DefoliationSequenceResponse defoliationSequenceResponse, _) =
+                    await _cropLogic.FetchDefoliationSequencesById(crop.DefoliationSequenceID.Value);
+            var fieldYield = new FreshWeightYieldForFieldViewModel
+            {
+                FieldId = crop.FieldID ?? 0,
+                FieldName = crop.FieldName,
+                IsFreshWeightYieldsDefault = crop.IsDefaultFreshWeightYield,
+                FreshWeightYields = managementPeriodList
+                .Select((period, index) => new FreshWeightYieldViewModel
+                {
+                    Position = period.Defoliation,
+                    Yield = Convert.ToInt32(period.Yield),
+                    DefoliationName = GetDefoliationName(index),
+                    DefoliationSequenceName = GetCutOrGrazingName(
+                        defoliationSequenceResponse.DefoliationSequence[index])
+                })
+                .ToList()
+            };
+
+            ViewBag.FieldYield = fieldYield;
+        }
+
+
 
     }
 

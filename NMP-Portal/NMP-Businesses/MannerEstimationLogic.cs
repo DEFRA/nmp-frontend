@@ -766,7 +766,12 @@ mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication !=
         {
             return null;
         }
-        mannerEstimationViewModel.MannerEstimationStep20 = mannerEstimationStep20;
+        if (mannerEstimationViewModel.MannerEstimationStep20.SowingDate != mannerEstimationStep20.SowingDate)
+        {
+            mannerEstimationViewModel.MannerEstimationStep32.AutumnCropNitrogenUptake = null;
+            await SetMannerEstimationStep32(mannerEstimationViewModel.MannerEstimationStep32);
+        }
+        mannerEstimationViewModel.MannerEstimationStep20 = mannerEstimationStep20;       
         mannerEstimationViewModel.MannerEstimationStep9.MannerCropTypeId = await BindMannerCropTypeId(mannerEstimationStep20, mannerEstimationViewModel.MannerEstimationStep9.CropTypeId.Value);
         if(mannerEstimationViewModel.IsSowingDateChange&&mannerEstimationViewModel.IsComingForSowingDateChange)
         {
