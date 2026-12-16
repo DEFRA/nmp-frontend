@@ -4627,33 +4627,34 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 {
                     ViewBag.GrassSiteClass = grassSiteClasses.FirstOrDefault()?.SiteClass;
                 }
-            }
-            (List<ManagementPeriod> managementPeriodList, _) =
-            await _cropLogic.FetchManagementperiodByCropId(crop.ID??0, false);
+                (List<ManagementPeriod> managementPeriodList, _) =
+           await _cropLogic.FetchManagementperiodByCropId(crop.ID ?? 0, false);
 
-            var fieldYield = new FreshWeightYieldForFieldViewModel
-            {
-                FieldId = crop.FieldID??0,
-                FieldName = crop.FieldName,
-                IsFreshWeightYieldsDefault = crop.IsDefaultFreshWeightYield,
-                FreshWeightYields = new List<FreshWeightYieldViewModel>()
-            };
-
-            (DefoliationSequenceResponse defoliationSequenceResponse, _) =
-                await _cropLogic.FetchDefoliationSequencesById(crop.DefoliationSequenceID.Value);
-
-            for (int i = 0; i < managementPeriodList.Count; i++)
-            {
-                fieldYield.FreshWeightYields.Add(new FreshWeightYieldViewModel
+                var fieldYield = new FreshWeightYieldForFieldViewModel
                 {
-                    Position = managementPeriodList[i].Defoliation,
-                    Yield = Convert.ToInt32(managementPeriodList[i].Yield),
-                    DefoliationName = GetDefoliationName(i),
-                    DefoliationSequenceName = GetCutOrGrazingName(defoliationSequenceResponse.DefoliationSequence[i])
-                });
-            }
+                    FieldId = crop.FieldID ?? 0,
+                    FieldName = crop.FieldName,
+                    IsFreshWeightYieldsDefault = crop.IsDefaultFreshWeightYield,
+                    FreshWeightYields = new List<FreshWeightYieldViewModel>()
+                };
 
-            ViewBag.FieldYield = fieldYield;
+                (DefoliationSequenceResponse defoliationSequenceResponse, _) =
+                    await _cropLogic.FetchDefoliationSequencesById(crop.DefoliationSequenceID.Value);
+
+                for (int i = 0; i < managementPeriodList.Count; i++)
+                {
+                    fieldYield.FreshWeightYields.Add(new FreshWeightYieldViewModel
+                    {
+                        Position = managementPeriodList[i].Defoliation,
+                        Yield = Convert.ToInt32(managementPeriodList[i].Yield),
+                        DefoliationName = GetDefoliationName(i),
+                        DefoliationSequenceName = GetCutOrGrazingName(defoliationSequenceResponse.DefoliationSequence[i])
+                    });
+                }
+
+                ViewBag.FieldYield = fieldYield;
+            }
+           
         }
 
     }
