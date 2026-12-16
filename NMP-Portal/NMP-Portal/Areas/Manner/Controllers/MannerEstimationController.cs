@@ -2333,7 +2333,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                     mannerEstimationViewModel.IsSowingDateChange = true;
                     _mannerEstimationLogic.SetMannerEstimationToSession(mannerEstimationViewModel);
                 }
-                if (mannerEstimationViewModel != null && !string.IsNullOrWhiteSpace(mannerEstimationViewModel?.EncryptedMannerEstimationId) && mannerEstimationViewModel.IsSowingDateChange && mannerEstimationViewModel.IsComingForSowingDateChange)
+                if (mannerEstimationViewModel != null && !string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedMannerEstimationId) && mannerEstimationViewModel.IsSowingDateChange && mannerEstimationViewModel.IsComingForSowingDateChange)
                 {
                     await _mannerEstimationLogic.SetMannerEstimationStep20(model);
                     return RedirectToAction(_conditionsAffectingNutrients, new { sid = sessionId });
