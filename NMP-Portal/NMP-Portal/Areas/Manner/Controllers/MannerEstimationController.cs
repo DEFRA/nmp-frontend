@@ -4215,6 +4215,11 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SoilDrainageEndDate() action");
                 return RedirectToDashboard();
             }
+            if (model.IsEndOfDrainageDateWarningMsgNeedToShow)
+            {
+                model.IsEndOfDrainageDateWarningMsgNeedToShow = false;
+                await _mannerEstimationLogic.SetMannerEstimationStep32(model);
+            }
             BindMannerFarmNameAndIdOnNavigation(sid);
 
             return View(model);
@@ -4235,6 +4240,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 _logger.LogError($"{_mannerEstimationControllerForLog} Session not found in SoilDrainageEndDate() action");
                 return RedirectToDashboard();
             }
+            DateTime? savedEndDate = mannerEstimationStep32ViewModel.SoilDrainageEndDate;
             mannerEstimationStep32ViewModel.SoilDrainageEndDate = model.SoilDrainageEndDate;
 
             if (!ModelState.IsValid)
@@ -4242,6 +4248,17 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 BindMannerFarmNameAndIdOnNavigation(sessionId);
                 return View(_soilDrainageEndDateKey, mannerEstimationStep32ViewModel);
             }
+
+            DateTime? existingEndDate = await FetchSoilDrainageEndDateOfOtherApplications();
+            if (existingEndDate.HasValue && existingEndDate.Value.Date != model.SoilDrainageEndDate!.Value.Date
+                && !(mannerEstimationStep32ViewModel.IsEndOfDrainageDateWarningMsgNeedToShow && savedEndDate?.Date == model.SoilDrainageEndDate.Value.Date))
+            {
+                mannerEstimationStep32ViewModel.IsEndOfDrainageDateWarningMsgNeedToShow = true;
+                await _mannerEstimationLogic.SetMannerEstimationStep32(mannerEstimationStep32ViewModel);
+                BindMannerFarmNameAndIdOnNavigation(sessionId);
+                return View(_soilDrainageEndDateKey, mannerEstimationStep32ViewModel);
+            }
+            mannerEstimationStep32ViewModel.IsEndOfDrainageDateWarningMsgNeedToShow = false;
 
             model = await _mannerEstimationLogic.SetMannerEstimationStep32(mannerEstimationStep32ViewModel);
 
@@ -4253,6 +4270,37 @@ namespace NMP.Portal.Areas.Manner.Controllers
             }
             MannerEstimationViewModel? mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
             return (!string.IsNullOrWhiteSpace(mannerEstimationViewModel?.EncryptedMannerEstimationId) && string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter) && !mannerEstimationViewModel.IsComingForAddNewApplication && !mannerEstimationStep32ViewModel.IsManureTypeChange && !mannerEstimationStep32ViewModel.IsApplicationDateChange) ? RedirectToAction(_updateApplicationDataActionName, new { sid = sessionId }) : RedirectToAction(_conditionsAffectingNutrients, new { sid = sessionId });
+        }
+
+        private async Task<DateTime?> FetchSoilDrainageEndDateOfOtherApplications()
+        {
+            MannerEstimationViewModel? mannerEstimationViewModel = _mannerEstimationLogic.GetMannerEstimationFromSession();
+            if (mannerEstimationViewModel == null)
+            {
+                return null;
+            }
+            if (!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedSoilOrCropTypeChangeCounter))
+            {
+                return mannerEstimationViewModel.SoilTypeOrCropTypeChangeMannerEstimationApplication?
+                    .Where(x => x.ApplicationNo != mannerEstimationViewModel.SoilOrCropTypeChangeCounter && x.EndOfDrainageDate.HasValue)
+                    .Select(x => x.EndOfDrainageDate!.Value.ToLocalTime())
+                    .Cast<DateTime?>()
+                    .FirstOrDefault();
+            }
+            if(!string.IsNullOrWhiteSpace(mannerEstimationViewModel.EncryptedMannerEstimationId))
+            {
+                int mannerEstimationId = mannerEstimationViewModel.MannerEstimationId
+                ?? Convert.ToInt32(_mannerEstimationProtector.Unprotect(mannerEstimationViewModel.EncryptedMannerEstimationId));
+                int currentApplicationId = mannerEstimationViewModel.IsComingForAddNewApplication ? 0 : (mannerEstimationViewModel.MannerEstimationApplicationId ?? 0);
+                (List<MannerEstimationApplication> mannerApplications, _) = await _mannerEstimationLogic.FetchMannerApplicationsByMannerEstimationId(mannerEstimationId);
+                return mannerApplications?
+                    .Where(x => x.ID != currentApplicationId && x.EndOfDrainageDate.HasValue)
+                    .Select(x => x.EndOfDrainageDate!.Value.ToLocalTime())
+                    .Cast<DateTime?>()
+                    .FirstOrDefault();
+            }
+            return null;
+            
         }
 
         private void ValidateMinMaxSoilDrainageDate(MannerEstimationStep32ViewModel model)
@@ -4695,10 +4743,7 @@ namespace NMP.Portal.Areas.Manner.Controllers
                     model.AutumnCropNitrogenUptake = await BuildAutumnCropNitrogenUptakeAsync(model);
                 }
                 //Soil drainage end date
-                if (model.SoilDrainageEndDate == null)
-                {
-                    BindSoilDraingeDate(model);
-                }
+                await SoilDrainageEndDateBinding(model);
 
                 // Rainfall within 6 hours
                 RainTypeResponse rainType;
@@ -4780,6 +4825,8 @@ namespace NMP.Portal.Areas.Manner.Controllers
 
             return View(model);
         }
+
+
         [HttpPost("ConditionsAffectingNutrients/{sessionId?}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConditionsAffectingNutrients([FromRoute] string? sessionId, MannerEstimationStep32ViewModel model)
@@ -4854,6 +4901,18 @@ namespace NMP.Portal.Areas.Manner.Controllers
                 return View(model);
             }
 
+        }
+
+        private async Task SoilDrainageEndDateBinding(MannerEstimationStep32ViewModel? model)
+        {
+            if (model.SoilDrainageEndDate == null)
+            {
+                model.SoilDrainageEndDate = await FetchSoilDrainageEndDateOfOtherApplications();
+            }
+            if (model.SoilDrainageEndDate == null)
+            {
+                BindSoilDraingeDate(model);
+            }
         }
         private async Task<(string sessionId, MannerEstimationViewModel? mannerEstimationViewModel)> BindDataWithNewSessionId(int mannerEstimateId)
         {
