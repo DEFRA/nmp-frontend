@@ -1412,7 +1412,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         return oldModel.SowingDateQuestion == newModel.SowingDateQuestion &&
                !newModel.IsAnyChangeInField &&
                !newModel.IsCropGroupChange &&
-               !newModel.IsCropTypeChange;
+               !newModel.IsCropTypeChange && !newModel.IsPermanentSwardChange;
     }
     private PlanViewModel ValidateSowingDateQuestion(PlanViewModel model)
     {
@@ -1472,7 +1472,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         return model.IsCheckAnswer &&
                !model.IsAnyChangeInField &&
                !model.IsCropGroupChange &&
-               !model.IsCropTypeChange &&
+               !model.IsCropTypeChange &&!model.IsPermanentSwardChange&&
                !model.IsCurrentSwardChange;
     }
 
@@ -1581,7 +1581,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     {
         if (model.SowingDateCurrentCounter == model.Crops.Count)
         {
-            if (model.IsCheckAnswer && (!model.IsAnyChangeInField))
+            if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && !model.IsPermanentSwardChange)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
@@ -6179,7 +6179,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             {
                 PlanViewModel planViewModel = _cropLogic.GetCropFromSession(model.SessionId) ?? new PlanViewModel();
 
-                if (planViewModel.CurrentSward == model.CurrentSward && !model.IsAnyChangeInField)
+                if (planViewModel.CurrentSward == model.CurrentSward && !model.IsAnyChangeInField && !model.IsPermanentSwardChange)
                 {
                     return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
                 }
