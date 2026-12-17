@@ -39,7 +39,7 @@
         @await Html.PartialAsync("~/Views/Report/_ReportWizardHiddenFields.cshtml", Model)
         <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-                <govuk-date-input for="@Model.LivestockImportExportDate">
+                <govuk-date-input for="@Model.LivestockImportExportDate" error-message-prefix="@Resource.lblLivestockImportExportDate">
                     <govuk-date-input-fieldset>
                         <govuk-date-input-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                             @heading

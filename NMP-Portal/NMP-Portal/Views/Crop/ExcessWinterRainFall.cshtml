@@ -26,7 +26,7 @@
         <form asp-action="ExcessWinterRainfall" asp-controller="Crop" method="post" autocomplete="off">
             @Html.AntiForgeryToken()
             @await Html.PartialAsync("~/Views/Crop/_ExcessWinterRainfall.cshtml", Model)
-            <govuk-radios asp-for="@Model.ExcessWinterRainfallId">
+            <govuk-radios for="@Model.ExcessWinterRainfallId">
                 <govuk-radios-fieldset>
                     <govuk-radios-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @string.Format(Resource.lblExcessWinterRainfallContentOne, Model.FarmName)

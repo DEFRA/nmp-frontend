@@ -8845,6 +8845,27 @@ following crop year 2</value>
     <value>current year</value>
   </data>
   <data name="MsgSoilDrainageEndDateForMultipleApplication" xml:space="preserve">
-    <value>This field has multiple applications of organic materials. If you edit the end of soil drainage date for one application, you should make sure you edit it to the same value for the other applications.</value>
+    <value>This field has more than one application of organic materials. If you change the end of soil drainage date for one application, ensure you update the others to match.</value>
+  </data>
+  <data name="lblFreshWeightYield" xml:space="preserve">
+    <value>Fresh weight yields</value>
+  </data>
+  <data name="lblSoilDrainageEndDate" xml:space="preserve">
+    <value>Soil drainage end date</value>
+  </data>
+  <data name="lblDefaultFarmManureValueDate" xml:space="preserve">
+    <value>Default farm manure value date</value>
+  </data>
+  <data name="lblClosedPeriodStartDate" xml:space="preserve">
+    <value>Closed period start date</value>
+  </data>
+  <data name="lblClosedPeriodEndDate" xml:space="preserve">
+    <value>closed period end date</value>
+  </data>
+  <data name="lblLivestockImportExportDate" xml:space="preserve">
+    <value>Livestock import export date</value>
+  </data>
+  <data name="lblSampleDateLabel" xml:space="preserve">
+    <value>Sample date</value>
   </data>
 </root>

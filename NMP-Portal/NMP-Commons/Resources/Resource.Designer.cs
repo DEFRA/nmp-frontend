@@ -19,7 +19,7 @@ namespace NMP.Commons.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resource {
@@ -3546,6 +3546,24 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to closed period end date.
+        /// </summary>
+        public static string lblClosedPeriodEndDate {
+            get {
+                return ResourceManager.GetString("lblClosedPeriodEndDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Closed period start date.
+        /// </summary>
+        public static string lblClosedPeriodStartDate {
+            get {
+                return ResourceManager.GetString("lblClosedPeriodStartDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to cm.
         /// </summary>
         public static string lblcm {
@@ -4723,6 +4741,15 @@ namespace NMP.Commons.Resources {
         public static string lblDecember {
             get {
                 return ResourceManager.GetString("lblDecember", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default farm manure value date.
+        /// </summary>
+        public static string lblDefaultFarmManureValueDate {
+            get {
+                return ResourceManager.GetString("lblDefaultFarmManureValueDate", resourceCulture);
             }
         }
         
@@ -7365,6 +7392,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fresh weight yields.
+        /// </summary>
+        public static string lblFreshWeightYield {
+            get {
+                return ResourceManager.GetString("lblFreshWeightYield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fresh weight yield per hectare.
         /// </summary>
         public static string lblFreshWeightYieldPerHectare {
@@ -9783,6 +9819,15 @@ namespace NMP.Commons.Resources {
         public static string lblLivestockGroup {
             get {
                 return ResourceManager.GetString("lblLivestockGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Livestock import export date.
+        /// </summary>
+        public static string lblLivestockImportExportDate {
+            get {
+                return ResourceManager.GetString("lblLivestockImportExportDate", resourceCulture);
             }
         }
         
@@ -15052,6 +15097,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sample date.
+        /// </summary>
+        public static string lblSampleDateLabel {
+            get {
+                return ResourceManager.GetString("lblSampleDateLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sample depth.
         /// </summary>
         public static string lblSampleDepth {
@@ -15921,6 +15975,15 @@ namespace NMP.Commons.Resources {
         public static string lblSoilDetailsForField {
             get {
                 return ResourceManager.GetString("lblSoilDetailsForField", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Soil drainage end date.
+        /// </summary>
+        public static string lblSoilDrainageEndDate {
+            get {
+                return ResourceManager.GetString("lblSoilDrainageEndDate", resourceCulture);
             }
         }
         
@@ -25479,7 +25542,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This field has multiple applications of organic materials. If you edit the end of soil drainage date for one application, you should make sure you edit it to the same value for the other applications..
+        ///   Looks up a localized string similar to This field has more than one application of organic materials. If you change the end of soil drainage date for one application, ensure you update the others to match..
         /// </summary>
         public static string MsgSoilDrainageEndDateForMultipleApplication {
             get {

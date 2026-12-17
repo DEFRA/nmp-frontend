@@ -523,6 +523,7 @@ public class CropLogic(ILogger<CropLogic> logger, IDataProtectionProvider dataPr
             ID = recData.ManagementPeriod.ID,
             CropID = recData.ManagementPeriod.CropID,
             Defoliation = recData.ManagementPeriod.Defoliation,
+            Yield = recData.ManagementPeriod.Yield,
             DefoliationSequenceName = defoliationSequenceName,
             Utilisation1ID = recData.ManagementPeriod.Utilisation1ID,
             Utilisation2ID = recData.ManagementPeriod.Utilisation2ID,

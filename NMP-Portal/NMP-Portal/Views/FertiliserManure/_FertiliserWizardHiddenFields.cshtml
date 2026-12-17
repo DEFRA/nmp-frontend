@@ -20,7 +20,7 @@
     }
     @if (currentStep != (int)FertiliserWizardSteps.Date)
     {
-        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.Date"></govuk-date-input>
+        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.Date" error-message-prefix="@Resource.lblDate"></govuk-date-input>
     }
 
     @if (currentStep != (int)FertiliserWizardSteps.IsSameDefoliationForAll)
@@ -123,7 +123,7 @@
             @for (int i = 0; i < Model.FertiliserManures.Count; i++)
             {
                 <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.FertiliserManures[i].ManagementPeriodID" value="@Model.FertiliserManures[i].ManagementPeriodID" />
-                <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.FertiliserManures[i].ApplicationDate" value="@Model.FertiliserManures[i].ApplicationDate"></govuk-date-input>
+                <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.FertiliserManures[i].ApplicationDate" value="@Model.FertiliserManures[i].ApplicationDate" error-message-prefix="ApplicationDate"></govuk-date-input>
                 <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.FertiliserManures[i].K2O" value="@Model.FertiliserManures[i].K2O" />
                 <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.FertiliserManures[i].MgO" value="@Model.FertiliserManures[i].MgO" />
                 <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.FertiliserManures[i].P2O5" value="@Model.FertiliserManures[i].P2O5" />
