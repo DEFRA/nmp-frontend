@@ -25542,7 +25542,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This field has multiple applications of organic materials. If you edit the end of soil drainage date for one application, you should make sure you edit it to the same value for the other applications..
+        ///   Looks up a localized string similar to This field has more than one application of organic materials. If you change the end of soil drainage date for one application, ensure you update the others to match..
         /// </summary>
         public static string MsgSoilDrainageEndDateForMultipleApplication {
             get {
