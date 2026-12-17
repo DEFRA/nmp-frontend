@@ -8850,4 +8850,22 @@ following crop year 2</value>
   <data name="lblFreshWeightYield" xml:space="preserve">
     <value>Fresh weight yields</value>
   </data>
+  <data name="lblSoilDrainageEndDate" xml:space="preserve">
+    <value>Soil drainage end date</value>
+  </data>
+  <data name="lblDefaultFarmManureValueDate" xml:space="preserve">
+    <value>Default farm manure value date</value>
+  </data>
+  <data name="lblClosedPeriodStartDate" xml:space="preserve">
+    <value>Closed period start date</value>
+  </data>
+  <data name="lblClosedPeriodEndDate" xml:space="preserve">
+    <value>closed period end date</value>
+  </data>
+  <data name="lblLivestockImportExportDate" xml:space="preserve">
+    <value>Livestock import export date</value>
+  </data>
+  <data name="lblSampleDateLabel" xml:space="preserve">
+    <value>Sample date</value>
+  </data>
 </root>

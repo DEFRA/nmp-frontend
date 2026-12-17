@@ -34,7 +34,7 @@
                 </govuk-error-summary>
             }
 
-            <govuk-date-input for="@Model.SampleDate">
+            <govuk-date-input for="@Model.SampleDate" error-message-prefix="@Resource.lblSampleDateLabel">
                 <govuk-date-input-fieldset>
                     <govuk-date-input-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @string.Format(Resource.lblWhenWasTheSampleForSoilMineralNitrogenTaken, Model.FieldName)

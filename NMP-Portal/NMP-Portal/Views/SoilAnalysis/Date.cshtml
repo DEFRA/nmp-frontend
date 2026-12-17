@@ -33,7 +33,7 @@
     @await Html.PartialAsync("~/Views/SoilAnalysis/_SoilAnalysisWizardHiddenFields.cshtml", Model)
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-            <govuk-date-input for="@Model.Date">
+            <govuk-date-input for="@Model.Date" error-message-prefix="@Resource.lblDate">
                 <govuk-date-input-fieldset>
                     <govuk-date-input-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @heading
