@@ -4518,6 +4518,7 @@ managementPeriod.CropID.HasValue
                 EncryptedCounter = organicManure.EncryptedCounter,
                 FieldName = model.FieldName,
                 IsGrass = organicManure.IsGrass,
+                SoilDrainageEndDate=organicManure.EndOfDrain.ToLocalTime()
             };
         }
 
@@ -8030,7 +8031,7 @@ managementPeriod.CropID.HasValue
 
         private static void SetOrganicManureValues(OrganicManureViewModel model)
         {
-            model.OrganicManures.ForEach(x => x.EndOfDrain = x.SoilDrainageEndDate);
+            model.OrganicManures.ForEach(x => x.EndOfDrain = model.SoilDrainageEndDate.Value);
 
             if (IsOtherManureType(model.ManureTypeId))
             {
@@ -8108,7 +8109,7 @@ managementPeriod.CropID.HasValue
                         ApplicationRate = organic.ApplicationRate,
                         DryMatterPercent = organic.DryMatterPercent,
                         UricAcid = organic.UricAcid,
-                        EndOfDrain = organic.SoilDrainageEndDate,
+                        EndOfDrain = organic.SoilDrainageEndDate.Value,
                         Rainfall = organic.Rainfall,
                         AreaSpread = organic.AreaSpread,
                         ManureQuantity = organic.ManureQuantity,
