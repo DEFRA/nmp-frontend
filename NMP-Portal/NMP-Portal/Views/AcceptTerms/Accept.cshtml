@@ -15,7 +15,7 @@
 
         <form class="form margin-top-forty" asp-action="Accept" asp-controller="AcceptTerms" method="post">
             <partial name="_TermsOfUsePartial.cshtml" />
-            <govuk-checkboxes name="IsTermsOfUseAccepted" asp-for="@Model.IsTermsOfUseAccepted">
+            <govuk-checkboxes name="IsTermsOfUseAccepted" for="@Model.IsTermsOfUseAccepted">
                 <govuk-checkboxes-item checked="@Model.IsTermsOfUseAccepted" value="true">@Resource.lbl_I_agree_to_the_terms_of_use</govuk-checkboxes-item>
             </govuk-checkboxes>
             <govuk-button type="submit" data-prevent-double-click="true" class="govuk-button">

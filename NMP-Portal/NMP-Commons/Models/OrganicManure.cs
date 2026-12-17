@@ -37,7 +37,7 @@ public class OrganicManure
     public int RainfallWithinSixHoursID { get; set; }
     public int MoistureID { get; set; }
     public int AutumnCropNitrogenUptake { get; set; }
-    public DateTime SoilDrainageEndDate { get; set; }
+    public DateTime? SoilDrainageEndDate { get; set; }
     public decimal? AvailableNForNMax { get; set; }
     public int? AvailableNForNextYear { get; set; }
     public int? AvailableNForNextDefoliation { get; set; }

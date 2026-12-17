@@ -16,7 +16,7 @@
     <div class="govuk-grid-column-two-thirds">
         <form asp-action="SoilType" method="post" asp-controller="MannerEstimation" autocomplete="off">
             @Html.AntiForgeryToken()
-            <govuk-radios asp-for="@Model.SoilTypeId">
+            <govuk-radios for="@Model.SoilTypeId">
                 <govuk-radios-fieldset>
                     <govuk-radios-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @heading

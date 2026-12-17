@@ -20,11 +20,11 @@
                 <govuk-fieldset-legend class="govuk-fieldset__legend--l text-wrap-anywhere">
                     @(string.Format(Resource.lblEnterTheAddressFor, Model.Name))
                 </govuk-fieldset-legend>
-                <govuk-input asp-for="@Model.Address1"></govuk-input>
-                <govuk-input asp-for="@Model.Address2"></govuk-input>            
-                <govuk-input class="govuk-input--width-20" asp-for="@Model.Address3"></govuk-input>
-                <govuk-input class="govuk-input--width-20" asp-for="@Model.Address4"></govuk-input>
-                <govuk-input class="govuk-input--width-10" asp-for="@Model.Postcode">
+                <govuk-input for="@Model.Address1"></govuk-input>
+                <govuk-input for="@Model.Address2"></govuk-input>            
+                <govuk-input class="govuk-input--width-20" for="@Model.Address3"></govuk-input>
+                <govuk-input class="govuk-input--width-20" for="@Model.Address4"></govuk-input>
+                <govuk-input class="govuk-input--width-10" for="@Model.Postcode">
                     <govuk-input-label>@Resource.lblPostCode</govuk-input-label>
                 </govuk-input>
             </govuk-fieldset>
