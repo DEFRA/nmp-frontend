@@ -68,7 +68,7 @@
     }
     @if (currentStep != (int)FieldWizardSteps.SoilAnalysisDate)
     {
-        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.SoilAnalyses.Date"></govuk-date-input>
+        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.SoilAnalyses.Date" error-message-prefix="@Resource.lblDate"></govuk-date-input>
     }
     @if (currentStep != (int)FieldWizardSteps.SoilAnalysisMethod)
     {

@@ -74,7 +74,7 @@
 
     @if (currentStep != (int)OrganicManureWizardSteps.ApplicationDate)
     {
-        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.ApplicationDate"></govuk-date-input>
+        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.ApplicationDate" error-message-prefix="@Resource.lblApplicationDate"></govuk-date-input>
     }
     
     @if (currentStep != (int)OrganicManureWizardSteps.ApplicationMethod)
@@ -127,7 +127,7 @@
     }
     @if (currentStep != (int)OrganicManureWizardSteps.SoilDrainageEndDate)
     {
-        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.SoilDrainageEndDate" value="@Model.SoilDrainageEndDate"></govuk-date-input>
+        <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.SoilDrainageEndDate" value="@Model.SoilDrainageEndDate" error-message-prefix="@Resource.lblSoilDrainageEndDate"></govuk-date-input>
     }
     @if (currentStep != (int)OrganicManureWizardSteps.RainfallWithinSixHour)
     {
@@ -196,11 +196,11 @@
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsStartPeriodEndFebOrganicAppRateExceedMaxN150" value="@Model.IsStartPeriodEndFebOrganicAppRateExceedMaxN150" />
     
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.CropOrder" />
-    <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.DefaultFarmManureValueDate" value="@Model.DefaultFarmManureValueDate"></govuk-date-input>
+    <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.DefaultFarmManureValueDate" value="@Model.DefaultFarmManureValueDate" error-message-prefix="@Resource.lblDefaultFarmManureValueDate"></govuk-date-input>
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsThisDefaultValueOfRB209" value="@Model.IsThisDefaultValueOfRB209" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.FarmCountryId" />
-    <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.ClosedPeriodStartDate" value="@Model.ClosedPeriodStartDate"></govuk-date-input>
-    <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.ClosedPeriodEndDate" value="@Model.ClosedPeriodEndDate"></govuk-date-input>
+    <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.ClosedPeriodStartDate" value="@Model.ClosedPeriodStartDate" error-message-prefix="@Resource.lblClosedPeriodStartDate"></govuk-date-input>
+    <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.ClosedPeriodEndDate" value="@Model.ClosedPeriodEndDate" error-message-prefix="@Resource.lblClosedPeriodEndDate"></govuk-date-input>
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.ClosedPeriodForUI" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.EncryptedOrgManureId" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.FieldID" value="@Model.FieldID" />
@@ -293,7 +293,7 @@
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].ManagementPeriodID" value="@Model.OrganicManures[i].ManagementPeriodID" />
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].ManureTypeID" value="@Model.OrganicManures[i].ManureTypeID" />
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].ApplicationMethodID" value="@Model.OrganicManures[i].ApplicationMethodID" />
-            <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.OrganicManures[i].ApplicationDate" value="@Model.OrganicManures[i].ApplicationDate"></govuk-date-input>
+            <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.OrganicManures[i].ApplicationDate" value="@Model.OrganicManures[i].ApplicationDate" error-message-prefix="@Resource.lblApplicationDate"></govuk-date-input>
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].K2O" value="@Model.OrganicManures[i].K2O" />
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].MgO" value="@Model.OrganicManures[i].MgO" />
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].P2O5" value="@Model.OrganicManures[i].P2O5" />
@@ -311,7 +311,7 @@
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].AreaSpread" value="@Model.OrganicManures[i].AreaSpread" />
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].ManureQuantity" value="@Model.OrganicManures[i].ManureQuantity" />
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].AutumnCropNitrogenUptake" value="@Model.OrganicManures[i].AutumnCropNitrogenUptake" />
-            <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.OrganicManures[i].SoilDrainageEndDate" value="@Model.SoilDrainageEndDate"></govuk-date-input>
+            <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.OrganicManures[i].SoilDrainageEndDate" value="@Model.OrganicManures[i].SoilDrainageEndDate" error-message-prefix="@Resource.lblSoilDrainageEndDate"></govuk-date-input>
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].RainfallWithinSixHoursID" />
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].Rainfall" value="@Model.OrganicManures[i].Rainfall" />
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.OrganicManures[i].WindspeedID" value="@Model.OrganicManures[i].WindspeedID" />
