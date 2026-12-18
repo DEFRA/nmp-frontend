@@ -130,5 +130,6 @@ public class PlanViewModel
     public Guid SessionId { get; set; } = Guid.NewGuid();
     public bool IsSwardManagementChange { get; set; } = false;
     public bool IsPotentialCutChange { get; set; } = false;
+    public bool IsGrassClassChange { get; set; } = false;
 
 }
