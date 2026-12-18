@@ -323,7 +323,7 @@ public class CropLogic(ILogger<CropLogic> logger, IDataProtectionProvider dataPr
                 SowingDate = recommendation.Crops.SowingDate,
                 OtherCropName = recommendation.Crops.OtherCropName,
                 CropTypeName = cropTypeName,
-                IsSnsExist = snsData.CropID > 0,
+                IsSnsExist = Functions.GetHarvestYear(snsData?.SampleDate) == recommendation.Crops.Year,
                 SnsAnalysisData = snsData,
                 SwardManagementName = recommendation.Crops.SwardManagementName,
                 EstablishmentName = recommendation.Crops.EstablishmentName,

@@ -531,7 +531,7 @@
                             @(Model.FieldList.Count > 1 ? string.Format(Resource.lblWhenAreYouApplyingManureOnField, manure) : string.Format(Resource.lblWhenAreYouApplyingManureOnThisField, manure, Model.FieldName))
                         </govuk-summary-list-row-key>
                         <govuk-summary-list-row-value>
-                            @((Model.ApplicationDate.HasValue) ? Model.ApplicationDate.Value.Date.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotSet)
+                            @((Model.ApplicationDate.HasValue) ? Model.ApplicationDate.Value.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotSet)
                         </govuk-summary-list-row-value>
                         <govuk-summary-list-row-actions>
                         <govuk-summary-list-row-action class=@((Model.ManureTypeId.HasValue) ? "" : "disabled") asp-action="ManureApplyingDate" asp-controller="OrganicManure" asp-route-sessionId="@Model.SessionId">

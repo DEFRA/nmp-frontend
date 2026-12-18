@@ -203,15 +203,20 @@ namespace NMP.Portal.Controllers
 
             if (model.SampleDate != null)
             {
-                if (model.SampleDate.Value.Date > DateTime.Now)
+                int harvestYear = Convert.ToInt32(_farmDataProtector.Unprotect(model.EncryptedHarvestYear));
+                DateTime minDate = new DateTime(harvestYear - 1, 8, 01, 0, 0, 0, DateTimeKind.Local);
+                DateTime maxDate = new DateTime(harvestYear, 7, 31, 0, 0, 0, DateTimeKind.Local);
+
+                if (model.SampleDate > maxDate)
                 {
-                    ModelState.AddModelError(_sampleDateKey, Resource.MsgDateShouldNotBeInTheFuture);
+                    ModelState.AddModelError(_sampleDateKey, string.Format(Resource.MsgSmnSampleDateMaxDate, harvestYear, maxDate.Date.ToString("dd MMMM yyyy")));
                 }
-                if (model.SampleDate.Value.Date.Year < 1601)
+                if (model.SampleDate < minDate)
                 {
-                    ModelState.AddModelError(_sampleDateKey, Resource.MsgDateEnteredIsNotValid);
+                    ModelState.AddModelError(_sampleDateKey, string.Format(Resource.MsgSmnSampleDateMinDate, harvestYear, minDate.Date.ToString("dd MMMM yyyy")));
                 }
             }
+            
         }
 
 

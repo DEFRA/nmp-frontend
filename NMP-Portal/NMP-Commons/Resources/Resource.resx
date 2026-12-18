@@ -8883,4 +8883,10 @@ following crop year 2</value>
   <data name="lblThereAreCountAllGrazing" xml:space="preserve">
     <value>There are {0} grazings, with nutrient and lime recommendations for each one.</value>
   </data>
+  <data name="MsgSmnSampleDateMinDate" xml:space="preserve">
+    <value>Earliest possible sample date for harvest year {0} is {1}</value>
+  </data>
+  <data name="MsgSmnSampleDateMaxDate" xml:space="preserve">
+    <value>Latest possible sample date for harvest year {0} is {1}</value>
+  </data>
 </root>
