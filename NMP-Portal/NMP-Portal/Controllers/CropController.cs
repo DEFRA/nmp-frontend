@@ -2368,6 +2368,8 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
             model.IsCurrentSwardChange = false;
             model.IsPermanentSwardChange = false;
+            model.IsPotentialCutChange = false;
+            model.IsSwardManagementChange = false;
             int farmID = Convert.ToInt32(_farmDataProtector.Unprotect(model.EncryptedFarmId));
 
             //fetch all fields
@@ -4674,32 +4676,63 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
             (DefoliationSequenceResponse defoliationSequence, _) = await _cropLogic.FetchDefoliationSequencesById(crop.DefoliationSequenceID.Value);
             bool defoliationSequenceDescription = defoliationSequence.DefoliationSequenceDescription.Contains(Resource.lblEstablishment);
-            if (defoliationSequenceDescription)
+            bool isDefoliationSequenceHaveGrazing =
+    defoliationSequence.DefoliationSequenceDescription
+        .Split(',')
+        .Any(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
+            bool isDefoliationSequenceAllHaveGrazing =
+    defoliationSequence.DefoliationSequenceDescription
+        .Split(',')
+        .All(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
+           
+             BindGrassHeadingForRecommendation(cropCounter, crop, potentialCuts, defoliationSequenceDescription, isDefoliationSequenceHaveGrazing, isDefoliationSequenceAllHaveGrazing);
+        }
+
+    }
+
+    private void BindGrassHeadingForRecommendation(int cropCounter, CropViewModel crop, string[] potentialCuts, bool defoliationSequenceDescription, bool isDefoliationSequenceHaveGrazing, bool isDefoliationSequenceAllHaveGrazing)
+    {
+        string grassHeading;
+        if (defoliationSequenceDescription)
+        {
+            if (isDefoliationSequenceAllHaveGrazing)
             {
-                string grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazingsPlusEstablishment, potentialCuts[(int)crop.PotentialCut - 1]);
-                if (cropCounter == 1)
-                {
-                    ViewBag.GrassHeadingCropOne = grassHeading;
-                }
-                else if (cropCounter == 2)
-                {
-                    ViewBag.GrassHeadingCropTwo = grassHeading;
-                }
+                grassHeading = string.Format(Resource.lblThereAreCountOnlyGrazingWithEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
+            }
+            else if (!isDefoliationSequenceHaveGrazing)
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountCutsPlusEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
+
             }
             else
             {
-                string grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazings, potentialCuts[(int)crop.PotentialCut - 1]);
-                if (cropCounter == 1)
-                {
-                    ViewBag.GrassHeadingCropOne = grassHeading;
-                }
-                else if (cropCounter == 2)
-                {
-                    ViewBag.GrassHeadingCropTwo = grassHeading;
-                }
+                grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazingsPlusEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
             }
         }
+        else
+        {
+            if (isDefoliationSequenceAllHaveGrazing)
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountAllGrazing, potentialCuts[((int)crop.PotentialCut - 1)]);
+            }
+            else if (!isDefoliationSequenceHaveGrazing)
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountCuts, potentialCuts[((int)crop.PotentialCut - 1)]);
 
+            }
+            else
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazings, potentialCuts[((int)crop.PotentialCut - 1)]);
+            }
+        }
+        if (cropCounter == 1)
+        {
+            ViewBag.GrassHeadingCropOne = grassHeading;
+        }
+        else if (cropCounter == 2)
+        {
+            ViewBag.GrassHeadingCropTwo = grassHeading;
+        }
     }
 
     private async Task<(bool flowControl, IActionResult? value, RecommendationViewModel, string)> BindRecOrgAndFertForRecommendation(string q, string? s, RecommendationViewModel model, Error? error, string firstCropName, RecommendationData recData)
@@ -6487,7 +6520,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 model.Crops.ForEach(x => x.PreviousGrass = null);
                 model.FreshWeightYieldsPerField = null;
             }
-
+            if (model.IsCheckAnswer && planViewModel.SwardManagementId != model.SwardManagementId)
+            {
+                model.IsSwardManagementChange = true;
+            }
             _cropLogic.SetCropToSession(model);
             return RedirectToAction(_defoliationActionName, new { sessionId = model.SessionId });
         }
@@ -6555,7 +6591,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
             PlanViewModel planViewModel = _cropLogic.GetCropFromSession(model.SessionId) ?? new PlanViewModel();
 
-            if (model.IsCheckAnswer && planViewModel.PotentialCut == model.PotentialCut && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange)
+            if (model.IsCheckAnswer && planViewModel.PotentialCut == model.PotentialCut && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange&&!model.IsSwardManagementChange)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
@@ -6567,6 +6603,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 model.Crops.ForEach(x => x.Yield = null);
                 model.Crops.ForEach(x => x.PreviousGrass = null);
                 model.FreshWeightYieldsPerField = null;
+            }
+            if (model.IsCheckAnswer && planViewModel.PotentialCut != model.PotentialCut)
+            {
+                model.IsPotentialCutChange = true;
             }
             else if (model.IsCheckAnswer && planViewModel.PotentialCut != model.PotentialCut
                 && model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
@@ -6690,7 +6730,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
             PlanViewModel planViewModel = _cropLogic.GetCropFromSession(model.SessionId) ?? new PlanViewModel();
 
-            if (model.IsCheckAnswer && planViewModel.DefoliationSequenceId == model.DefoliationSequenceId && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange)
+            if (model.IsCheckAnswer && planViewModel.DefoliationSequenceId == model.DefoliationSequenceId && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange&&!model.IsSwardManagementChange&&!model.IsPotentialCutChange)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
