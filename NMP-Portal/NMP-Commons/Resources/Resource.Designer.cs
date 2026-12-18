@@ -7662,6 +7662,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Grazing.
+        /// </summary>
+        public static string lblGrazing {
+            get {
+                return ResourceManager.GetString("lblGrazing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Grazing livestock manure total nitrogen (N).
         /// </summary>
         public static string lblGrazingLivestockManureTotalN {
@@ -17122,6 +17131,24 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to There are {0} grazings, with nutrient and lime recommendations for each one..
+        /// </summary>
+        public static string lblThereAreCountAllGrazing {
+            get {
+                return ResourceManager.GetString("lblThereAreCountAllGrazing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are {0} silage cuts, with nutrient and lime recommendations for each one. .
+        /// </summary>
+        public static string lblThereAreCountCuts {
+            get {
+                return ResourceManager.GetString("lblThereAreCountCuts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to There are {0} cuts and grazings, with nutrient and lime recommendations for each one..
         /// </summary>
         public static string lblThereAreCountCutsAndGrazings {
@@ -17136,6 +17163,24 @@ namespace NMP.Commons.Resources {
         public static string lblThereAreCountCutsAndGrazingsPlusEstablishment {
             get {
                 return ResourceManager.GetString("lblThereAreCountCutsAndGrazingsPlusEstablishment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are {0} silage cuts, plus establishment. With nutrient and lime recommendations for each one. .
+        /// </summary>
+        public static string lblThereAreCountCutsPlusEstablishment {
+            get {
+                return ResourceManager.GetString("lblThereAreCountCutsPlusEstablishment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are {0} grazings, plus establishment. With nutrient and lime recommendations for each one..
+        /// </summary>
+        public static string lblThereAreCountOnlyGrazingWithEstablishment {
+            get {
+                return ResourceManager.GetString("lblThereAreCountOnlyGrazingWithEstablishment", resourceCulture);
             }
         }
         
