@@ -4680,63 +4680,71 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     defoliationSequence.DefoliationSequenceDescription
         .Split(',')
         .Any(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
-            bool isDefoliationSequenceAllHaveGrazing = 
+            bool isDefoliationSequenceAllHaveGrazing =
     defoliationSequence.DefoliationSequenceDescription
         .Split(',')
         .All(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
             string grassHeading = string.Empty;
-            if (defoliationSequenceDescription)
-            {              
-                if(isDefoliationSequenceAllHaveGrazing)
-                {
-                    grassHeading = string.Format(Resource.lblThereAreCountOnlyGrazingWithEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
-                }
-                else if(!isDefoliationSequenceHaveGrazing)
-                {
-                    grassHeading = string.Format(Resource.lblThereAreCountCutsPlusEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
-                    
-                }
-                else
-                {
-                    grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazingsPlusEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
-                }
-                
-                if (cropCounter == 1)
-                {
-                    ViewBag.GrassHeadingCropOne = grassHeading;
-                }
-                else if (cropCounter == 2)
-                {
-                    ViewBag.GrassHeadingCropTwo = grassHeading;
-                }
+             BindGrassHeadingForRecommendation(cropCounter, crop, potentialCuts, defoliationSequenceDescription, isDefoliationSequenceHaveGrazing, isDefoliationSequenceAllHaveGrazing);
+        }
+
+    }
+
+    private void BindGrassHeadingForRecommendation(int cropCounter, CropViewModel crop, string[] potentialCuts, bool defoliationSequenceDescription, bool isDefoliationSequenceHaveGrazing, bool isDefoliationSequenceAllHaveGrazing)
+    {
+        string grassHeading;
+        if (defoliationSequenceDescription)
+        {
+            if (isDefoliationSequenceAllHaveGrazing)
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountOnlyGrazingWithEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
+            }
+            else if (!isDefoliationSequenceHaveGrazing)
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountCutsPlusEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
+
             }
             else
             {
-                if (isDefoliationSequenceAllHaveGrazing)
-                {
-                    grassHeading = string.Format(Resource.lblThereAreCountAllGrazing, potentialCuts[((int)crop.PotentialCut - 1)]);
-                }
-                else if (!isDefoliationSequenceHaveGrazing)
-                {
-                    grassHeading = string.Format(Resource.lblThereAreCountCuts, potentialCuts[((int)crop.PotentialCut - 1)]);
-                    
-                }
-                else
-                {
-                    grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazings, potentialCuts[((int)crop.PotentialCut - 1)]);
-                }
-                //string grassHeading = string.Format(isDefoliationSequenceHaveGrazing ? Resource.lblThereAreCountCutsAndGrazings: Resource.lblThereAreCountCuts, potentialCuts[(int)crop.PotentialCut - 1]);
-                if (cropCounter == 1)
-                {
-                    ViewBag.GrassHeadingCropOne = grassHeading;
-                }
-                else if (cropCounter == 2)
-                {
-                    ViewBag.GrassHeadingCropTwo = grassHeading;
-                }
+                grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazingsPlusEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
+            }
+
+            if (cropCounter == 1)
+            {
+                ViewBag.GrassHeadingCropOne = grassHeading;
+            }
+            else if (cropCounter == 2)
+            {
+                ViewBag.GrassHeadingCropTwo = grassHeading;
+            }
+        }
+        else
+        {
+            if (isDefoliationSequenceAllHaveGrazing)
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountAllGrazing, potentialCuts[((int)crop.PotentialCut - 1)]);
+            }
+            else if (!isDefoliationSequenceHaveGrazing)
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountCuts, potentialCuts[((int)crop.PotentialCut - 1)]);
+
+            }
+            else
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazings, potentialCuts[((int)crop.PotentialCut - 1)]);
+            }
+
+            if (cropCounter == 1)
+            {
+                ViewBag.GrassHeadingCropOne = grassHeading;
+            }
+            else if (cropCounter == 2)
+            {
+                ViewBag.GrassHeadingCropTwo = grassHeading;
             }
         }
 
+        return grassHeading;
     }
 
     private async Task<(bool flowControl, IActionResult? value, RecommendationViewModel, string)> BindRecOrgAndFertForRecommendation(string q, string? s, RecommendationViewModel model, Error? error, string firstCropName, RecommendationData recData)
