@@ -4708,15 +4708,6 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             {
                 grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazingsPlusEstablishment, potentialCuts[((int)crop.PotentialCut - 1)]);
             }
-
-            if (cropCounter == 1)
-            {
-                ViewBag.GrassHeadingCropOne = grassHeading;
-            }
-            else if (cropCounter == 2)
-            {
-                ViewBag.GrassHeadingCropTwo = grassHeading;
-            }
         }
         else
         {
@@ -4733,15 +4724,14 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             {
                 grassHeading = string.Format(Resource.lblThereAreCountCutsAndGrazings, potentialCuts[((int)crop.PotentialCut - 1)]);
             }
-
-            if (cropCounter == 1)
-            {
-                ViewBag.GrassHeadingCropOne = grassHeading;
-            }
-            else if (cropCounter == 2)
-            {
-                ViewBag.GrassHeadingCropTwo = grassHeading;
-            }
+        }
+        if (cropCounter == 1)
+        {
+            ViewBag.GrassHeadingCropOne = grassHeading;
+        }
+        else if (cropCounter == 2)
+        {
+            ViewBag.GrassHeadingCropTwo = grassHeading;
         }
     }
 
