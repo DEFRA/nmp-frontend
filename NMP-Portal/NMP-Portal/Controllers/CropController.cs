@@ -4743,8 +4743,6 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 ViewBag.GrassHeadingCropTwo = grassHeading;
             }
         }
-
-        return grassHeading;
     }
 
     private async Task<(bool flowControl, IActionResult? value, RecommendationViewModel, string)> BindRecOrgAndFertForRecommendation(string q, string? s, RecommendationViewModel model, Error? error, string firstCropName, RecommendationData recData)
