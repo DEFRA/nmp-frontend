@@ -275,14 +275,14 @@ namespace NMP.Commons.Helpers
                 });
             }
         }
-        private static int? GetHarvestYear(DateTime? sowingDate)
+        public static int? GetHarvestYear(DateTime? date)
         {
-            if (!sowingDate.HasValue)
+            if (!date.HasValue)
                 return null;
 
-            return sowingDate.Value.Month >= 8
-                ? sowingDate.Value.Year + 1
-                : sowingDate.Value.Year;
+            return date.Value.Month >= 8
+                ? date.Value.Year + 1
+                : date.Value.Year;
         }
         public static string GetMannerClosedPeriod(
     bool isSandyShallowSoil,
