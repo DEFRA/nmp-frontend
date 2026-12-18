@@ -33,7 +33,7 @@
                         @string.Format(Resource.lblWhenWasTheSampleForSoilMineralNitrogenTaken, Model.FieldName)
                     </govuk-summary-list-row-key>
                     <govuk-summary-list-row-value>
-                        @(Model.SampleDate.HasValue? Model.SampleDate.Value.Date.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotSet)
+                        @(Model.SampleDate.HasValue? Model.SampleDate.Value.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotSet)
                     </govuk-summary-list-row-value>
                     <govuk-summary-list-row-actions>
                         <govuk-summary-list-row-action asp-action="SoilSampleDate" asp-controller="SnsAnalysis" asp-route-sessionId=@Model.SessionId>@Resource.lblChange<span class="govuk-visually-hidden">@string.Format(Resource.lblWhenWasTheSampleForSoilMineralNitrogenTaken, Model.FieldName)</span></govuk-summary-list-row-action>
