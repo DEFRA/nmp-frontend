@@ -4684,7 +4684,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     defoliationSequence.DefoliationSequenceDescription
         .Split(',')
         .All(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
-            string grassHeading = string.Empty;
+           
              BindGrassHeadingForRecommendation(cropCounter, crop, potentialCuts, defoliationSequenceDescription, isDefoliationSequenceHaveGrazing, isDefoliationSequenceAllHaveGrazing);
         }
 
