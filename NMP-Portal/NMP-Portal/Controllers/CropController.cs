@@ -2370,6 +2370,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             model.IsPermanentSwardChange = false;
             model.IsPotentialCutChange = false;
             model.IsSwardManagementChange = false;
+            model.IsGrassClassChange = false;
             int farmID = Convert.ToInt32(_farmDataProtector.Unprotect(model.EncryptedFarmId));
 
             //fetch all fields
@@ -8710,7 +8711,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             return View(_previousGrassManagement, model);
         }
 
-        bool isCurrentCropGrass = model.Crops[model.PreviousGrassCurrentCounter].CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass;
+        bool isCurrentCropGrass = model.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass;
         var currentInfo = grassInPrevOrArableInNextYearList[model.PreviousGrassCurrentCounter];
         bool isManagementRequired = isCurrentCropGrass
             ? currentInfo?.IsArableInNextYear == true
