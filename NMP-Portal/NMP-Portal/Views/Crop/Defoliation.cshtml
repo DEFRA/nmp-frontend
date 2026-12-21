@@ -31,7 +31,7 @@
 }
 
 @section BeforeContent {
-    <govuk-back-link asp-action=@(Model.IsCheckAnswer && (!Model.IsAnyChangeInField) && (!Model.IsCropGroupChange) && (!Model.IsCurrentSwardChange) ? "CheckAnswer" : "GrassManagement") asp-controller="Crop" asp-route-q="@Model.SowingDateEncryptedCounter" asp-route-sessionId="@Model.SessionId">@Resource.lblBack</govuk-back-link>
+    <govuk-back-link asp-action=@(Model.IsCheckAnswer && (!Model.IsAnyChangeInField) && (!Model.IsCropGroupChange) && (!Model.IsCurrentSwardChange) && (!Model.IsPermanentSwardChange) && (!Model.IsSwardManagementChange) ? "CheckAnswer" : "GrassManagement") asp-controller="Crop" asp-route-q="@Model.SowingDateEncryptedCounter" asp-route-sessionId="@Model.SessionId">@Resource.lblBack</govuk-back-link>
 }
 <form asp-action="Defoliation" asp-controller="Crop" method="post" autocomplete="off">
     @Html.AntiForgeryToken()
