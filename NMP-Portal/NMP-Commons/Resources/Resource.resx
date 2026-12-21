@@ -8888,5 +8888,8 @@ following crop year 2</value>
   </data>
   <data name="MsgSmnSampleDateMaxDate" xml:space="preserve">
     <value>Latest possible sample date for harvest year {0} is {1}</value>
+</data>
+  <data name="lblCropAvailableNitrogenNitrogen" xml:space="preserve">
+    <value>Crop available nitrogen (N)</value>
   </data>
 </root>
