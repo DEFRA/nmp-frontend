@@ -15,7 +15,7 @@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
             @await Html.PartialAsync("~/Views/Farm/_FarmWizardHiddenFields.cshtml", Model)
-            <govuk-checkboxes name="NitrateVulnerableZoneList" asp-for="@Model.NitrateVulnerableZoneList" data-module="govuk-checkboxes">
+            <govuk-checkboxes name="NitrateVulnerableZoneList" for="@Model.NitrateVulnerableZoneList" data-module="govuk-checkboxes">
                 <govuk-checkboxes-fieldset>
 
                     <govuk-checkboxes-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">

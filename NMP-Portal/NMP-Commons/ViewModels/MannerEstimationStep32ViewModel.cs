@@ -42,5 +42,7 @@ namespace NMP.Commons.ViewModels
         public int? ApplicationNo { get; set; }
         public bool ArableGrassConversion { get; set; } = false;
         public int? ApplicationMethodCount { get; set; }
+        public bool IsSowingDateChange { get; set; } = false;
+        public bool IsEndOfDrainageDateWarningMsgNeedToShow { get; set; } = false;
     }
 }

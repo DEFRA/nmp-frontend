@@ -1,101 +1,113 @@
-﻿@using GovUk.Frontend.AspNetCore
+﻿@using System.Text
+@using GovUk.Frontend.AspNetCore
+@using GovUk.Frontend.AspNetCore.ComponentGeneration﻿
+@using Microsoft.AspNetCore.Html
 @using Microsoft.AspNetCore.Http
-@using Microsoft.AspNetCore.WebUtilities
 @using Microsoft.Extensions.Options
 @using NMP.Commons.Resources
+@using static GovUk.Frontend.AspNetCore.Views.GovUkPageTemplateConstants
+@inject IComponentGenerator ComponentGenerator
 @inject IOptions<GovUkFrontendOptions> OptionsAccessor
 @inject GovUk.Frontend.AspNetCore.PageTemplateHelper PageTemplateHelper
-@addTagHelper GovUk.Frontend.AspNetCore.TagHelpers.*, GovUk.Frontend.AspNetCore
+@addTagHelper *, GovUk.Frontend.AspNetCore
 @{
-    var rebrand = OptionsAccessor.Value.Rebrand;
+    PathString assetPath = ViewBag.AssetPath ?? Context.Request.PathBase + new PathString("/assets");
+    var cspNonce = ViewData[ViewDataKeys.CspNonce] as string ?? OptionsAccessor.Value.GetCspNonceForRequest?.Invoke(ViewContext.HttpContext);
 
-    PathString assetPath = ViewBag.AssetPath ??
-        Context.Request.PathBase + new PathString("/assets") + (rebrand ? "/rebrand" : "");
-
-    var cspNonce = ViewBag.CspNonce as string ?? OptionsAccessor.Value.GetCspNonceForRequest?.Invoke(ViewContext.HttpContext);
-
-    var htmlLang = ViewBag.HtmlLang ?? "en";
-    var themeColor = ViewBag.ThemeColor ?? (rebrand ? "#1d70b8" : "#0b0c0c");
-    var ogImage = ViewBag.OpengraphImageUrl ??
+    var htmlLang = ViewData[ViewDataKeys.HtmlLang] ?? "en";
+    var themeColor = ViewData[ViewDataKeys.ThemeColor] ?? "#1d70b8";
+    var ogImage = ViewData[ViewDataKeys.OpengraphImageUrl] ??
         $"{Context.Request.Scheme}://{Context.Request.Host}{GetStaticAssetUrl("images/govuk-opengraph-image.png")}";
 
-    static string Classes(params string[] classes)
+    static string Classes(params string?[] classes)
     {
         return string.Join(" ", classes.Where(c => !string.IsNullOrWhiteSpace(c)));
     }
 
-    string GetStaticAssetUrl(string url)
+    async Task<IHtmlContent> CaptureSectionContentAsync(string sectionName)
     {
-        var result = assetPath + "/" + url;
+        IgnoreSection(sectionName);
 
-        if (OptionsAccessor.Value.FrontendPackageHostingOptions.HasFlag(FrontendPackageHostingOptions.HostAssets))
+        var buffer = new StringBuilder();
+        await using var writer = new StringWriter(buffer);
+
+        var oldWriter = ViewContext.Writer;
+        ViewContext.Writer = writer;
+
+        try
         {
-            result = QueryHelpers.AddQueryString(result, "v", GovUkFrontendInfo.Version);
+            await RenderSectionAsync(sectionName);
+        }
+        finally
+        {
+            ViewContext.Writer = oldWriter;
         }
 
-        return result;
+        await writer.FlushAsync();
+        return new HtmlString(buffer.ToString());
     }
-     bool hasBeenRendered = ViewBag.ErrorSummaryHasBeenRendered as bool? ?? false; 
+
+    string GetStaticAssetUrl(string path)
+    {
+        var fullPath = assetPath + "/" + path;
+        return fullPath;
+    }
 }
 <!DOCTYPE html>
-<html lang="@htmlLang" class="@Classes("govuk-template", rebrand ? "govuk-template--rebranded" : string.Empty, ViewBag.HtmlClasses)">
+<html lang="@htmlLang" class="@Classes("govuk-template", ViewData[ViewDataKeys.HtmlClasses] as string)">
+
 <head>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8">
     <title lang="@ViewBag.TitleLang">@string.Format(Resource.lblPageTitleTemplate, ViewBag.Title ?? string.Empty)</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-    @if (rebrand)
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="@themeColor">
+    
+    @if (IsSectionDefined(SectionNames.HeadIcons))
     {
-        <meta name="theme-color" content="@themeColor"/>
-    }
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    @if (IsSectionDefined("HeadIcons"))
-    {
-        @await RenderSectionAsync("HeadIcons")
+        @await RenderSectionAsync(SectionNames.HeadIcons)
     }
     else
     {
-        <link rel="icon" sizes="48x48" href="@(GetStaticAssetUrl("images/favicon.ico"))"/>
-        <link rel="icon" sizes="any" href="@(GetStaticAssetUrl("images/favicon.svg"))" type="image/svg+xml"/>
-        <link rel="mask-icon" href="@(GetStaticAssetUrl("images/govuk-icon-mask.svg"))" color="@themeColor"/>
-        <link rel="apple-touch-icon" href="@(GetStaticAssetUrl("images/govuk-icon-180.png"))"/>
-        <link rel="manifest" href="@(GetStaticAssetUrl("manifest.json"))"/>
+        <link rel="icon" sizes="48x48" href="@(GetStaticAssetUrl("images/favicon.ico"))">
+        <link rel="icon" sizes="any" href="@(GetStaticAssetUrl("images/favicon.svg"))" type="image/svg+xml">
+        <link rel="mask-icon" href="@(GetStaticAssetUrl("images/govuk-icon-mask.svg"))" color="@themeColor">
+        <link rel="apple-touch-icon" href="@(GetStaticAssetUrl("images/govuk-icon-180.png"))">
+        <link rel="manifest" href="@(GetStaticAssetUrl("manifest.json"))">
     }
-
-    @Html.GovUkFrontendStyleImports()    
-    <link rel="stylesheet" asp-append-version="true" href="~/assets/stylesheets/application.css"/>
+    @Html.GovUkFrontendStyleImports()
+    <link rel="stylesheet" asp-append-version="true" href="~/assets/stylesheets/application.css" />
     @await RenderSectionAsync("Head", required: false)
-    <meta property="og:image" content="@(ogImage)"/>
+    <meta property="og:image" content="@(ogImage)">
 </head>
-<body class="@Classes("govuk-template__body", ViewBag.BodyClasses)">
+<body class="@Classes("govuk-template__body", ViewData[ViewDataKeys.BodyClasses] as string)" _govuk-additional-attributes="ViewData[ViewDataKeys.BodyAttributes] as AttributeDictionary">
     @Html.GovUkFrontendJsEnabledScript(cspNonce)
-    @await RenderSectionAsync("BodyStart", required: false)
+    @await RenderSectionAsync(SectionNames.BodyStart, required: false)
 
-    @if (IsSectionDefined("SkipLink"))
+    @if (IsSectionDefined(SectionNames.SkipLink))
     {
-        @await RenderSectionAsync("SkipLink", required: false)
+        @await RenderSectionAsync(SectionNames.SkipLink)
     }
     else
     {
         <govuk-skip-link href="#main-content">Skip to main content</govuk-skip-link>
     }
-
-    @await RenderSectionAsync("Header", required: false)
-
-    <div class="@Classes("govuk-width-container", ViewBag.ContainerClasses)">
-        @await RenderSectionAsync("BeforeContent", required: false)
-        <main class="@Classes("govuk-main-wrapper", ViewBag.MainClasses)" id="main-content" role="main" lang="@ViewBag.MainLang" prepend-error-summary="false">
-            
-            @if (!hasBeenRendered)
-            {
-                <govuk-error-summary />
-            }
+    @await RenderSectionAsync(SectionNames.Header, required: false) 
+    <div class="@Classes("govuk-width-container", ViewData[ViewDataKeys.ContainerClasses] as string)" _govuk-additional-attributes="ViewData[ViewDataKeys.ContainerAttributes] as AttributeDictionary">
+        @if (IsSectionDefined(SectionNames.ContainerStart))
+        {
+            @await RenderSectionAsync(SectionNames.ContainerStart)
+        }
+        else if (IsSectionDefined("BeforeContent"))
+        {
+            @await RenderSectionAsync("BeforeContent")
+        }
+        <main class="@Classes("govuk-main-wrapper", ViewData[ViewDataKeys.MainClasses] as string)" id="main-content" role="main" lang="@ViewData[ViewDataKeys.MainLang]" _govuk-additional-attributes="ViewData[ViewDataKeys.MainAttributes] as AttributeDictionary">
             @RenderBody()
         </main>
+        @await RenderSectionAsync(SectionNames.ContainerEnd, required: false)
     </div>
-
-    @await RenderSectionAsync("Footer", required: false)
-    @Html.GovUkFrontendScriptImports(cspNonce)    
-    <script type="text/javascript" asp-add-nonce="true" asp-append-version="true" src="~/assets/javascripts/application.js"></script>
+    @await RenderSectionAsync(SectionNames.Footer, required: false)
+    @Html.GovUkFrontendScriptImports(cspNonce)
     @await RenderSectionAsync("BodyEnd", required: false)
 </body>
 </html>

@@ -22,7 +22,7 @@
                     <govuk-error-summary-item href="#">@TempData["SoilDateError"]</govuk-error-summary-item>
                 </govuk-error-summary>
             }
-            <govuk-date-input for="@Model.SoilAnalyses.Date">
+            <govuk-date-input for="@Model.SoilAnalyses.Date" error-message-prefix="@Resource.lblDate">
                 <govuk-date-input-fieldset>
                     <govuk-date-input-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @string.Format(Resource.lblDateSampleTaken, Model.Name)

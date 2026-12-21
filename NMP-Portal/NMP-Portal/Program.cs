@@ -192,8 +192,7 @@ builder.Services.AddMvc(options =>
 });
 
 builder.Services.AddGovUkFrontend(options =>
-{
-    options.Rebrand = true;
+{    
     // Un-comment this block if you want to use a CSP nonce instead of hashes
     options.GetCspNonceForRequest = context =>
     {
@@ -225,12 +224,12 @@ app.Use(async (context, next) =>
 {
     if (context.Request.Path == "/favicon.ico")
     {
-        context.Response.Redirect("/assets/rebrand/images/favicon.ico");
+        context.Response.Redirect("/assets/images/favicon.ico");
         return;
     }
     else if (context.Request.Path == "/favicon.svg")
     {
-        context.Response.Redirect("/assets/rebrand/images/favicon.svg");
+        context.Response.Redirect("/assets/images/favicon.svg");
         return;
     }
     // 1️ Always allow Azure metadata requests to pass through untouched
@@ -252,7 +251,7 @@ app.Use(async (context, next) =>
 });
 
 app.UseCsp(csp =>
-{
+{    
     const string browserLinkJsUrl = "https://*/-vs/browserLink.js";
     var pageTemplateHelper = app.Services.GetRequiredService<PageTemplateHelper>();
     csp.ByDefaultAllow

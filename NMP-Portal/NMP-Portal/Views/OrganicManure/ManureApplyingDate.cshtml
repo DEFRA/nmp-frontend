@@ -38,7 +38,7 @@
             @await Html.PartialAsync("~/Views/OrganicManure/_OrganicManureWizardHiddenFields.cshtml", Model)
             @await Html.PartialAsync("~/Views/OrganicManure/_ManureApplicationDateWarning.cshtml", Model)
 
-            <govuk-date-input for="ApplicationDate">
+            <govuk-date-input for="ApplicationDate" error-message-prefix="ApplicationDate">
                 <govuk-date-input-fieldset>
                     <govuk-date-input-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @pageHeader

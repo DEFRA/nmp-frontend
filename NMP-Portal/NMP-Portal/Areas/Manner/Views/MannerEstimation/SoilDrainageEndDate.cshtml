@@ -30,7 +30,14 @@
         }
         <form class="form" asp-action="SoilDrainageEndDate" asp-controller="MannerEstimation" method="post" autocomplete="off" asp-route-sessionId="@ViewBag.SessionId">
             @Html.AntiForgeryToken()
-            <govuk-date-input for="@Model.SoilDrainageEndDate">
+            @if (Model.IsEndOfDrainageDateWarningMsgNeedToShow)
+            {
+                <govuk-notification-banner>
+                    <govuk-notification-banner-title>@Resource.lblImportant</govuk-notification-banner-title>
+                    <p class="govuk-notification-banner__heading">@Resource.MsgSoilDrainageEndDateForMultipleApplication</p>
+                </govuk-notification-banner>
+            }
+            <govuk-date-input for="@Model.SoilDrainageEndDate" error-message-prefix="@Resource.lblSoilDrainageEndDate">
                 <govuk-date-input-fieldset>
                     <govuk-date-input-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @heading

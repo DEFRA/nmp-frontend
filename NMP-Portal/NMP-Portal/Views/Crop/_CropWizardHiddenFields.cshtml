@@ -146,6 +146,10 @@
         <govuk-input class="govuk-visually-hidden" type="hidden" for="@Model.IsPermanentSward" value="@Model.IsPermanentSward"></govuk-input>
     }
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsCurrentSwardChange" value="@Model.IsCurrentSwardChange" />
+    <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsPermanentSwardChange" value="@Model.IsPermanentSwardChange" />
+    <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsSwardManagementChange" value="@Model.IsSwardManagementChange" />
+    <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsPotentialCutChange" value="@Model.IsPotentialCutChange" />
+    <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.IsGrassClassChange" value="@Model.IsGrassClassChange" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.CountryId" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.CropOrder" />
     <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.SessionId" />
@@ -180,7 +184,7 @@
             <input class="govuk-visually-hidden" type="hidden" asp-for="@Model.Crops[i].Variety" value="@Model.Crops[i].Variety" />
             @if (currentStep != (int)CropWizardSteps.SowingDate)
             {
-                <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.Crops[i].SowingDate" value="@Model.Crops[i].SowingDate"></govuk-date-input>
+                <govuk-date-input class="govuk-visually-hidden" type="hidden" for="@Model.Crops[i].SowingDate" value="@Model.Crops[i].SowingDate" error-message-prefix="@Resource.lblSowingDate"></govuk-date-input>
             }
             @if (currentStep != (int)CropWizardSteps.Yield && currentStep != (int)CropWizardSteps.DryMatterYield && currentStep != (int)CropWizardSteps.GrassClass)
             {

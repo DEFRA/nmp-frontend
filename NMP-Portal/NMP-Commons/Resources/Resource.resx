@@ -8832,6 +8832,63 @@ following crop year 2</value>
   <data name="lblValuesArePerCubicMetreOrPerTonne" xml:space="preserve">
     <value>Values are per cubic metre or per tonne</value>
   </data>
+  <data name="lblAutumnCropNitrogenUptakePerHectare" xml:space="preserve">
+    <value>Autumn crop nitrogen (N) uptake (per hectare)</value>
+  </data>
+  <data name="lblOrganicMaterialAnalysis" xml:space="preserve">
+    <value>Organic material analysis</value>
+  </data>
+  <data name="lblNextGrass" xml:space="preserve">
+    <value>next grass crop – </value>
+  </data>
+  <data name="lblCropCurrentYear" xml:space="preserve">
+    <value>current year</value>
+  </data>
+  <data name="MsgSoilDrainageEndDateForMultipleApplication" xml:space="preserve">
+    <value>This field has more than one application of organic materials. If you change the end of soil drainage date for one application, ensure you update the others to match.</value>
+  </data>
+  <data name="lblFreshWeightYield" xml:space="preserve">
+    <value>Fresh weight yields</value>
+  </data>
+  <data name="lblSoilDrainageEndDate" xml:space="preserve">
+    <value>Soil drainage end date</value>
+  </data>
+  <data name="lblDefaultFarmManureValueDate" xml:space="preserve">
+    <value>Default farm manure value date</value>
+  </data>
+  <data name="lblClosedPeriodStartDate" xml:space="preserve">
+    <value>Closed period start date</value>
+  </data>
+  <data name="lblClosedPeriodEndDate" xml:space="preserve">
+    <value>closed period end date</value>
+  </data>
+  <data name="lblLivestockImportExportDate" xml:space="preserve">
+    <value>Livestock import export date</value>
+  </data>
+  <data name="lblSampleDateLabel" xml:space="preserve">
+    <value>Sample date</value>
+  </data>
+  <data name="lblThereAreCountCuts" xml:space="preserve">
+    <value>There are {0} silage cuts, with nutrient and lime recommendations for each one. </value>
+  </data>
+  <data name="lblGrazing" xml:space="preserve">
+    <value>Grazing</value>
+  </data>
+  <data name="lblThereAreCountCutsPlusEstablishment" xml:space="preserve">
+    <value>There are {0} silage cuts, plus establishment. With nutrient and lime recommendations for each one. </value>
+  </data>
+  <data name="lblThereAreCountOnlyGrazingWithEstablishment" xml:space="preserve">
+    <value>There are {0} grazings, plus establishment. With nutrient and lime recommendations for each one.</value>
+  </data>
+  <data name="lblThereAreCountAllGrazing" xml:space="preserve">
+    <value>There are {0} grazings, with nutrient and lime recommendations for each one.</value>
+  </data>
+  <data name="MsgSmnSampleDateMinDate" xml:space="preserve">
+    <value>Earliest possible sample date for harvest year {0} is {1}</value>
+  </data>
+  <data name="MsgSmnSampleDateMaxDate" xml:space="preserve">
+    <value>Latest possible sample date for harvest year {0} is {1}</value>
+</data>
   <data name="lblCropAvailableNitrogenNitrogen" xml:space="preserve">
     <value>Crop available nitrogen (N)</value>
   </data>

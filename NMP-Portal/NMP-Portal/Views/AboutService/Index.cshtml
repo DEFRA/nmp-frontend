@@ -48,7 +48,7 @@
         <p class="govuk-body">@Resource.lblSaving_your_data_line1</p>
         <form class="form margin-top-forty" asp-action="Index" asp-controller="AboutService" method="post">
             @* <div class="govuk-form-group margin-bottom-forty"> *@
-                <govuk-checkboxes name="DoNotShowAboutThisService" asp-for="@Model.DoNotShowAboutThisService">
+                <govuk-checkboxes name="DoNotShowAboutThisService" for="@Model.DoNotShowAboutThisService">
                     <govuk-checkboxes-item checked="@Model.DoNotShowAboutThisService" value="true">@Resource.lblDo_not_show_this_information_again</govuk-checkboxes-item>
                 </govuk-checkboxes>
             @* </div> *@

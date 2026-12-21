@@ -10,7 +10,7 @@
     ViewBag.CurrentStep = (int)NMP.Commons.Enums.CropWizardSteps.CurrentSward;
 
     var backAction = "";
-    if(Model.IsCheckAnswer&& (!Model.IsCropGroupChange))
+    if(Model.IsCheckAnswer&& (!Model.IsCropGroupChange) && (!Model.IsPermanentSwardChange))
     {
         backAction = "CheckAnswer";
     }

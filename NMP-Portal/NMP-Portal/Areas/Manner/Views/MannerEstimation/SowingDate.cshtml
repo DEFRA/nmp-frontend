@@ -5,6 +5,12 @@
 
     ViewData["Title"] = $"{pageHeading} {Resource.lblHyphen} {Resource.lblMannerEstimate}";
     var backAction = (!string.IsNullOrWhiteSpace(Model.EncryptedMannerEstimateId)&&!Model.IsCropTypeChange) ? "MannerEstimationResult" : "CropType";
+    if (backAction == "CropType" && Model.IsSingleCropTypeInList)
+    {
+        backAction = "CropGroup";
+    }
+
+
 }
 
 @section BeforeContent {
@@ -25,7 +31,7 @@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
-            <govuk-date-input for="@Model.SowingDate">
+            <govuk-date-input for="@Model.SowingDate" error-message-prefix="@Resource.lblSowingDate">
                 <govuk-date-input-fieldset>
                     <govuk-date-input-fieldset-legend is-page-heading="true" class="govuk-fieldset__legend--l">
                         @pageHeading

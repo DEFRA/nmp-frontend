@@ -627,7 +627,7 @@
                                     @questionText
                                 </govuk-summary-list-row-key>
                                 <govuk-summary-list-row-value>
-                                    @(Model.Crops[0].SowingDate.HasValue ? Model.Crops[0].SowingDate.Value.Date.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotSet)
+                                    @(Model.Crops[0].SowingDate.HasValue ? Model.Crops[0].SowingDate.Value.ToLocalTime().Date.ToString("dd MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotSet)
                                 </govuk-summary-list-row-value>
                                 <govuk-summary-list-row-actions>
                                      <govuk-summary-list-row-action asp-action="SowingDate"  asp-controller="Crop" asp-route-sessionId="@Model?.SessionId" asp-route-q="@Model.SowingDateEncryptedCounter">
