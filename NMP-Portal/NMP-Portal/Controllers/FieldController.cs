@@ -65,7 +65,7 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
     private const string _fieldRemoveKey = "FieldRemove";
     private const string _fieldKey = "Field";
     private const string _organicMatterPercentageKey = "SoilAnalyses.OrganicMatterPercentage";
-    
+
     private const string _potassiumKey = "SoilAnalyses.Potassium";
     private const string _magnesiumKey = "SoilAnalyses.Magnesium";
     public async Task<IActionResult> Index()
@@ -292,7 +292,7 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
             (FieldResponse? fieldResponse, error) = await _fieldLogic.FetchFieldSoilAnalysisAndSnsById(model.ID.Value);
 
             if (fieldResponse != null && error == null)
-            {                
+            {
                 model.NationalGridReference = fieldResponse.Field.NationalGridReference;
                 model.OtherReference = fieldResponse.Field.OtherReference;
                 model.TotalArea = fieldResponse.Field.TotalArea;
@@ -1076,16 +1076,16 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
         }
         else if(key.Equals(_organicMatterPercentageKey)&& model.SoilAnalyses.OrganicMatterPercentage.HasValue)
         {
-                if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
-                                && (ModelState.ContainsKey(key) && Math.Round(model.SoilAnalyses.OrganicMatterPercentage.Value, 2) != model.SoilAnalyses.OrganicMatterPercentage.Value))
-                {
-                    ModelState.AddModelError(key, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces, 0, 100));
-                }
-                else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(key) &&
-                        model.SoilAnalyses.OrganicMatterPercentage.Value % 1 != 0)
-                {
-                    ModelState.AddModelError(key, string.Format(Resource.MsgOrganicMatterPercentage));
-                }
+            if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
+                            && (ModelState.ContainsKey(key) && Math.Round(model.SoilAnalyses.OrganicMatterPercentage.Value, 2) != model.SoilAnalyses.OrganicMatterPercentage.Value))
+            {
+                ModelState.AddModelError(key, string.Format(Resource.MsgEnterAnAmountBetweenXAndYWithTwoDecimalPlaces, 0, 100));
+            }
+            else if (model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland && ModelState.ContainsKey(key) &&
+                    model.SoilAnalyses.OrganicMatterPercentage.Value % 1 != 0)
+            {
+                ModelState.AddModelError(key, string.Format(Resource.MsgOrganicMatterPercentage));
+            }
         }
     }
 
@@ -1675,15 +1675,16 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
             BindNMPTFarmIdAndNameForNavigation(model);
             List<CropTypeResponse> cropTypeList = await _fieldLogic.FetchCropTypes(model.CropGroupId ?? 0, model.FarmRB209CountryID);
             ViewBag.CropTypeList = cropTypeList;
-            if (cropTypeList.Count == 1 && cropTypeList[0].CropTypeId == (int)NMP.Commons.Enums.CropTypes.Other)
+            if (cropTypeList.Count == 1)
             {
                 model.CropTypeID = cropTypeList[0].CropTypeId;
                 model.CropType = cropTypeList[0].CropType;
                 _fieldLogic.SetFieldDataToSession(model);
-                if (model.IsCheckAnswer)
+                if (!string.IsNullOrWhiteSpace(model.EncryptedIsUpdate))
                 {
-                    return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
+                    return RedirectToAction(_updateFieldActionName, new { sessionId = model.SessionId });
                 }
+                return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
         }
         catch (Exception ex)
@@ -1814,29 +1815,43 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
 
         model.IsCheckAnswer = false;
         _fieldLogic.SetFieldDataToSession(model);
+        List<CropTypeResponse> cropTypeList = await _fieldLogic.FetchCropTypes(model.CropGroupId ?? 0, model.FarmRB209CountryID);
         if (model.PreviousCroppings.HasGrassInLastThreeYear != null && model.PreviousCroppings.HasGrassInLastThreeYear.Value)
         {
-            if (!model.PreviousGrassYears.Contains(model.LastHarvestYear ?? 0))
-            {
-                return await Task.FromResult(RedirectToAction(_cropTypesActionName, new { sessionId = model.SessionId }));
-            }
-            else
-            {
-                if (model.PreviousCroppings.HasGreaterThan30PercentClover == false)
-                {
-                    return await Task.FromResult(RedirectToAction("SoilNitrogenSupplyItems", new { sessionId = model.SessionId }));
-                }
-                else
-                {
-                    return await Task.FromResult(RedirectToAction("HasGreaterThan30PercentClover", new { sessionId = model.SessionId }));
-                }
-            }
+            return await BackActionCheckAnswerForPreviousCropping(model,cropTypeList);
         }
         if (model.CropTypeID == (int)NMP.Commons.Enums.CropTypes.FodderBeet && model.FarmRB209CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
         {
             return RedirectToAction("CropInfoOne", new { sessionId = model.SessionId });
         }
+        if (cropTypeList.Count == 1)
+        {
+            return await Task.FromResult(RedirectToAction(_cropGroupsActionName, new { sessionId = model.SessionId }));
+        }
         return await Task.FromResult(RedirectToAction(_cropTypesActionName, new { sessionId = model.SessionId }));
+    }
+
+    private async Task<IActionResult> BackActionCheckAnswerForPreviousCropping(FieldViewModel model, List<CropTypeResponse> cropTypeList)
+    {
+        if (!model.PreviousGrassYears.Contains(model.LastHarvestYear ?? 0))
+        {
+            if (cropTypeList.Count == 1)
+            {
+                return await Task.FromResult(RedirectToAction(_cropGroupsActionName, new { sessionId = model.SessionId }));
+            }
+            return await Task.FromResult(RedirectToAction(_cropTypesActionName, new { sessionId = model.SessionId }));
+        }
+        else
+        {
+            if (model.PreviousCroppings.HasGreaterThan30PercentClover == false)
+            {
+                return await Task.FromResult(RedirectToAction("SoilNitrogenSupplyItems", new { sessionId = model.SessionId }));
+            }
+            else
+            {
+                return await Task.FromResult(RedirectToAction("HasGreaterThan30PercentClover", new { sessionId = model.SessionId }));
+            }
+        }
     }
 
     [HttpGet]
@@ -2407,7 +2422,7 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
 
     private void ValidateGrassJourneyFieldsForEngland(FieldViewModel model, bool? hasGrass)
     {
-        if (ViewBag.NoNeedToShowPreviousCroppingDetail==null && (!hasGrass.HasValue))
+        if (ViewBag.NoNeedToShowPreviousCroppingDetail == null && (!hasGrass.HasValue))
         {
             ModelState.AddModelError("HasGrassInLastThreeYear", string.Format(_stringFormat, string.Format(Resource.lblHasBeenUsedForGrassInAnyOfTheLast3Year, model.Name), Resource.lblNotSet));
         }

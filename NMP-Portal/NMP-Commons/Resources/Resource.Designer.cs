@@ -4142,6 +4142,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Crop available nitrogen (N).
+        /// </summary>
+        public static string lblCropAvailableNitrogenNitrogen {
+            get {
+                return ResourceManager.GetString("lblCropAvailableNitrogenNitrogen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Crop available phosphate (P2O5).
         /// </summary>
         public static string lblCropAvailablePhosphate {
@@ -7725,7 +7734,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Crop need is from the FAS SRUC Technical Notes (RB209). Nutrient supply from manures is calculated using MANNER–NPK (Nutrient Calculation Engine)..
+        ///   Looks up a localized string similar to Crop need is from the FAS SRUC Technical Notes. Nutrient supply from manures is calculated using MANNER–NPK (Nutrient Calculation Engine)..
         /// </summary>
         public static string lblGuidanceForScotland {
             get {
