@@ -2370,6 +2370,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             model.IsPermanentSwardChange = false;
             model.IsPotentialCutChange = false;
             model.IsSwardManagementChange = false;
+            model.IsGrassClassChange = false;
             int farmID = Convert.ToInt32(_farmDataProtector.Unprotect(model.EncryptedFarmId));
 
             //fetch all fields
