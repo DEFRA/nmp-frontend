@@ -1819,25 +1819,7 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
         List<CropTypeResponse> cropTypeList = await _fieldLogic.FetchCropTypes(model.CropGroupId ?? 0, model.FarmRB209CountryID);
         if (model.PreviousCroppings.HasGrassInLastThreeYear != null && model.PreviousCroppings.HasGrassInLastThreeYear.Value)
         {
-            if (!model.PreviousGrassYears.Contains(model.LastHarvestYear ?? 0))
-            {
-                if (cropTypeList.Count == 1)
-                {
-                    return await Task.FromResult(RedirectToAction(_cropGroupsActionName, new { sessionId = model.SessionId }));
-                }
-                return await Task.FromResult(RedirectToAction(_cropTypesActionName, new { sessionId = model.SessionId }));
-            }
-            else
-            {
-                if (model.PreviousCroppings.HasGreaterThan30PercentClover == false)
-                {
-                    return await Task.FromResult(RedirectToAction("SoilNitrogenSupplyItems", new { sessionId = model.SessionId }));
-                }
-                else
-                {
-                    return await Task.FromResult(RedirectToAction("HasGreaterThan30PercentClover", new { sessionId = model.SessionId }));
-                }
-            }
+            return await BackActionCheckAnswerForPreviousCropping(model, cropTypeList);
         }
         if (model.CropTypeID == (int)NMP.Commons.Enums.CropTypes.FodderBeet && model.FarmRB209CountryID == (int)NMP.Commons.Enums.FarmCountry.Scotland)
         {
@@ -1849,6 +1831,29 @@ public class FieldController(ILogger<FieldController> logger, IDataProtectionPro
             return await Task.FromResult(RedirectToAction(_cropGroupsActionName, new { sessionId = model.SessionId }));
         }
         return await Task.FromResult(RedirectToAction(_cropTypesActionName, new { sessionId = model.SessionId }));
+    }
+
+    private async Task<IActionResult> BackActionCheckAnswerForPreviousCropping(FieldViewModel model, List<CropTypeResponse> cropTypeList)
+    {
+        if (!model.PreviousGrassYears.Contains(model.LastHarvestYear ?? 0))
+        {
+            if (cropTypeList.Count == 1)
+            {
+                return await Task.FromResult(RedirectToAction(_cropGroupsActionName, new { sessionId = model.SessionId }));
+            }
+            return await Task.FromResult(RedirectToAction(_cropTypesActionName, new { sessionId = model.SessionId }));
+        }
+        else
+        {
+            if (model.PreviousCroppings.HasGreaterThan30PercentClover == false)
+            {
+                return await Task.FromResult(RedirectToAction("SoilNitrogenSupplyItems", new { sessionId = model.SessionId }));
+            }
+            else
+            {
+                return await Task.FromResult(RedirectToAction("HasGreaterThan30PercentClover", new { sessionId = model.SessionId }));
+            }
+        }
     }
 
     [HttpGet]
