@@ -15664,6 +15664,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to /.
+        /// </summary>
+        public static string lblSlash {
+            get {
+                return ResourceManager.GetString("lblSlash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Slope question.
         /// </summary>
         public static string lblSlopeQuestion {

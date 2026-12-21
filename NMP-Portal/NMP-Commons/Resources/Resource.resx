@@ -8892,4 +8892,7 @@ following crop year 2</value>
   <data name="lblCropAvailableNitrogenNitrogen" xml:space="preserve">
     <value>Crop available nitrogen (N)</value>
   </data>
+  <data name="lblSlash" xml:space="preserve">
+    <value>/</value>
+  </data>
 </root>
