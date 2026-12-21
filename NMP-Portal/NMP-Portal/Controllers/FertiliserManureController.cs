@@ -4167,7 +4167,7 @@ public class FertiliserManureController(ILogger<FertiliserManureController> logg
         }
 
         model.IsAnyCropIsGrass = model.FertiliserManures?.Any(x => x.IsGrass) ?? false;
-        model.GrassCropCount = model.FertiliserManures?.Count(x => x.IsGrass) ?? counter;
+        model.GrassCropCount = model.FertiliserManures?.Where(x => x.IsGrass).Select(x => x.FieldID).Distinct().Count() ?? counter;
 
         HandleDoubleCropChangeFlags(model, sessionModel);
     }
