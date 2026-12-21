@@ -8710,7 +8710,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             return View(_previousGrassManagement, model);
         }
 
-        bool isCurrentCropGrass = model.Crops[model.PreviousGrassCurrentCounter].CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass;
+        bool isCurrentCropGrass = model.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass;
         var currentInfo = grassInPrevOrArableInNextYearList[model.PreviousGrassCurrentCounter];
         bool isManagementRequired = isCurrentCropGrass
             ? currentInfo?.IsArableInNextYear == true
