@@ -1413,7 +1413,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         return oldModel.SowingDateQuestion == newModel.SowingDateQuestion &&
                !newModel.IsAnyChangeInField &&
                !newModel.IsCropGroupChange &&
-               !newModel.IsCropTypeChange;
+               !newModel.IsCropTypeChange && !newModel.IsPermanentSwardChange;
     }
     private PlanViewModel ValidateSowingDateQuestion(PlanViewModel model)
     {
@@ -1473,7 +1473,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         return model.IsCheckAnswer &&
                !model.IsAnyChangeInField &&
                !model.IsCropGroupChange &&
-               !model.IsCropTypeChange &&
+               !model.IsCropTypeChange &&!model.IsPermanentSwardChange&&
                !model.IsCurrentSwardChange;
     }
 
@@ -1582,13 +1582,13 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     {
         if (model.SowingDateCurrentCounter == model.Crops.Count)
         {
-            if (model.IsCheckAnswer && (!model.IsAnyChangeInField))
+            if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && !model.IsPermanentSwardChange)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
             if (model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Grass)
             {
-                if (model.IsCheckAnswer && !model.IsCropGroupChange && !model.IsAnyChangeInField && !model.IsCurrentSwardChange)
+                if (model.IsCheckAnswer && !model.IsCropGroupChange && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange)
                 {
                     return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
                 }
@@ -1637,7 +1637,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         _cropLogic.SetCropToSession(model);
         if (model.CropGroupId == (int)NMP.Commons.Enums.CropGroup.Grass)
         {
-            if (model.IsCheckAnswer && !model.IsCropGroupChange && !model.IsAnyChangeInField && !model.IsCurrentSwardChange)
+            if (model.IsCheckAnswer && !model.IsCropGroupChange && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange)
             {
                 return (model, RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId }));
             }
@@ -2368,6 +2368,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             }
 
             model.IsCurrentSwardChange = false;
+            model.IsPermanentSwardChange = false;
+            model.IsPotentialCutChange = false;
+            model.IsSwardManagementChange = false;
+            model.IsGrassClassChange = false;
             int farmID = Convert.ToInt32(_farmDataProtector.Unprotect(model.EncryptedFarmId));
 
             //fetch all fields
@@ -6142,7 +6146,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             {
                 PlanViewModel planViewModel = _cropLogic.GetCropFromSession(model.SessionId) ?? new PlanViewModel();
 
-                if (planViewModel.CurrentSward == model.CurrentSward && !model.IsAnyChangeInField)
+                if (planViewModel.CurrentSward == model.CurrentSward && !model.IsAnyChangeInField && !model.IsPermanentSwardChange)
                 {
                     return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
                 }
@@ -6361,7 +6365,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
         PlanViewModel planViewModel = _cropLogic.GetCropFromSession(model.SessionId) ?? new PlanViewModel();
 
-        if (model.IsCheckAnswer && planViewModel.SwardTypeId == model.SwardTypeId && !model.IsAnyChangeInField && !model.IsCurrentSwardChange)
+        if (model.IsCheckAnswer && planViewModel.SwardTypeId == model.SwardTypeId && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange)
         {
             return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
         }
@@ -6436,7 +6440,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             }
             PlanViewModel planViewModel = _cropLogic.GetCropFromSession(model.SessionId) ?? new PlanViewModel();
 
-            if (model.IsCheckAnswer && planViewModel.SwardManagementId == model.SwardManagementId && !model.IsAnyChangeInField && !model.IsCurrentSwardChange)
+            if (model.IsCheckAnswer && planViewModel.SwardManagementId == model.SwardManagementId && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
@@ -6450,7 +6454,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 model.Crops.ForEach(x => x.PreviousGrass = null);
                 model.FreshWeightYieldsPerField = null;
             }
-
+            if (model.IsCheckAnswer && planViewModel.SwardManagementId != model.SwardManagementId)
+            {
+                model.IsSwardManagementChange = true;
+            }
             _cropLogic.SetCropToSession(model);
             return RedirectToAction(_defoliationActionName, new { sessionId = model.SessionId });
         }
@@ -6518,7 +6525,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
             PlanViewModel planViewModel = _cropLogic.GetCropFromSession(model.SessionId) ?? new PlanViewModel();
 
-            if (model.IsCheckAnswer && planViewModel.PotentialCut == model.PotentialCut && !model.IsAnyChangeInField && !model.IsCurrentSwardChange)
+            if (model.IsCheckAnswer && planViewModel.PotentialCut == model.PotentialCut && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange&&!model.IsSwardManagementChange)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
@@ -6530,6 +6537,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 model.Crops.ForEach(x => x.Yield = null);
                 model.Crops.ForEach(x => x.PreviousGrass = null);
                 model.FreshWeightYieldsPerField = null;
+            }
+            if (model.IsCheckAnswer && planViewModel.PotentialCut != model.PotentialCut)
+            {
+                model.IsPotentialCutChange = true;
             }
             else if (model.IsCheckAnswer && planViewModel.PotentialCut != model.PotentialCut
                 && model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland
@@ -6653,7 +6664,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
             PlanViewModel planViewModel = _cropLogic.GetCropFromSession(model.SessionId) ?? new PlanViewModel();
 
-            if (model.IsCheckAnswer && planViewModel.DefoliationSequenceId == model.DefoliationSequenceId && !model.IsAnyChangeInField && !model.IsCurrentSwardChange)
+            if (model.IsCheckAnswer && planViewModel.DefoliationSequenceId == model.DefoliationSequenceId && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange&&!model.IsSwardManagementChange&&!model.IsPotentialCutChange)
             {
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
@@ -6892,9 +6903,13 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
         if (model.Crops.Count > 1 && model.GrassClassDistinctCount == 1)
         {
+            if(model.GrassClassQuestion!=planViewModelBeforeUpdate.GrassClassQuestion)
+            {
+                model.IsGrassClassChange = true;
+            }
+            _cropLogic.SetCropToSession(model);
             if (IsGrassClassUnchanged(model, planViewModelBeforeUpdate))
             {
-                _cropLogic.SetCropToSession(model);
                 return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
             }
 
@@ -6936,6 +6951,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
     {
         return model.IsCheckAnswer
             && planViewModelBeforeUpdate.GrassClassQuestion == model.GrassClassQuestion
+            && !model.IsPermanentSwardChange && !model.IsSwardManagementChange && !model.IsPotentialCutChange
             && !model.IsAnyChangeInField
             && !model.IsCurrentSwardChange;
     }
@@ -7305,7 +7321,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         model.DryMatterYieldEncryptedCounter = _fieldDataProtector.Protect(model.DryMatterYieldCounter.ToString());
         _cropLogic.SetCropToSession(model);
 
-        if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && (!model.IsCropGroupChange) && (!model.IsCropTypeChange))
+        if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && (!model.IsCropGroupChange) && (!model.IsCropTypeChange) && (!model.IsCurrentSwardChange) && (!model.IsPermanentSwardChange) && (!model.IsSwardManagementChange) && (!model.IsPotentialCutChange) && (!model.IsGrassClassChange))
         {
             _cropLogic.SetCropToSession(model);
             return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
@@ -7325,7 +7341,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
         model.DryMatterYieldEncryptedCounter = _fieldDataProtector.Protect(model.DryMatterYieldCounter.ToString());
         _cropLogic.SetCropToSession(model);
-        if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && (!model.IsCropGroupChange) && (!model.IsCropTypeChange) && (!model.IsCurrentSwardChange))
+        if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && (!model.IsCropGroupChange) && (!model.IsCropTypeChange) && (!model.IsCurrentSwardChange) && (!model.IsPermanentSwardChange) && (!model.IsSwardManagementChange) && (!model.IsPotentialCutChange)&&!model.IsGrassClassChange)
         {
             _cropLogic.SetCropToSession(model);
             return (flowControl: false, value: RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId }));
@@ -8304,7 +8320,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         model.FreshWeightManualEncryptedCounter = _fieldDataProtector.Protect(model.FreshWeightManualCounter.ToString());
         _cropLogic.SetCropToSession(model);
 
-        if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && (!model.IsQuestionChange) && (!model.IsCropGroupChange) && (!model.IsCropTypeChange))
+        if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && (!model.IsQuestionChange) && (!model.IsCropGroupChange) && (!model.IsCropTypeChange) &&!model.IsPermanentSwardChange&& !model.IsSwardManagementChange && !model.IsPotentialCutChange)
         {
             return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
         }
@@ -8336,7 +8352,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             model.FreshWeightDefaultEncryptedCounter = _fieldDataProtector.Protect(model.FreshWeightDefaultCounter.ToString());
             _cropLogic.SetCropToSession(model);
 
-            if (model.IsCheckAnswer && !model.IsCropGroupChange && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsFreshWeightYieldsDefaultChange)
+            if (model.IsCheckAnswer && !model.IsCropGroupChange && !model.IsAnyChangeInField && !model.IsCurrentSwardChange && !model.IsPermanentSwardChange && !model.IsFreshWeightYieldsDefaultChange&&!model.IsSwardManagementChange)
             {
                 return (flowControl: false, value: RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId }));
             }
@@ -8450,7 +8466,7 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         model.FreshWeightManualEncryptedCounter = _fieldDataProtector.Protect(model.FreshWeightManualCounter.ToString());
         _cropLogic.SetCropToSession(model);
 
-        if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && (!model.IsQuestionChange) && (!model.IsCropGroupChange) && (!model.IsCropTypeChange))
+        if (model.IsCheckAnswer && (!model.IsAnyChangeInField) && (!model.IsQuestionChange) && (!model.IsCropGroupChange) && (!model.IsCropTypeChange)&&(!model.IsPermanentSwardChange) && (!model.IsSwardManagementChange) && (!model.IsPotentialCutChange))
         {
             return RedirectToAction(_checkAnswerActionName, new { sessionId = model.SessionId });
         }
