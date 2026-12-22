@@ -143,6 +143,11 @@
                                                         bool isCropGrass=crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass;
                                                         bool isGrassGrowthClass = (crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.Grass && Model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland);
                                                         bool isGrassWithLowClover = (crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.GrassWithLowClover && Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland) ;
+                                                        var heading = crop.CropTypeName;
+                                                        if(isCropGrass)
+                                                        {
+                                                            heading = string.IsNullOrWhiteSpace(crop.EstablishmentName) ? Resource.lblNotEntered:crop.EstablishmentName;
+                                                        }
                                             }
                                             <thead class="govuk-table__head">
                                                 <tr class="govuk-table__row">
@@ -167,19 +172,25 @@
                                                     }
                                                     else
                                                     {
-                                                        <th scope="col" class="govuk-table__header">@Resource.lblCrop</th>
-                                                        <th scope="col" class="govuk-table__header">@Resource.lblVarietyForRecommendation</th>
-                                                        <th scope="col" class="govuk-table__header">@Resource.lblPlantingDate</th>
-                                                        <th scope="col" class="govuk-table__header">@Resource.lblYieldPerHectare</th>
-                                                        <th scope="col" class="govuk-table__header">@Resource.lblCropInformation1</th>
-                                                        <th scope="col" class="govuk-table__header">@Resource.lblCropInformation2</th>
+                                                        foreach (var header in new[]
+{
+    Resource.lblCrop,
+    Resource.lblVarietyForRecommendation,
+    Resource.lblPlantingDate,
+    Resource.lblYieldPerHectare,
+    Resource.lblCropInformation1,
+    Resource.lblCropInformation2
+})
+                                                        {
+                                                            <th scope="col" class="govuk-table__header">@header</th>
+                                                        }
                                                     }
                                                 </tr>
                                             </thead>
                                             <tbody class="govuk-table__body">
                                                 <tr class="govuk-table__row">
                                                     <td class="govuk-table__cell">
-                                                        @(isCropGrass ? (string.IsNullOrWhiteSpace(crop.EstablishmentName) ? Resource.lblNotEntered : crop.EstablishmentName) : crop.CropTypeName)
+                                                        @heading
                                                        
                                                     </td>
                                                     @if (!isCropGrass)
