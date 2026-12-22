@@ -4634,8 +4634,8 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             (List<GrassSiteClassResponse>? grassSiteClasses, _) = await _cropLogic.FetchGrassSiteClass(fields);
             if (grassSiteClasses != null && grassSiteClasses.Count > 0)
             {
-                ViewBag.GrassSiteClass = grassSiteClasses[0]?.SiteClass;
-            }
+                matchingCrop.SiteClass   = grassSiteClasses[0]?.SiteClass;
+            }           
             (List<ManagementPeriod> managementPeriodList, _) =
        await _cropLogic.FetchManagementperiodByCropId(crop.ID ?? 0, false);
             (DefoliationSequenceResponse defoliationSequenceResponse, _) =
@@ -4659,7 +4659,14 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
             ViewBag.FieldYield = fieldYield;
         }
-
+        else
+        {
+            (List<GrassGrowthClassResponse>? grassGrowthClasses, _) = await _cropLogic.FetchGrassGrowthClass(fields);
+            if (grassGrowthClasses != null && grassGrowthClasses.Count > 0)
+            {
+                matchingCrop.GrowthClass = grassGrowthClasses[0]?.GrassGrowthClassName;
+            }
+        }
 
 
     }
