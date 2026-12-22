@@ -7,7 +7,7 @@
     ViewData["Title"] = Resource.lblAnnualDryMatterYield;
     ViewBag.CurrentStep = (int)NMP.Commons.Enums.CropWizardSteps.FreshWeightYieldsDefault;
     var backAction = "";
-    if (Model.IsCheckAnswer && (!Model.IsAnyChangeInField) && (!Model.IsCropGroupChange) && (!Model.IsCurrentSwardChange))
+    if (Model.IsCheckAnswer && (!Model.IsAnyChangeInField) && (!Model.IsCropGroupChange) && (!Model.IsCurrentSwardChange) && (!Model.IsPermanentSwardChange) && (!Model.IsSwardManagementChange) && (!Model.IsPotentialCutChange))
     {
         backAction = "CheckAnswer";
     }
