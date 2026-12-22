@@ -373,7 +373,7 @@ public class CropLogic(ILogger<CropLogic> logger, IDataProtectionProvider dataPr
         }
 
         if (recommendation.Crops.CropInfo1 != null)
-        {
+        {            
             crop.CropInfo1Name = await FetchCropInfo1NameByCropTypeIdAndCropInfo1Id(recommendation.Crops.CropTypeID.Value, recommendation.Crops.CropInfo1.Value);
         }
         if (!string.IsNullOrWhiteSpace(model.FieldName))
@@ -395,6 +395,18 @@ public class CropLogic(ILogger<CropLogic> logger, IDataProtectionProvider dataPr
         if (recommendation.Crops.CropInfo2 != null && crop.CropGroupID == (int)NMP.Commons.Enums.CropGroup.Cereals)
         {
             crop.CropInfo2Name = await FetchCropInfo2NameByCropInfo2Id(crop.CropInfo2.Value);
+        }
+        if (recommendation.Crops.Establishment != null)
+        {
+            if (recommendation.Crops.Establishment != (int)NMP.Commons.Enums.Season.Autumn &&
+            recommendation.Crops.Establishment != (int)NMP.Commons.Enums.Season.Spring)
+            {
+                crop.EstablishmentName = Resource.lblExistingSwards;
+            }
+            else if (recommendation.Crops.Establishment == (int)NMP.Commons.Enums.Season.Spring)
+            {
+                crop.EstablishmentName = Resource.lblSpringSown;
+            }
         }
         return crop;
     }
