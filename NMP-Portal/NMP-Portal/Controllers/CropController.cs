@@ -4578,7 +4578,10 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
             var crop = recommendation.Crops;
             CropViewModel? matchingCrop = model.Crops?.FirstOrDefault(c => c.ID == crop.ID);
             cropCounter++;
-            BindGrassDataForRecommendation(recommendation, crop, matchingCrop);
+            if (crop?.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && matchingCrop != null)
+            {
+                await BindGrassDataForRecommendation(model, recommendation, crop, matchingCrop);
+            }
 
             await BindViewBegForRecommendation(cropCounter, crop);
             string defolicationName = await _cropLogic.BindDefoliationNameForRecommendation(recommendation, crop);
@@ -4606,10 +4609,8 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         return (flowControl: true, value: null, model, firstCropName);
     }
 
-    private static void BindGrassDataForRecommendation(RecommendationHeader recommendation, CropViewModel? crop, CropViewModel? matchingCrop)
-    {
-        if (crop?.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && matchingCrop != null)
-        {
+    private async Task BindGrassDataForRecommendation(RecommendationViewModel model, RecommendationHeader recommendation, CropViewModel? crop, CropViewModel? matchingCrop)
+    {      
             if (!string.IsNullOrWhiteSpace(recommendation.Crops.DefoliationSequenceName))
             {
                 List<string> defoliationList = recommendation.Crops.DefoliationSequenceName
@@ -4619,9 +4620,46 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
                 matchingCrop.DefoliationSequenceName = CommonHelpers.ShorthandDefoliationSequence(defoliationList);
             }
             matchingCrop.CurrentSward = (crop.Establishment == (int)NMP.Commons.Enums.Season.Autumn || crop.Establishment == (int)NMP.Commons.Enums.Season.Spring) ? Resource.lblNewSwards : Resource.lblExistingSwards;
+            List<int> fields = new List<int> { crop.FieldID ?? 0 };
+            if (model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland)
+            {
+                (List<GrassSiteClassResponse>? grassSiteClasses, _) = await _cropLogic.FetchGrassSiteClass(fields);
+                if (grassSiteClasses != null && grassSiteClasses.Count > 0)
+                {
+                    matchingCrop.SiteClass = grassSiteClasses[0]?.SiteClass;
+                }
+                (List<ManagementPeriod> managementPeriodList, _) =
+           await _cropLogic.FetchManagementperiodByCropId(crop.ID ?? 0, false);
+                (DefoliationSequenceResponse defoliationSequenceResponse, _) =
+                        await _cropLogic.FetchDefoliationSequencesById(crop.DefoliationSequenceID.Value);
+                var fieldYield = new FreshWeightYieldForFieldViewModel
+                {
+                    FieldId = crop.FieldID ?? 0,
+                    FieldName = crop.FieldName,
+                    IsFreshWeightYieldsDefault = crop.IsDefaultFreshWeightYield,
+                    FreshWeightYields = managementPeriodList
+                    .Select((period, index) => new FreshWeightYieldViewModel
+                    {
+                        Position = period.Defoliation,
+                        Yield = Convert.ToInt32(period.Yield),
+                        DefoliationName = GetDefoliationName(index),
+                        DefoliationSequenceName = GetCutOrGrazingName(
+                            defoliationSequenceResponse.DefoliationSequence[index])
+                    })
+                    .ToList()
+                };
 
-        }
-
+                ViewBag.FieldYield = fieldYield;
+            }
+            else
+            {
+                (List<GrassGrowthClassResponse>? grassGrowthClasses, _) = await _cropLogic.FetchGrassGrowthClass(fields);
+                if (grassGrowthClasses != null && grassGrowthClasses.Count > 0)
+                {
+                    matchingCrop.GrowthClass = grassGrowthClasses[0]?.GrassGrowthClassName;
+                }
+            }
+        
     }
 
     private async Task BindViewBegForRecommendation(int cropCounter, CropViewModel crop)

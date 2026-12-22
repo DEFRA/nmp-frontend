@@ -8835,4 +8835,13 @@ following crop year 2</value>
   <data name="lblCropAvailableNitrogenNitrogen" xml:space="preserve">
     <value>Crop available nitrogen (N)</value>
   </data>
+  <data name="lblNextGrass" xml:space="preserve">
+    <value>next grass crop –</value>
+  </data>
+  <data name="lblCropCurrentYear" xml:space="preserve">
+    <value>current year</value>
+  </data>
+  <data name="lblFreshWeightYield" xml:space="preserve">
+    <value>Fresh weight yields</value>
+  </data>
 </root>
