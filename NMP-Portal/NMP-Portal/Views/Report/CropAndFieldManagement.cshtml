@@ -1048,7 +1048,12 @@
                                                         <tr class="govuk-table__row">
                                                             <th scope="col" class="govuk-table__header">@Resource.lblNumber</th>
                                                             <th scope="col" class="govuk-table__header">@Resource.lblTotalNitrogenWithNutrient</th>
-                                                            <th scope="col" class="govuk-table__header">@Resource.lblAvailableNitrogen</th>
+                                                            <th scope="col" class="govuk-table__header">@Resource.lblAvailableNitrogen</th>                                                                
+                                                            @if(crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
+                                                            {
+                                                                @* <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN<br />@Resource.lblNextGrass<br />@Resource.lblCropCurrentYear</th>                                                               *@
+                                                            }
+                                                            <th scope="row" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN <br>@Resource.lblFollowingCropYear2</th>
                                                             <th scope="col" class="govuk-table__header">@Resource.lblTotalPhosphateOnly</th>
                                                             <th scope="col" class="govuk-table__header">@Resource.lblAvailablePhosphate</th>
                                                             <th scope="col" class="govuk-table__header">@Resource.lblTotalSulphur</th>
@@ -1088,6 +1093,33 @@
                                                                     else
                                                                     {
                                                                         @orgManure.AvailableN
+                                                                    }
+                                                                </td>
+                                                                  @if(crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
+                                                            {
+                                                                 <td class="govuk-table__cell">
+                                                                     @if(orgManure.AvailableNForNextDefoliation==null)
+                                                                        {
+                                                                           @Resource.lblHyphen
+                                                                        }
+                                                                       else if (orgManure.AvailableNForNextDefoliation > 0)
+                                                                    {
+                                                                        @string.Format("{0}{1}", orgManure.AvailableNForNextDefoliation.Value, Resource.lblkg)
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        @orgManure.AvailableNForNextDefoliation
+                                                                    }
+                                                                </td>
+                                                                }
+                                                                 <td class="govuk-table__cell">
+                                                                    @if (orgManure.AvailableNForNextYear > 0)
+                                                                    {
+                                                                        @string.Format("{0}{1}", orgManure.AvailableNForNextYear, Resource.lblkg)
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        @orgManure.AvailableNForNextYear
                                                                     }
                                                                 </td>
                                                                 <td class="govuk-table__cell">
@@ -1191,6 +1223,39 @@
                                                                     }
                                                                 </td>
                                                             </tr>
+                                                             <tr class="govuk-table__row">
+                                                                    <th scope="col" class="govuk-table__header">@Resource.lblAvailableNitrogen</th>
+                                                                    <td class="govuk-table__cell">
+                                                                        @if (orgManure.AvailableN > 0)
+                                                                        {
+                                                                            @string.Format("{0:N0}{1}", Math.Round(orgManure.AvailableN), Resource.lblKgPerHectare)
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            @orgManure.AvailableN
+                                                                        }
+                                                                    </td>
+                                                                </tr>
+                                                                @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
+                                                                {
+                                                                    <tr class="govuk-table__row">
+                                                                        @* <th scope="col" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN<br />@Resource.lblNextGrass<br />@Resource.lblCropCurrentYear</th> *@
+                                                                        <td class="govuk-table__cell">
+                                                                            @if (orgManure.AvailableNForNextDefoliation == null)
+                                                                            {
+                                                                                @Resource.lblHyphen
+                                                                            }
+                                                                            else if (orgManure.AvailableNForNextDefoliation > 0)
+                                                                            {
+                                                                                @string.Format("{0}{1}", orgManure.AvailableNForNextDefoliation.Value, Resource.lblKgPerHectare)
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                @orgManure.AvailableNForNextDefoliation
+                                                                            }
+                                                                        </td>
+                                                                    </tr>
+                                                                }
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -1198,15 +1263,15 @@
                                                     <table class="govuk-table data-table">
                                                         <tbody class="govuk-table__body">
                                                             <tr class="govuk-table__row">
-                                                                <th scope="col" class="govuk-table__header">@Resource.lblAvailableNitrogen</th>
+                                                                <th scope="col" class="govuk-table__header">@Resource.lblCropAvailableNitrogenN <br>@Resource.lblFollowingCropYear2</th>
                                                                 <td class="govuk-table__cell">
-                                                                    @if (orgManure.AvailableN > 0)
+                                                                    @if (orgManure.AvailableNForNextYear > 0)
                                                                     {
-                                                                        @string.Format("{0:N0}{1}", Math.Round(orgManure.AvailableN), Resource.lblKgPerHectare)
+                                                                        @string.Format("{0}{1}", orgManure.AvailableNForNextYear, Resource.lblKgPerHectare)
                                                                     }
                                                                     else
                                                                     {
-                                                                        @orgManure.AvailableN
+                                                                        @orgManure.AvailableNForNextYear
                                                                     }
                                                                 </td>
                                                             </tr>

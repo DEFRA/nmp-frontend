@@ -7194,7 +7194,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to following crop year 2.
+        ///   Looks up a localized string similar to following crop – year 2.
         /// </summary>
         public static string lblFollowingCropYear2 {
             get {

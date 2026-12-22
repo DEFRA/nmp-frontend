@@ -8260,7 +8260,7 @@ following crop year 2</value>
     <value>current crop</value>
   </data>
   <data name="lblFollowingCropYear2" xml:space="preserve">
-    <value>following crop year 2</value>
+    <value>following crop – year 2</value>
   </data>
   <data name="lblNitrogenNMineralizationAndLosses" xml:space="preserve">
     <value>Nitrogen (N) mineralization and losses</value>

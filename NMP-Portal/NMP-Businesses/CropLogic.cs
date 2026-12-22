@@ -396,6 +396,19 @@ public class CropLogic(ILogger<CropLogic> logger, IDataProtectionProvider dataPr
         {
             crop.CropInfo2Name = await FetchCropInfo2NameByCropInfo2Id(crop.CropInfo2.Value);
         }
+
+        if (recommendation.Crops.Establishment != null)
+        {
+            if (recommendation.Crops.Establishment != (int)NMP.Commons.Enums.Season.Autumn &&
+            recommendation.Crops.Establishment != (int)NMP.Commons.Enums.Season.Spring)
+            {
+                crop.EstablishmentName = Resource.lblExistingSwards;
+            }
+            else if (recommendation.Crops.Establishment == (int)NMP.Commons.Enums.Season.Spring)
+            {
+                crop.EstablishmentName = Resource.lblSpringSown;
+            }
+        }
         return crop;
     }
 
