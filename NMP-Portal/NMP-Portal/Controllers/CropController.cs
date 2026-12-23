@@ -4683,23 +4683,28 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
 
 
             (DefoliationSequenceResponse defoliationSequence, _) = await _cropLogic.FetchDefoliationSequencesById(crop.DefoliationSequenceID.Value);
-            bool defoliationSequenceDescription = defoliationSequence.DefoliationSequenceDescription.Contains(Resource.lblEstablishment);
-            bool isDefoliationSequenceHaveGrazing =
-    defoliationSequence.DefoliationSequenceDescription
-        .Split(',')
-        .Any(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
-            bool isDefoliationSequenceAllHaveGrazing =
-    defoliationSequence.DefoliationSequenceDescription
-        .Split(',')
-        .All(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
-           
-             BindGrassHeadingForRecommendation(cropCounter, crop, potentialCuts, defoliationSequenceDescription, isDefoliationSequenceHaveGrazing, isDefoliationSequenceAllHaveGrazing);
+        
+             BindGrassHeadingForRecommendation(cropCounter, crop, potentialCuts, defoliationSequence);
         }
 
     }
 
-    private void BindGrassHeadingForRecommendation(int cropCounter, CropViewModel crop, string[] potentialCuts, bool defoliationSequenceDescription, bool isDefoliationSequenceHaveGrazing, bool isDefoliationSequenceAllHaveGrazing)
+    private void BindGrassHeadingForRecommendation(int cropCounter, CropViewModel crop, string[] potentialCuts, DefoliationSequenceResponse defoliationSequence)
     {
+        bool defoliationSequenceDescription = defoliationSequence.DefoliationSequenceDescription.Contains(Resource.lblEstablishment);
+        bool isDefoliationSequenceHaveGrazing =
+defoliationSequence.DefoliationSequenceDescription
+    .Split(',')
+    .Any(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
+        bool isDefoliationSequenceAllHaveGrazing =
+defoliationSequence.DefoliationSequenceDescription
+    .Split(',')
+    .All(x => x.Trim().Equals(Resource.lblGrazing, StringComparison.OrdinalIgnoreCase));
+        bool isDefoliationSequenceAllHaveHay =
+defoliationSequence.DefoliationSequenceDescription
+    .Split(',')
+    .All(x => x.Trim().Equals(Resource.lblHay, StringComparison.OrdinalIgnoreCase));
+
         string grassHeading;
         if (defoliationSequenceDescription)
         {
@@ -4719,7 +4724,11 @@ public class CropController(ILogger<CropController> logger, IDataProtectionProvi
         }
         else
         {
-            if (isDefoliationSequenceAllHaveGrazing)
+            if (isDefoliationSequenceAllHaveHay)
+            {
+                grassHeading = string.Format(Resource.lblThereAreCountAllHay, potentialCuts[((int)crop.PotentialCut - 1)]);
+            }
+            else if (isDefoliationSequenceAllHaveGrazing)
             {
                 grassHeading = string.Format(Resource.lblThereAreCountAllGrazing, potentialCuts[((int)crop.PotentialCut - 1)]);
             }
