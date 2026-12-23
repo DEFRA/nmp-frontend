@@ -8844,4 +8844,22 @@ following crop year 2</value>
   <data name="lblFreshWeightYield" xml:space="preserve">
     <value>Fresh weight yields</value>
   </data>
+  <data name="lblThereAreCountCuts" xml:space="preserve">
+    <value>There are {0} silage cuts, with nutrient and lime recommendations for each one.</value>
+  </data>
+  <data name="lblGrazing" xml:space="preserve">
+    <value>Grazing</value>
+  </data>
+  <data name="lblThereAreCountCutsPlusEstablishment" xml:space="preserve">
+    <value>There are {0} silage cuts, plus establishment. With nutrient and lime recommendations for each one.</value>
+  </data>
+  <data name="lblThereAreCountOnlyGrazingWithEstablishment" xml:space="preserve">
+    <value>There are {0} grazings, plus establishment. With nutrient and lime recommendations for each one.</value>
+  </data>
+  <data name="lblThereAreCountAllGrazing" xml:space="preserve">
+    <value>There are {0} grazings, with nutrient and lime recommendations for each one.</value>
+  </data>
+  <data name="lblThereAreCountAllHay" xml:space="preserve">
+    <value>There are {0} hay cuts, with nutrient and lime recommendations for each one.</value>
+  </data>
 </root>
