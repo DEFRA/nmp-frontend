@@ -17158,6 +17158,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to There are {0} hay cuts, with nutrient and lime recommendations for each one..
+        /// </summary>
+        public static string lblThereAreCountAllHay {
+            get {
+                return ResourceManager.GetString("lblThereAreCountAllHay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to There are {0} silage cuts, with nutrient and lime recommendations for each one. .
         /// </summary>
         public static string lblThereAreCountCuts {
