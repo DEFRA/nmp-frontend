@@ -137,6 +137,96 @@
                                     {
                                         <p class="govuk-body-s">@Resource.lblAmountsArePerHectare</p>
                                     }
+                                    <div class="table-container margin-bottom-forty">
+                                        <table class="govuk-table data-table">
+                        @{
+                                                        bool isCropGrass=crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass;
+                                                        bool isGrassGrowthClass = (crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.Grass && Model.FarmRB209CountryID != (int)NMP.Commons.Enums.RB209Country.Scotland);
+                                                        bool isGrassWithLowClover = (crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.GrassWithLowClover && Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland);
+                                                        var heading = crop.CropTypeName;
+                                                        if(isCropGrass)
+                                                        {
+                                                            heading = string.IsNullOrWhiteSpace(crop.EstablishmentName) ? Resource.lblNotEntered:crop.EstablishmentName;
+                                                        }
+                                            }
+                                            <thead class="govuk-table__head">
+                                                <tr class="govuk-table__row">
+                                                    @if (isCropGrass)
+                                                    {
+                                                        <th scope="col" class="govuk-table__header">@Resource.lblEstablishment</th>
+                                                        <th scope="col" class="govuk-table__header">@Resource.lblSowingDate</th>
+                                                        <th scope="col" class="govuk-table__header">@Resource.lblSward</th>
+                                                        <th scope="col" class="govuk-table__header">@Resource.lblManagement</th>
+                                                        @if (isGrassGrowthClass)
+                                                        {
+                                                            <th scope="col" class="govuk-table__header">@Resource.lblGrassGrowthClass</th>
+                                                            <th scope="col" class="govuk-table__header">@Resource.lblTotalDryMatterYield</th>
+                                                            <th scope="col" class="govuk-table__header">@Resource.lblUnits</th>
+                                                        }
+                                                        @if (isGrassWithLowClover)
+                                                        {
+                                                            <th scope="col" class="govuk-table__header">@Resource.lblSiteClass</th>
+                                                            <th scope="col" class="govuk-table__header">@Resource.lblTotalDryMatterYield</th>
+                                                            <th scope="col" class="govuk-table__header">@Resource.lblUnits</th>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        foreach (var header in new[]
+{
+    Resource.lblCrop,
+    Resource.lblVarietyForRecommendation,
+    Resource.lblPlantingDate,
+    Resource.lblYieldPerHectare,
+    Resource.lblCropInformation1,
+    Resource.lblCropInformation2
+})
+                                                        {
+                                                            <th scope="col" class="govuk-table__header">@header</th>
+                                                        }
+                                                    }
+                                                </tr>
+                                            </thead>
+                                            <tbody class="govuk-table__body">
+                                                <tr class="govuk-table__row">
+                                                    <td class="govuk-table__cell">
+                                                        @heading
+                                                       
+                                                    </td>
+                                                    @if (!isCropGrass)
+                                                    {
+                                                        <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(crop.Variety) ? Resource.lblHyphen : crop.Variety)</td>
+                                                        <td class="govuk-table__cell">@(crop.SowingDate != null ? crop.SowingDate.Value.ToLocalTime().Date.ToString("dd/MM/yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotEntered)</td>
+                                                        <td class="govuk-table__cell">@(crop.Yield != null ? string.Format("{0:N1}", Math.Round(crop.Yield.Value, 1)) : Resource.lblNotEntered)</td>
+                                                        <td class="govuk-table__cell">@((string.IsNullOrWhiteSpace(crop.CropInfo1Name) || (crop.CropInfo1 != null && crop.CropInfo1 == (int)NMP.Commons.Enums.CropInfoOne.None)) ? Resource.lblHyphen : crop.CropInfo1Name)</td>
+                                                        <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(crop.CropInfo2Name) ? Resource.lblHyphen : crop.CropInfo2Name)</td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td class="govuk-table__cell">@(crop.SowingDate != null ? crop.SowingDate.Value.ToLocalTime().Date.ToString("dd/MM/yyyy", CultureInfo.GetCultureInfo("en-GB")) : Resource.lblNotEntered)</td>
+                                                        <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(crop.SwardTypeName) ? Resource.lblNotEntered : crop.SwardTypeName)</td>
+                                                        <td class="govuk-table__cell">
+                                                            @(string.IsNullOrWhiteSpace(crop.DefoliationSequenceName) ? Resource.lblNotEntered : crop.DefoliationSequenceName)
+                                                        </td>
+                                                        @if (isGrassGrowthClass)
+                                                        {
+                                                            <td class="govuk-table__cell">@(crop.GrowthClass != null ? crop.GrowthClass : Resource.lblNotEntered)</td>
+                                                            <td class="govuk-table__cell">@(crop.Yield != null ? string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N0}", crop.Yield)) : Resource.lblNotEntered)</td>
+                                                            <td class="govuk-table__cell">@(Resource.lblTotalDryMatterYield)</td>
+                                                        }
+                                                        @if (isGrassWithLowClover)
+                                                        {
+                                                            <td class="govuk-table__cell">@(crop.SiteClass != null ? crop.SiteClass : Resource.lblNotEntered)</td>
+                                                            <td class="govuk-table__cell">@(crop.Yield != null ? string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N0}", crop.Yield)) : Resource.lblNotEntered)</td>
+                                                            <td class="govuk-table__cell">@(Resource.lblTotalDryMatterYield)</td>
+                                                        }
+                                                    }
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <hr class="seperator_five">
                                     @foreach (var mp in cropManagementPeriods)
                                     {
                                         var rec = Model.Recommendations.Where(r => r.ManagementPeriodID == mp.ID);
@@ -488,7 +578,7 @@
                                                 <td class="govuk-table__cell">@((!string.IsNullOrWhiteSpace(crop.DefoliationSequenceName)) ? crop.DefoliationSequenceName : Resource.lblNotEntered)</td>
                                             </tr>
                                         }
-                                        @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass || (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.Grass))
+                                        @if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.England && (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass || (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.Grass)))
                                         {
                                             <tr class="govuk-table__row">
                                                 <th class="govuk-table__cell" scope="row">
@@ -502,6 +592,70 @@
                                                     }
                                                 </th>
                                                 <td class="govuk-table__cell">@(crop.Yield == null ? Resource.lblNotEntered : string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N1}", crop.Yield)))</td>
+                                            </tr>
+                                             
+                                           
+                                        }
+                                        else if (Model.FarmRB209CountryID == (int)NMP.Commons.Enums.RB209Country.Scotland)
+                                        {
+                                            @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass)
+                                            {
+                                                <tr class="govuk-table__row">
+                                                    <th class="govuk-table__cell" scope="row">
+                                                        @Resource.lblSiteClass
+                                                    </th>
+                                                    <td class="govuk-table__cell">@crop.SiteClass</td>
+                                                </tr>
+                                            }
+                                            var targetYield = crop.Yield;
+                                                   
+                                            <tr class="govuk-table__row">
+                                                <th class="govuk-table__cell" scope="row">
+                                                    @if (crop.CropTypeID != (int)NMP.Commons.Enums.CropTypes.Grass)
+                                                    {
+                                                        @Resource.lblEstimatedYield
+                                                    }
+                                                    else if (crop.SwardTypeID == (int)NMP.Commons.Enums.SwardType.GrassWithLowClover)
+                                                    {
+                                                        @Resource.lblTotalDryMatterYield
+                                                    }
+                                                    else
+                                                    {
+                                                        @Resource.lblFreshWeightYield
+                                                    }
+                                                </th>
+                                                <td class="govuk-table__cell">
+                                                    @if (crop.CropTypeID == (int)NMP.Commons.Enums.CropTypes.Grass && crop.SwardTypeID != (int)NMP.Commons.Enums.SwardType.GrassWithLowClover)
+                                                    {
+                                                        @foreach (var yieldPerDefoliation in ViewBag.FieldYield.FreshWeightYields)
+                                                        {
+                                                            string yieldText;
+
+                                                            if (yieldPerDefoliation.Yield == null && !yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment"))
+                                                            {
+                                                                yieldText = Resource.lblNotSet;
+                                                            }
+                                                            else if (yieldPerDefoliation.Yield == null)
+                                                            {
+                                                                yieldText = Resource.lblHyphen;
+                                                            }
+                                                            else
+                                                            {
+                                                                yieldText = yieldPerDefoliation.Yield + " " + Resource.lblTonnesPerHectare;
+                                                            }
+                                                            <span class="yield-row">
+                                                                <span class=@(yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment") ? "yield-label-establish" : "yield-label")>@(yieldPerDefoliation.Position + ". " + yieldPerDefoliation.DefoliationSequenceName)</span>
+                                                                <span class=@(yieldPerDefoliation.DefoliationSequenceName.Equals("Establishment") ? "yield-value-establish" : "yield-value")>@yieldText</span>
+                                                                <br />
+                                                            </span>
+                                                        }
+                                                            
+                                                    }
+                                                    else
+                                                    {
+                                                        @(targetYield == null ? Resource.lblNotEntered : string.Format(Resource.lblYieldTonnesPerHectare, string.Format("{0:N1}", targetYield)))
+                                                    }
+                                                </td>
                                             </tr>
                                         }
                                     </tbody>

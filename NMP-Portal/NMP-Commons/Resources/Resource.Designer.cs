@@ -4178,6 +4178,15 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to current year.
+        /// </summary>
+        public static string lblCropCurrentYear {
+            get {
+                return ResourceManager.GetString("lblCropCurrentYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Crop details.
         /// </summary>
         public static string lblCropDetails {
@@ -7194,7 +7203,7 @@ namespace NMP.Commons.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to following crop year 2.
+        ///   Looks up a localized string similar to following crop – year 2.
         /// </summary>
         public static string lblFollowingCropYear2 {
             get {
@@ -7352,6 +7361,15 @@ namespace NMP.Commons.Resources {
         public static string lblFreeboardIsTheDistanceBetweenTheTopOfTheTank {
             get {
                 return ResourceManager.GetString("lblFreeboardIsTheDistanceBetweenTheTopOfTheTank", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fresh weight yields.
+        /// </summary>
+        public static string lblFreshWeightYield {
+            get {
+                return ResourceManager.GetString("lblFreshWeightYield", resourceCulture);
             }
         }
         
@@ -11430,6 +11448,15 @@ namespace NMP.Commons.Resources {
         public static string lblNextCropGroupCurrentYear {
             get {
                 return ResourceManager.GetString("lblNextCropGroupCurrentYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to next grass crop –.
+        /// </summary>
+        public static string lblNextGrass {
+            get {
+                return ResourceManager.GetString("lblNextGrass", resourceCulture);
             }
         }
         
